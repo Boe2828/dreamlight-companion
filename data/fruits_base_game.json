@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "subcategory": "fruits",
+  "currency": "Pièces étoile",
+  "scope": "Jeu de base uniquement",
+  "dataNotes": [
+    "Source principale : Dreamlight Valley Wiki, page Ingredients, consultée le 28 novembre 2026.",
+    "Les fruits des extensions et les ingrédients saisonniers temporaires sont exclus.",
+    "Les emplacements indiqués sont les lieux d'origine des arbres ou buissons ; les sources peuvent être déplacées dans la vallée lorsque le jeu le permet.",
+    "Le temps de repousse correspond au délai indiqué par le Wiki.",
+    "La quantité correspond à la récolte standard par arbre ou buisson, sans bonus de compagnon.",
+    "Le prix de vente et l'énergie sont indiqués par unité.",
+    "Les noms français sont proposés pour l'interface et pourront être ajustés si le libellé exact en jeu diffère.",
+    "Les images sont laissées à null pour ajouter ultérieurement les véritables visuels du jeu."
+  ],
+  "items": [
+    {
+      "id": "pomme",
+      "name": "Pomme",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un pommier",
+      "biomes": [
+        "Esplanade",
+        "Terres oubliées"
+      ],
+      "regrowTimeMinutes": 20,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 25,
+      "energy": 300,
+      "image": null,
+      "notes": "Les pommiers peuvent être déplacés."
+    },
+    {
+      "id": "banane",
+      "name": "Banane",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un bananier",
+      "biomes": [
+        "Prairie tranquille",
+        "Plage enchantée",
+        "Royaume de Vaiana"
+      ],
+      "regrowTimeMinutes": 23,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 29,
+      "energy": 350,
+      "image": null,
+      "notes": "Les bananiers peuvent être déplacés."
+    },
+    {
+      "id": "myrtille",
+      "name": "Myrtille",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un buisson de myrtilles",
+      "biomes": [
+        "Forêt du courage",
+        "Plage enchantée"
+      ],
+      "regrowTimeMinutes": 23,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 29,
+      "energy": 350,
+      "image": null,
+      "notes": "Les buissons peuvent être déplacés."
+    },
+    {
+      "id": "cerise",
+      "name": "Cerise",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un cerisier",
+      "biomes": [
+        "Hauteurs glacées",
+        "Plateau ensoleillé"
+      ],
+      "regrowTimeMinutes": 33,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 83,
+      "energy": 500,
+      "image": null,
+      "notes": "Les cerisiers peuvent être déplacés."
+    },
+    {
+      "id": "noix_de_coco",
+      "name": "Noix de coco",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un cocotier",
+      "biomes": [
+        "Plage enchantée",
+        "Royaume de Vaiana"
+      ],
+      "regrowTimeMinutes": 23,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 42,
+      "energy": 500,
+      "image": null,
+      "notes": "Disponible après la quête liée à l'anguille de Maui ; les cocotiers peuvent être déplacés."
+    },
+    {
+      "id": "grain_de_cafe",
+      "name": "Grain de café",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un buisson de café",
+      "biomes": [
+        "Bayou de la confiance"
+      ],
+      "regrowTimeMinutes": 40,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 36,
+      "energy": 425,
+      "image": null,
+      "notes": "Débloqué après la quête de Stitch « Très somnolent »."
+    },
+    {
+      "id": "fruit_de_lumier",
+      "name": "Fruit de lumière",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un arbre de lumière",
+      "biomes": [
+        "Plateau ensoleillé",
+        "Bayou de la confiance",
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "regrowTimeMinutes": 1440,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 40,
+      "energy": 500,
+      "image": null,
+      "notes": "L'arbre se débloque avec la quête « Graine de souvenirs » ; les emplacements supplémentaires sont débloqués ensuite."
+    },
+    {
+      "id": "groseille_a_maquereau",
+      "name": "Groseille à maquereau",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un buisson de groseilles à maquereau",
+      "biomes": [
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "regrowTimeMinutes": 40,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 50,
+      "energy": 600,
+      "image": null,
+      "notes": "Les buissons peuvent être déplacés."
+    },
+    {
+      "id": "citron",
+      "name": "Citron",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un citronnier",
+      "biomes": [
+        "Forêt du courage",
+        "Bayou de la confiance"
+      ],
+      "regrowTimeMinutes": 27,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 33,
+      "energy": 400,
+      "image": null,
+      "notes": "Les citronniers peuvent être déplacés."
+    },
+    {
+      "id": "framboise",
+      "name": "Framboise",
+      "fruitType": "Fruit",
+      "obtainingMethod": "Cueillette sur un framboisier",
+      "biomes": [
+        "Esplanade",
+        "Prairie tranquille"
+      ],
+      "regrowTimeMinutes": 17,
+      "harvestQuantity": 3,
+      "sellPricePerUnit": 21,
+      "energy": 275,
+      "image": null,
+      "notes": "Les buissons peuvent être déplacés."
+    }
+  ]
+}

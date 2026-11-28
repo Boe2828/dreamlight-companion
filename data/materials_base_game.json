@@ -1,0 +1,261 @@
+{
+  "category": "Matériaux",
+  "scope": "Jeu de base uniquement",
+  "items": [
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "argile",
+      "name": "Argile",
+      "type": "Matériau brut",
+      "biomes": [
+        "Bayou de la Confiance",
+        "Plateau ensoleillé",
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Creuser le sol",
+      "sellPrice": 20,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "bois_tendre",
+      "name": "Bois tendre",
+      "type": "Matériau brut",
+      "biomes": [
+        "Esplanade",
+        "Prairie tranquille",
+        "Forêt du courage",
+        "Plage enchantée"
+      ],
+      "obtainingMethod": "Ramasser au pied des arbres",
+      "sellPrice": 5,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "bois_dur",
+      "name": "Bois dur",
+      "type": "Matériau brut",
+      "biomes": [
+        "Forêt du courage",
+        "Bayou de la Confiance",
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Ramasser au pied des arbres ou retirer des souches",
+      "sellPrice": 10,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "bois_sec",
+      "name": "Bois sec",
+      "type": "Matériau brut",
+      "biomes": [
+        "Plateau ensoleillé",
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Ramasser au pied des arbres",
+      "sellPrice": 25,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "bois_sombre",
+      "name": "Bois sombre",
+      "type": "Matériau brut",
+      "biomes": [
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Ramasser au pied des arbres",
+      "sellPrice": 50,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "cailloux",
+      "name": "Cailloux",
+      "type": "Matériau brut",
+      "biomes": [
+        "Plage enchantée",
+        "Forêt du courage",
+        "Plateau ensoleillé",
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Creuser le sol",
+      "sellPrice": 10,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "charbon",
+      "name": "Charbon",
+      "type": "Matériau brut",
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "obtainingMethod": "Miner des rochers ou acheter à l'étal de Kristoff",
+      "sellPrice": 5,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "coton",
+      "name": "Coton",
+      "type": "Matériau brut",
+      "biomes": [
+        "Plateau ensoleillé"
+      ],
+      "obtainingMethod": "Récolter une culture de coton",
+      "sellPrice": 37,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "cristal",
+      "name": "Cristal",
+      "type": "Matériau brut",
+      "biomes": [
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Miner des rochers",
+      "sellPrice": 30,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "fibre",
+      "name": "Fibre",
+      "type": "Matériau brut",
+      "biomes": [
+        "Tous les biomes avec algues disponibles"
+      ],
+      "obtainingMethod": "Fabriquer avec des algues",
+      "sellPrice": 6,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "algue",
+      "name": "Algue",
+      "type": "Matériau brut",
+      "biomes": [
+        "Tous les biomes avec de l'eau"
+      ],
+      "obtainingMethod": "Pêcher hors des cercles de bulles",
+      "sellPrice": 20,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "minerai_de_fer",
+      "name": "Minerai de fer",
+      "type": "Matériau brut",
+      "biomes": [
+        "Forêt du courage",
+        "Bayou de la Confiance",
+        "Plateau ensoleillé",
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Miner des rochers",
+      "sellPrice": 10,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "minerai_d'or",
+      "name": "Minerai d'or",
+      "type": "Matériau brut",
+      "biomes": [
+        "Plateau ensoleillé",
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Miner des rochers",
+      "sellPrice": 20,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "pépite_d'or",
+      "name": "Pépite d'or",
+      "type": "Matériau brut",
+      "biomes": [
+        "Plateau ensoleillé",
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "obtainingMethod": "Miner des rochers",
+      "sellPrice": 20,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "sable",
+      "name": "Sable",
+      "type": "Matériau brut",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "obtainingMethod": "Creuser le sable ou casser les débris marins",
+      "sellPrice": 8,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "neige",
+      "name": "Neige",
+      "type": "Matériau brut",
+      "biomes": [
+        "Hauteurs glacées"
+      ],
+      "obtainingMethod": "Creuser ou casser des blocs de glace",
+      "sellPrice": 25,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "terre",
+      "name": "Terre",
+      "type": "Matériau brut",
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "obtainingMethod": "Creuser le sol",
+      "sellPrice": 3,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "pierre",
+      "name": "Pierre",
+      "type": "Matériau brut",
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "obtainingMethod": "Miner des rochers",
+      "sellPrice": 2,
+      "notes": null
+    }
+  ]
+}

@@ -409,16 +409,23 @@ const extendedFiles=[
 ['realms','realms.json']
 ];
 const requestedSource=new URLSearchParams(window.location.search).get('source');
-if(requestedSource==='crops_base_game'||document.body.dataset.initialCategory==='favorites'){
-extendedFiles.push(['crops_base_game','crops_base_game.json']);
-}
+const detailCatalogFiles={
+crops_base_game:'crops_base_game.json',fruits_base_game:'fruits_base_game.json',
+flowers_base_game:'flowers_base_game.json',herbs_spices_base_game:'herbs_spices_base_game.json',
+fish_seafood_base_game:'fish_seafood_base_game.json',gems_minerals_base_game:'gems_minerals_base_game.json',
+materials_base_game:'materials_base_game.json',special_items_base_game:'special_items_base_game.json'
+};
+const requestedDetailSources=document.body.dataset.initialCategory==='favorites'
+?Object.keys(detailCatalogFiles)
+:(detailCatalogFiles[requestedSource]?[requestedSource]:[]);
+requestedDetailSources.forEach(id=>extendedFiles.push([id,detailCatalogFiles[id]]));
 await Promise.all(extendedFiles.map(async([id,file])=>{
 try{
 const response=await fetch('data/'+file+'?v=20261128-1',{cache:'no-store'});
 if(!response.ok)throw Error();
 const data=await response.json();
 catalogData[id]=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
-if(id==='crops_base_game')catalogMetadata[id]={currency:data.currency||null,scope:data.scope||null};
+if(detailCatalogFiles[id])catalogMetadata[id]={currency:data.currency||null,scope:data.scope||null,category:data.category||null};
 }catch{catalogData[id]=[];}
 }));
 }
@@ -465,9 +472,16 @@ wireEntityCards(host,a.map(item=>({source,item})));
 
 const SOURCE_LABELS={
 characters:'Personnages',recipes:'Recettes',resources:'Ressources & cultures',
-crops:'Ressources & cultures',crops_base_game:'Ressources & cultures',crafting:'Artisanat',biomes:'Exploration',
+crops:'Ressources & cultures',crops_base_game:'Ressources & cultures',fruits_base_game:'Ressources & cultures',flowers_base_game:'Ressources & cultures',herbs_spices_base_game:'Ressources & cultures',
+fish_seafood_base_game:'Ressources & cultures',gems_minerals_base_game:'Ressources & cultures',materials_base_game:'Ressources & cultures',special_items_base_game:'Ressources & cultures',
+crafting:'Artisanat',biomes:'Exploration',
 realms:'Exploration',creatures:'Créatures'
 };
+
+const DETAIL_CATALOG_SOURCES=new Set([
+'crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game',
+'fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game'
+]);
 
 function sourceItems(source){
 return Array.isArray(catalogData[source])?catalogData[source]:[];
@@ -477,7 +491,7 @@ function checkedLabel(source){
 if(source==='crafting')return 'Plan de fabrication obtenu';
 if(source==='recipes')return 'Recette connue';
 if(source==='creatures')return 'Créature découverte';
-if(source==='crops_base_game')return 'Culture débloquée';
+if(DETAIL_CATALOG_SOURCES.has(source))return 'Découvert';
 if(source==='biomes'||source==='realms')return 'Lieu débloqué';
 return 'Élément découvert';
 }
@@ -489,7 +503,10 @@ const item=entry.item||entry;
 const itemSource=entry.source||source;
 const favorite=isFavorite(itemSource,item);
 const checked=isEntityChecked(itemSource,item);
-const description=item.description||item.category||item.location||item.method||'';
+const detailDescription=DETAIL_CATALOG_SOURCES.has(itemSource)
+?(item.type||item.fruitType||item.biome||(Array.isArray(item.biomes)?item.biomes.join(' · '):'')||item.obtainingMethod||'')
+:'';
+const description=item.description||item.category||detailDescription||item.location||item.method||'';
 return `<article class="catalog-card">
 <div class="catalog-card-top">
 <span class="catalog-card-icon">${escapeHTML(item.icon||'✦')}</span>
@@ -499,7 +516,9 @@ data-favorite-key="${escapeHTML(entityKey(itemSource,item))}"
 aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button>
 </div>
 <small class="favorite-source-label">${escapeHTML(SOURCE_LABELS[itemSource]||itemSource)}</small>
-<strong>${escapeHTML(item.name||'Élément sans nom')}</strong>
+${DETAIL_CATALOG_SOURCES.has(itemSource)
+?`<button type="button" class="catalog-detail-open" data-catalog-detail-source="${escapeHTML(itemSource)}" data-catalog-detail-id="${escapeHTML(item.id)}"><strong>${escapeHTML(item.name||'Élément sans nom')}</strong></button>`
+:`<strong>${escapeHTML(item.name||'Élément sans nom')}</strong>`}
 ${description?`<small>${escapeHTML(description)}</small>`:''}
 <label class="catalog-progress-check"><input type="checkbox"
 data-entity-check-source="${escapeHTML(itemSource)}" data-entity-check-id="${escapeHTML(item.id)}"
@@ -510,6 +529,12 @@ ${checked?'checked':''}><span>${escapeHTML(checkedLabel(itemSource))}</span></la
 }
 
 function wireEntityCards(host,items){
+host.querySelectorAll('[data-catalog-detail-source]').forEach(button=>{
+button.onclick=()=>{
+const record=items.find(entry=>entry.source===button.dataset.catalogDetailSource&&entry.item.id===button.dataset.catalogDetailId);
+if(record)renderCatalogDetail(record.source,record.item);
+};
+});
 host.querySelectorAll('[data-favorite-source]').forEach(button=>{
 button.onclick=()=>{
 const record=items.find(entry=>entityKey(entry.source,entry.item)===button.dataset.favoriteKey);
@@ -539,7 +564,7 @@ return `<article class="catalog-card crop-card">
 <button class="crop-card-open" type="button" data-crop-open="${escapeHTML(item.id)}">
 <strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.nativeBiome||'')}</small>
 </button>
-<label class="catalog-progress-check"><input type="checkbox" data-crop-check="${escapeHTML(item.id)}" ${checked?'checked':''}><span>Culture débloquée</span></label>
+<label class="catalog-progress-check"><input type="checkbox" data-crop-check="${escapeHTML(item.id)}" ${checked?'checked':''}><span>Découvert</span></label>
 </article>`;
 }).join('')}</div>`;
 }
@@ -548,6 +573,12 @@ function cropFact(label,value,suffix=''){
 if(value===null||value===undefined||value==='')return '';
 const shown=typeof value==='number'?value.toLocaleString('fr-FR'):value;
 return `<div class="crop-fact"><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(shown)}${suffix?` ${escapeHTML(suffix)}`:''}</dd></div>`;
+}
+
+function formatDuration(minutes){
+if(typeof minutes!=='number'||!Number.isFinite(minutes))return minutes;
+const hours=Math.floor(minutes/60),remaining=minutes%60;
+return [hours?`${hours} h`:null,remaining?`${remaining} min`:null].filter(Boolean).join(' ')||'0 min';
 }
 
 function renderCropDetail(item){
@@ -565,11 +596,12 @@ host.innerHTML=`
 <button class="favorite-toggle ${favorite?'is-favorite':''}" id="crop-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
 ${image}
 ${item.category?`<p class="crop-detail-category">${escapeHTML(item.category)}</p>`:''}
+<label class="detail-discovered"><input id="crop-detail-discovered" type="checkbox" ${isEntityChecked('crops_base_game',item)?'checked':''}><span>Découvert</span></label>
 <dl class="crop-facts">
 ${cropFact('Prix des graines',item.seedPrice,currency)}
 ${cropFact('Étal de Dingo',item.seedSource)}
 ${cropFact('Biome',item.nativeBiome)}
-${cropFact('Temps de pousse',item.growTimeMinutes,'min')}
+${cropFact('Temps de pousse',item.growTimeMinutes===null||item.growTimeMinutes===undefined?'':formatDuration(item.growTimeMinutes))}
 ${cropFact('Nombre d’arrosages',item.waterings)}
 ${cropFact('Rendement de base',item.baseYield)}
 ${cropFact('Prix de vente par unité',item.sellPricePerUnit,currency)}
@@ -577,11 +609,98 @@ ${cropFact('Énergie',item.energy)}
 </dl>
 ${item.notes?`<p class="crop-detail-note">${escapeHTML(item.notes)}</p>`:''}
 </article>`;
-host.querySelector('#crop-detail-back').onclick=renderDataCatalog;
+host.querySelector('#crop-detail-back').onclick=()=>document.body.dataset.initialCategory==='favorites'?renderFavoritesCatalog():renderDataCatalog();
+host.querySelector('#crop-detail-discovered').onchange=event=>{
+toggleEntityCheck('crops_base_game',item,event.target.checked);
+renderCropDetail(item);
+};
 host.querySelector('#crop-detail-favorite').onclick=()=>{
 toggleFavorite('crops_base_game',item);
 renderCropDetail(item);
 };
+}
+
+const DETAIL_SUBCATEGORY_LABELS={
+fruits_base_game:'Fruits',flowers_base_game:'Fleurs',herbs_spices_base_game:'Herbes et épices',
+fish_seafood_base_game:'Poissons et fruits de mer',gems_minerals_base_game:'Gemmes et minéraux',
+materials_base_game:'Matériaux',special_items_base_game:'Objets spéciaux'
+};
+
+function detailFact(label,value,suffix=''){
+if(value===null||value===undefined||value===''||(Array.isArray(value)&&value.length===0))return '';
+const shown=Array.isArray(value)?value.filter(entry=>entry!==null&&entry!==undefined&&entry!=='').join(' · ')
+:typeof value==='number'?value.toLocaleString('fr-FR'):String(value);
+if(!shown)return '';
+return `<div class="crop-fact"><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(shown)}${suffix?` ${escapeHTML(suffix)}`:''}</dd></div>`;
+}
+
+function detailSection(title,fields){
+const facts=fields.map(field=>detailFact(...field)).join('');
+return facts?`<section class="catalog-detail-section"><h4>${escapeHTML(title)}</h4><dl class="crop-facts">${facts}</dl></section>`:'';
+}
+
+function renderCatalogDetail(source,item){
+if(source==='crops_base_game')return renderCropDetail(item);
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const meta=catalogMetadata[source]||{};
+const favorite=isFavorite(source,item);
+const subcategory=DETAIL_SUBCATEGORY_LABELS[source]||meta.category||'';
+const category=item.type||item.fruitType||item.category||meta.category||'';
+const image=item.image
+?`<img class="crop-detail-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">`
+:'<div class="crop-image-placeholder" role="img" aria-label="Image en attente"><span>Image à ajouter</span></div>';
+let where=[],information=[],extra='';
+const currency=meta.currency||'';
+
+if(source==='fruits_base_game'){
+where=[['Méthode d’obtention',item.obtainingMethod],['Biomes / lieux de récolte',item.biomes]];
+information=[['Temps de repousse',typeof item.regrowTimeMinutes==='number'?formatDuration(item.regrowTimeMinutes):item.regrowTimeMinutes],['Quantité récoltée par arbre ou buisson',item.harvestQuantity],['Prix de vente par unité',item.sellPricePerUnit,currency],['Énergie récupérée',item.energy]];
+}else if(source==='flowers_base_game'){
+where=[['Méthode d’obtention',item.obtainingMethod],['Biome',item.biome]];
+information=[['Prix de vente',item.sellPrice,currency],['Nombre maximal naturel',item.maxSpawnCount],['Intervalle de réapparition',typeof item.respawnIntervalMinutes==='number'?formatDuration(item.respawnIntervalMinutes):item.respawnIntervalMinutes]];
+}else if(source==='herbs_spices_base_game'){
+where=[['Méthode d’obtention',item.obtainingMethod],['Biomes',item.biomes],['Royaumes',item.realms]];
+information=[['Prix de vente',item.sellPrice,currency],['Énergie récupérée',item.energy],['Nombre maximal naturel',item.maxSpawnCount],['Intervalle de réapparition',typeof item.respawnIntervalMinutes==='number'?formatDuration(item.respawnIntervalMinutes):item.respawnIntervalMinutes]];
+}else if(source==='fish_seafood_base_game'){
+where=[['Biomes / lieux de pêche',item.biomes]];
+information=[['Couleur des cercles de pêche',item.rippleColor],['Conditions particulières',item.conditions],['Prix de vente',item.sellPrice,currency],['Énergie récupérée',item.energy]];
+}else if(source==='gems_minerals_base_game'){
+where=[['Biomes d’extraction',item.biomes]];
+information=[['Prix de vente',item.sellPrice,currency]];
+if(item.shinyVariant){
+const variant=sourceItems(source).find(entry=>entry.name===item.shinyVariant);
+const variantControl=variant
+?`<button class="catalog-variant-link" type="button" data-detail-variant="${escapeHTML(variant.id)}">${escapeHTML(item.shinyVariant)}</button>`
+:escapeHTML(item.shinyVariant);
+extra=`<section class="catalog-detail-section"><h4>Variante</h4><p class="crop-detail-note">Variante brillante : ${variantControl}</p>${detailFact('Prix de vente de la variante brillante',item.shinySellPrice,currency)?`<dl class="crop-facts">${detailFact('Prix de vente de la variante brillante',item.shinySellPrice,currency)}</dl>`:''}</section>`;
+}
+}else if(source==='materials_base_game'){
+where=[['Biomes / lieux d’obtention',item.biomes],['Méthode d’obtention',item.obtainingMethod]];
+information=[['Prix de vente',item.sellPrice,currency]];
+}else if(source==='special_items_base_game'){
+where=[['Biomes / lieux d’obtention',item.biomes],['Méthode d’obtention',item.obtainingMethod]];
+information=[['Prix de vente',item.sellPrice,currency]];
+}
+
+host.innerHTML=`<button class="character-back crop-detail-back" id="catalog-detail-back" type="button">← Retour au catalogue</button>
+<article class="crop-detail catalog-detail">
+<div class="crop-detail-heading"><h3>${escapeHTML(item.name||'Élément sans nom')}</h3>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" id="catalog-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+${image}${subcategory?`<p class="crop-detail-category">${escapeHTML(subcategory)}</p>`:''}
+${category&&category!==subcategory?`<p class="catalog-detail-type">${escapeHTML(category)}</p>`:''}
+<label class="detail-discovered"><input id="catalog-detail-discovered" type="checkbox" ${isEntityChecked(source,item)?'checked':''}><span>Découvert</span></label>
+${detailSection('Où le trouver ?',where)}${detailSection('Informations',information)}${extra}
+${item.availabilityNote?`<p class="crop-detail-note"><strong>Disponibilité :</strong> ${escapeHTML(item.availabilityNote)}</p>`:''}
+${item.notes?`<p class="crop-detail-note"><strong>${source==='special_items_base_game'?'Utilité / notes':'Notes'} :</strong> ${escapeHTML(item.notes)}</p>`:''}
+</article>`;
+
+host.querySelector('#catalog-detail-back').onclick=()=>document.body.dataset.initialCategory==='favorites'?renderFavoritesCatalog():renderDataCatalog();
+host.querySelector('#catalog-detail-favorite').onclick=()=>{toggleFavorite(source,item);renderCatalogDetail(source,item);};
+host.querySelector('#catalog-detail-discovered').onchange=event=>{toggleEntityCheck(source,item,event.target.checked);renderCatalogDetail(source,item);};
+host.querySelectorAll('[data-detail-variant]').forEach(button=>{
+button.onclick=()=>{const variant=sourceItems(source).find(entry=>entry.id===button.dataset.detailVariant);if(variant)renderCatalogDetail(source,variant);};
+});
 }
 
 function wireCropCards(host,items){
@@ -623,6 +742,44 @@ clotures_paves:item=>item.category==='Chemins et clôtures',
 autres_creations:item=>false
 };
 
+function catalogFilterValue(source,item){
+if(source==='fruits_base_game')return item.fruitType||'';
+if(source==='flowers_base_game')return item.biome||'';
+if(source==='herbs_spices_base_game')return item.category||'';
+if(['fish_seafood_base_game','gems_minerals_base_game','materials_base_game'].includes(source))return item.type||'';
+if(source==='special_items_base_game')return catalogMetadata[source]?.category||'';
+return item.category||'';
+}
+
+function catalogFilterLabel(source){
+if(source==='flowers_base_game')return 'Biome';
+if(source==='herbs_spices_base_game')return 'Catégorie';
+return 'Type';
+}
+
+function matchesCatalogSubcategory(source,filter,item,matcher){
+if(source==='fruits_base_game'&&filter==='fruits')return true;
+if(source==='flowers_base_game'&&filter==='fleurs')return true;
+if(source==='herbs_spices_base_game'&&filter==='herbes_epices')return true;
+if(source==='fish_seafood_base_game'&&filter==='poissons')return true;
+if(source==='gems_minerals_base_game'&&filter==='gemmes')return true;
+if(source==='materials_base_game'&&filter==='materiaux')return true;
+if(source==='special_items_base_game'&&filter==='objets_speciaux')return true;
+return matcher?matcher(item):true;
+}
+
+function catalogSearchText(source,item){
+if(DETAIL_CATALOG_SOURCES.has(source))return Object.values(item)
+.flatMap(value=>Array.isArray(value)?value:Object.values(value&&typeof value==='object'?value:{}))
+.concat(Object.values(item).filter(value=>value===null||typeof value!=='object'))
+.filter(Boolean).join(' ').toLocaleLowerCase('fr');
+const cropFields=source==='crops_base_game'
+?[item.seedSource,item.nativeBiome,item.seedPrice,item.growTimeMinutes,item.waterings,item.baseYield,item.sellPricePerUnit,item.energy]
+:[];
+return [item.name,item.category,item.description,item.location,item.method,...cropFields]
+.filter(Boolean).join(' ').toLocaleLowerCase('fr');
+}
+
 function renderDataCatalog(){
 const params=new URLSearchParams(window.location.search);
 const source=params.get('source')||document.body.dataset.catalogSource||'';
@@ -641,8 +798,8 @@ objets_speciaux:'Aucune catégorie distincte « Objets spéciaux » n’existe d
 materiaux_rafines:'Le JSON classe ces entrées sous « Matériaux »; leur correspondance avec « Matériaux raffinés » reste à vérifier.',
 autres_creations:'Aucune catégorie distincte « Autres créations » n’existe dans les données locales.'
 };
-description.textContent=source==='crops_base_game'
-?(catalogMetadata.crops_base_game?.scope||'')
+description.textContent=DETAIL_CATALOG_SOURCES.has(source)
+?(catalogMetadata[source]?.scope||'')
 :(notes[filter]||'');
 }
 const back=document.querySelector('.page-back');
@@ -652,16 +809,14 @@ if(back&&parent)back.textContent=`← Retour à ${params.get('parentTitle')||'la
 
 const all=sourceItems(source);
 const matcher=SUBCATEGORY_MATCHERS[filter];
-const base=matcher?all.filter(matcher):all;
-const types=[...new Set(base.map(item=>item.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+const base=all.filter(item=>matchesCatalogSubcategory(source,filter,item,matcher));
+const types=[...new Set(base.map(item=>catalogFilterValue(source,item)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+if(catalogPageFilters.type!=='all'&&!types.includes(catalogPageFilters.type))catalogPageFilters.type='all';
 const query=catalogPageFilters.search.trim().toLocaleLowerCase('fr');
 const visible=base.filter(item=>{
-const cropFields=source==='crops_base_game'
-?[item.seedSource,item.nativeBiome,item.seedPrice,item.growTimeMinutes,item.waterings,item.baseYield,item.sellPricePerUnit,item.energy]
-:[];
-const text=[item.name,item.category,item.description,item.location,item.method,...cropFields].filter(Boolean).join(' ').toLocaleLowerCase('fr');
+const text=catalogSearchText(source,item);
 return (!query||text.includes(query))&&
-(catalogPageFilters.type==='all'||item.category===catalogPageFilters.type);
+(catalogPageFilters.type==='all'||catalogFilterValue(source,item)===catalogPageFilters.type);
 });
 const emptyMessage=all.length===0
 ?'Aucune donnée de catalogue disponible pour le moment.'
@@ -673,7 +828,7 @@ host.innerHTML=`
 <button class="character-filter-toggle" id="data-catalog-filter-toggle" type="button">⚙ Filtres</button>
 </div>
 <div class="character-filters ${catalogPageFilters.show?'':'is-collapsed'}" id="data-catalog-filters">
-<label>Type<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>
+<label>${catalogFilterLabel(source)}<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>
 </div>
 <p class="character-count">${visible.length} élément(s) affiché(s) sur ${base.length}</p>
 ${source==='crops_base_game'?renderCropCards(visible):renderEntityCards(visible,source,emptyMessage)}`;

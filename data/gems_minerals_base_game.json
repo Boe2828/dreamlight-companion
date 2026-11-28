@@ -1,0 +1,356 @@
+{
+  "category": "Gemmes et minéraux",
+  "scope": "Jeu de base uniquement",
+  "items": [
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "améthyste",
+      "name": "Améthyste",
+      "type": "Gemme",
+      "biomes": [
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "sellPrice": 500,
+      "shinyVariant": "Améthyste brillante",
+      "shinySellPrice": 2000,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "améthyste_brillante",
+      "name": "Améthyste brillante",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Hauteurs glacées",
+        "Terres oubliées"
+      ],
+      "sellPrice": 2000,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "aigue-marine",
+      "name": "Aigue-marine",
+      "type": "Gemme",
+      "biomes": [
+        "Plage enchantée",
+        "Forêt du courage"
+      ],
+      "sellPrice": 250,
+      "shinyVariant": "Aigue-marine brillante",
+      "shinySellPrice": 1000,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "aigue-marine_brillante",
+      "name": "Aigue-marine brillante",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Plage enchantée",
+        "Forêt du courage"
+      ],
+      "sellPrice": 1000,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "citrine",
+      "name": "Citrine",
+      "type": "Gemme",
+      "biomes": [
+        "Bayou de la Confiance",
+        "Plateau ensoleillé"
+      ],
+      "sellPrice": 380,
+      "shinyVariant": "Citrine brillante",
+      "shinySellPrice": 1520,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "citrine_brillante",
+      "name": "Citrine brillante",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Bayou de la Confiance",
+        "Plateau ensoleillé"
+      ],
+      "sellPrice": 1520,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "diamant",
+      "name": "Diamant",
+      "type": "Gemme",
+      "biomes": [
+        "Terres oubliées"
+      ],
+      "sellPrice": 600,
+      "shinyVariant": "Diamant brillant",
+      "shinySellPrice": 2400,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "diamant_brillant",
+      "name": "Diamant brillant",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Terres oubliées"
+      ],
+      "sellPrice": 2400,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "émeraude",
+      "name": "Émeraude",
+      "type": "Gemme",
+      "biomes": [
+        "Forêt du courage",
+        "Bayou de la Confiance"
+      ],
+      "sellPrice": 325,
+      "shinyVariant": "Émeraude brillante",
+      "shinySellPrice": 1300,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "émeraude_brillante",
+      "name": "Émeraude brillante",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Forêt du courage",
+        "Bayou de la Confiance"
+      ],
+      "sellPrice": 1300,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "grenat",
+      "name": "Grenat",
+      "type": "Gemme",
+      "biomes": [
+        "Esplanade",
+        "Prairie tranquille"
+      ],
+      "sellPrice": 160,
+      "shinyVariant": "Grenat brillant",
+      "shinySellPrice": 640,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "grenat_brillant",
+      "name": "Grenat brillant",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Esplanade",
+        "Prairie tranquille"
+      ],
+      "sellPrice": 640,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "onyx",
+      "name": "Onyx",
+      "type": "Gemme",
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "sellPrice": 300,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "péridot",
+      "name": "Péridot",
+      "type": "Gemme",
+      "biomes": [
+        "Prairie tranquille",
+        "Plage enchantée"
+      ],
+      "sellPrice": 200,
+      "shinyVariant": "Péridot brillant",
+      "shinySellPrice": 800,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "péridot_brillant",
+      "name": "Péridot brillant",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Prairie tranquille",
+        "Plage enchantée"
+      ],
+      "sellPrice": 800,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "rubis",
+      "name": "Rubis",
+      "type": "Gemme",
+      "biomes": [
+        "Mines de Vitalys"
+      ],
+      "sellPrice": 1000,
+      "shinyVariant": "Rubis brillant",
+      "shinySellPrice": 4000,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "rubis_brillant",
+      "name": "Rubis brillant",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Mines de Vitalys"
+      ],
+      "sellPrice": 4000,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "saphir",
+      "name": "Saphir",
+      "type": "Gemme",
+      "biomes": [
+        "Mines de Vitalys"
+      ],
+      "sellPrice": 1000,
+      "shinyVariant": "Saphir brillant",
+      "shinySellPrice": 4000,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "saphir_brillant",
+      "name": "Saphir brillant",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Mines de Vitalys"
+      ],
+      "sellPrice": 4000,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "topaze",
+      "name": "Topaze",
+      "type": "Gemme",
+      "biomes": [
+        "Esplanade"
+      ],
+      "sellPrice": 240,
+      "shinyVariant": "Topaze brillante",
+      "shinySellPrice": 960,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "topaze_brillante",
+      "name": "Topaze brillante",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Esplanade"
+      ],
+      "sellPrice": 960,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "tourmaline",
+      "name": "Tourmaline",
+      "type": "Gemme",
+      "biomes": [
+        "Hauteurs glacées",
+        "Plateau ensoleillé"
+      ],
+      "sellPrice": 420,
+      "shinyVariant": "Tourmaline brillante",
+      "shinySellPrice": 1680,
+      "notes": "La version brillante se vend généralement 4 fois le prix de la gemme normale."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "tourmaline_brillante",
+      "name": "Tourmaline brillante",
+      "type": "Gemme brillante",
+      "biomes": [
+        "Hauteurs glacées",
+        "Plateau ensoleillé"
+      ],
+      "sellPrice": 1680,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": "Version brillante."
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "cristal_de_vitalys",
+      "name": "Cristal de Vitalys",
+      "type": "Minéral",
+      "biomes": [
+        "Mines de Vitalys"
+      ],
+      "sellPrice": 12,
+      "shinyVariant": null,
+      "shinySellPrice": null,
+      "notes": null
+    }
+  ]
+}

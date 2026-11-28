@@ -1361,6 +1361,73 @@ footer {
   line-height: 1.5;
 }
 
+.catalog-detail-open {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.catalog-detail-open strong {
+  font-family: Georgia, serif;
+  color: var(--navy);
+}
+
+.catalog-detail-open:hover strong,
+.catalog-detail-open:focus-visible strong,
+.catalog-variant-link:hover {
+  color: var(--rose);
+}
+
+.detail-discovered {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detail-discovered input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--sage);
+}
+
+.catalog-detail-type {
+  margin: -5px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.catalog-detail-section {
+  margin-top: 14px;
+}
+
+.catalog-detail-section h4 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.catalog-variant-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @media (max-width: 420px) {
   .crop-facts {
     grid-template-columns: minmax(0, 1fr);

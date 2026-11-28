@@ -1,0 +1,471 @@
+{
+  "category": "Poissons et fruits de mer",
+  "scope": "Jeu de base uniquement",
+  "items": [
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "bar",
+      "name": "Bar",
+      "type": "Poisson",
+      "biomes": [
+        "Prairie tranquille",
+        "Forêt du courage",
+        "Plateau ensoleillé",
+        "Hauteurs glacées"
+      ],
+      "rippleColor": "Blanc ou aucun",
+      "sellPrice": 25,
+      "energy": 150,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "brème",
+      "name": "Brème",
+      "type": "Poisson",
+      "biomes": [
+        "Prairie tranquille"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 280,
+      "energy": 700,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "brochet",
+      "name": "Brochet",
+      "type": "Poisson",
+      "biomes": [
+        "Forêt du courage"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 800,
+      "energy": 1500,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "carpe",
+      "name": "Carpe",
+      "type": "Poisson",
+      "biomes": [
+        "Forêt du courage",
+        "Plateau ensoleillé"
+      ],
+      "rippleColor": "Bleu (parfois blanc)",
+      "sellPrice": 400,
+      "energy": 800,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "catfish",
+      "name": "Catfish",
+      "type": "Poisson",
+      "biomes": [
+        "Prairie tranquille"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 550,
+      "energy": 1200,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "crabe",
+      "name": "Crabe",
+      "type": "Fruit de mer",
+      "biomes": [
+        "Hauteurs glacées"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 600,
+      "energy": 1200,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "dorade",
+      "name": "Dorade",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée",
+        "Terres oubliées",
+        "Bayou de la Confiance"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 35,
+      "energy": 150,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "fugu",
+      "name": "Fugu",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 900,
+      "energy": 1700,
+      "conditions": "Nécessite de la pluie",
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "hareng",
+      "name": "Hareng",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée",
+        "Bayou de la Confiance"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 65,
+      "energy": 250,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "kingfish",
+      "name": "Kingfish",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 450,
+      "energy": 800,
+      "conditions": "Disponible la nuit (18 h–5 h)",
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "lotte",
+      "name": "Lotte",
+      "type": "Poisson",
+      "biomes": [
+        "Terres oubliées"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 1500,
+      "energy": 2000,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "loup",
+      "name": "Loup",
+      "type": "Poisson",
+      "biomes": [
+        "Forêt du courage"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 75,
+      "energy": 300,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "maquereau",
+      "name": "Maquereau",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 30,
+      "energy": 150,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "morue",
+      "name": "Morue",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée",
+        "Bayou de la Confiance",
+        "Terres oubliées"
+      ],
+      "rippleColor": "Blanc ou aucun",
+      "sellPrice": 35,
+      "energy": 150,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "perche",
+      "name": "Perche",
+      "type": "Poisson",
+      "biomes": [
+        "Forêt du courage",
+        "Plateau ensoleillé"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 80,
+      "energy": 400,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "poisson_épée",
+      "name": "Poisson-épée",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 700,
+      "energy": 1500,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "poisson_chat",
+      "name": "Poisson-chat",
+      "type": "Poisson",
+      "biomes": [
+        "Prairie tranquille"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 550,
+      "energy": 1200,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "poisson_globe",
+      "name": "Poisson-globe",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 900,
+      "energy": 1700,
+      "conditions": "Nécessite de la pluie",
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "poisson_lune",
+      "name": "Poisson-lune",
+      "type": "Poisson",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 100,
+      "energy": 500,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "saumon",
+      "name": "Saumon",
+      "type": "Poisson",
+      "biomes": [
+        "Hauteurs glacées",
+        "Plateau ensoleillé"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 150,
+      "energy": 500,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "sole",
+      "name": "Sole",
+      "type": "Poisson",
+      "biomes": [
+        "Terres oubliées"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 200,
+      "energy": 500,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "thon",
+      "name": "Thon",
+      "type": "Poisson",
+      "biomes": [
+        "Bayou de la Confiance",
+        "Terres oubliées"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 95,
+      "energy": 350,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "tilapia",
+      "name": "Tilapia",
+      "type": "Poisson",
+      "biomes": [
+        "Plateau ensoleillé",
+        "Hauteurs glacées"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 600,
+      "energy": 1150,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "truite_arc_en_ciel",
+      "name": "Truite arc-en-ciel",
+      "type": "Poisson",
+      "biomes": [
+        "Prairie tranquille",
+        "Forêt du courage"
+      ],
+      "rippleColor": "Blanc",
+      "sellPrice": 50,
+      "energy": 300,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "walleye",
+      "name": "Walleye",
+      "type": "Poisson",
+      "biomes": [
+        "Plateau ensoleillé"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 1100,
+      "energy": 1700,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "esturgeon_blanc",
+      "name": "Esturgeon blanc",
+      "type": "Poisson",
+      "biomes": [
+        "Hauteurs glacées"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 1250,
+      "energy": 1800,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "crevette",
+      "name": "Crevette",
+      "type": "Fruit de mer",
+      "biomes": [
+        "Plage enchantée"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 300,
+      "energy": 750,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "homard",
+      "name": "Homard",
+      "type": "Fruit de mer",
+      "biomes": [
+        "Bayou de la Confiance"
+      ],
+      "rippleColor": "Orange",
+      "sellPrice": 950,
+      "energy": 1600,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "calmar",
+      "name": "Calmar",
+      "type": "Fruit de mer",
+      "biomes": [
+        "Bayou de la Confiance",
+        "Terres oubliées"
+      ],
+      "rippleColor": "Bleu",
+      "sellPrice": 500,
+      "energy": 1000,
+      "conditions": null,
+      "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "algue",
+      "name": "Algue",
+      "type": "Ressource de pêche",
+      "biomes": [
+        "Tous les biomes accessibles avec de l'eau"
+      ],
+      "rippleColor": "Aucun",
+      "sellPrice": 20,
+      "energy": 25,
+      "conditions": "À pêcher hors des cercles de bulles",
+      "notes": null
+    }
+  ]
+}

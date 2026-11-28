@@ -1,0 +1,76 @@
+{
+  "category": "Objets spéciaux",
+  "scope": "Jeu de base uniquement",
+  "items": [
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "dream_shard",
+      "name": "Éclat de rêve",
+      "sellPrice": 10,
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "obtainingMethod": "Nourrir les créatures, retirer les épines nocturnes ou creuser des points scintillants",
+      "notes": "Matériau de quête et de fabrication"
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "night_shard",
+      "name": "Éclat nocturne",
+      "sellPrice": 2,
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "obtainingMethod": "Creuser les points scintillants dans les biomes",
+      "notes": "Matériau de fabrication"
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "rich_soil",
+      "name": "Terre fertile",
+      "sellPrice": 25,
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "obtainingMethod": "Récolter des cultures ; chance d'obtenir de la terre fertile supplémentaire",
+      "notes": "Utilisée notamment pour certaines quêtes et recettes"
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "red_algae",
+      "name": "Algue rouge",
+      "sellPrice": 150,
+      "biomes": [
+        "Eaux de la Vallée"
+      ],
+      "obtainingMethod": "Pêcher ; apparition aléatoire en remplacement d'une prise normale",
+      "notes": "Ressource rare de pêche"
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "memory_shard",
+      "name": "Éclat de mémoire",
+      "sellPrice": null,
+      "biomes": [
+        "Tous les biomes"
+      ],
+      "obtainingMethod": "Nourrir les créatures ou retirer les épines nocturnes ; contenu aléatoire",
+      "notes": "Peut révéler un souvenir"
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "purified_night_shard",
+      "name": "Éclat de rêve purifié",
+      "sellPrice": null,
+      "biomes": [],
+      "obtainingMethod": "Fabriqué à partir d'éclats de rêve et d'éclats nocturnes",
+      "notes": "Objet fabriqué, suivi dans la catégorie Artisanat"
+    }
+  ]
+}
