@@ -25,6 +25,7 @@ function roleIcon(r){
 
 const defaultState={
 checks:{},
+favorites:[],
 currencies:{starCoins:'',dreamlight:''},
 sessions:[],
 activeSession:null,
@@ -51,7 +52,6 @@ let state=loadState(),
 catalogData={},
 filters={
 search:'',
-unlocked:'all',
 friendship:'all',
 role:'all',
 biome:'all',
@@ -66,6 +66,9 @@ ingredient:'all',
 status:'all',
 show:false
 };
+
+let catalogPageFilters={search:'',type:'all',show:false};
+let favoritesFilters={search:'',category:'all',show:false};
 
 let characterListScrollY=0;
 
@@ -121,6 +124,7 @@ loaded.tasksVersion=2;
 
 if(!Array.isArray(loaded.tasks))loaded.tasks=structuredClone(defaultState.tasks);
 if(!loaded.taskChecks||typeof loaded.taskChecks!=='object')loaded.taskChecks={};
+if(!Array.isArray(loaded.favorites))loaded.favorites=[];
 
 return loaded;
 }catch{
@@ -288,10 +292,44 @@ current_home_biome:''
 };
 }
 
+function sourceForCategory(category){
+return ({
+characters:'characters',recipes:'recipes',resources:'resources',
+crafting:'crafting',exploration:'biomes',creatures:'creatures'
+})[category]||category;
+}
+
+function entityKey(source,item){
+return `${source}:${item.category||''}:${item.id}`;
+}
+
+function isEntityChecked(source,item){
+const key=entityKey(source,item);
+return Object.prototype.hasOwnProperty.call(state.checks,key)
+?!!state.checks[key]:!!state.checks[item.id];
+}
+
+function isFavorite(source,item){
+return state.favorites.includes(entityKey(source,item));
+}
+
+function toggleFavorite(source,item){
+const key=entityKey(source,item);
+state.favorites=isFavorite(source,item)
+?state.favorites.filter(favorite=>favorite!==key)
+:[...state.favorites,key];
+saveState();
+}
+
+function toggleEntityCheck(source,item,checked){
+state.checks[entityKey(source,item)]=checked;
+saveState();
+}
+
 function isComplete(item,cat){
 return cat==='characters'
 ?progress(item).unlocked
-:!!state.checks[item.id];
+:isEntityChecked(sourceForCategory(cat),item);
 }
 
 function categoryStats(c){
@@ -364,6 +402,18 @@ catalogData[c.id]=[];
 }
 }));
 
+if(document.body.dataset.catalogPage==='true'||document.body.dataset.initialCategory==='favorites')await Promise.all([
+['crops','crops.json'],
+['realms','realms.json']
+].map(async([id,file])=>{
+try{
+const response=await fetch('data/'+file+'?v=20261128-1',{cache:'no-store'});
+if(!response.ok)throw Error();
+const data=await response.json();
+catalogData[id]=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
+}catch{catalogData[id]=[];}
+}));
+
 renderCategories();
 updateProgress();
 }
@@ -375,15 +425,20 @@ if(!c)return;
 currentCharacterId=null;
 characterListScrollY=getPageScrollY();
 
-document.getElementById('catalog-title').textContent=c.name;
-document.getElementById('catalog-description').textContent=c.description;
-document.getElementById('catalog-view').classList.remove('hidden');
+const title=document.getElementById('catalog-title');
+const description=document.getElementById('catalog-description');
+const view=document.getElementById('catalog-view');
+if(title)title.textContent=c.name;
+if(description)description.textContent=c.description;
+if(view)view.classList.remove('hidden');
 
 if(id==='characters')renderCharacters();
 else if(id==='recipes')renderRecipes();
+else if(id==='creatures')renderCreatureCatalog();
+else if(id==='favorites')renderFavoritesCatalog();
 else renderGeneric(id);
 
-document.getElementById('catalog-view').scrollIntoView({
+if(view)view.scrollIntoView({
 behavior:'smooth',
 block:'start'
 });
@@ -393,28 +448,197 @@ function renderGeneric(id){
 const c=CATEGORIES.find(x=>x.id===id);
 const a=catalogData[id]||[];
 const host=document.getElementById('catalog-items');
+if(!host||!c)return;
+const source=sourceForCategory(id);
+host.innerHTML=renderEntityCards(a,source,'Aucune donnée de catalogue disponible pour le moment.');
+wireEntityCards(host,a.map(item=>({source,item})));
+}
 
-host.innerHTML=a.length
-?a.map(x=>`
-<label class="catalog-item">
-<span class="item-icon">${escapeHTML(x.icon||c.icon)}</span>
-<span class="item-copy">
-<strong>${escapeHTML(x.name||'Élément sans nom')}</strong>
-<small>${escapeHTML(x.description||x.category||'')}</small>
-</span>
-<input class="item-check" type="checkbox"
-data-check="${escapeHTML(x.id)}"
-${state.checks[x.id]?'checked':''}>
-</label>
-`).join('')
-:'<p class="muted">Cette liste sera remplie avec le catalogue français du jeu. Aucun élément n’est précoché.</p>';
+const SOURCE_LABELS={
+characters:'Personnages',recipes:'Recettes',resources:'Ressources & cultures',
+crops:'Ressources & cultures',crafting:'Artisanat',biomes:'Exploration',
+realms:'Exploration',creatures:'Créatures'
+};
 
-host.querySelectorAll('[data-check]').forEach(el=>{
-el.onchange=()=>{
-state.checks[el.dataset.check]=el.checked;
-saveState();
+function sourceItems(source){
+return Array.isArray(catalogData[source])?catalogData[source]:[];
+}
+
+function checkedLabel(source){
+if(source==='crafting')return 'Plan de fabrication obtenu';
+if(source==='recipes')return 'Recette connue';
+if(source==='creatures')return 'Créature découverte';
+if(source==='biomes'||source==='realms')return 'Lieu débloqué';
+return 'Élément découvert';
+}
+
+function renderEntityCards(items,source,emptyMessage='Aucun élément à afficher.'){
+if(!items.length)return `<p class="muted catalog-empty">${escapeHTML(emptyMessage)}</p>`;
+return `<div class="catalog-card-grid">${items.map(entry=>{
+const item=entry.item||entry;
+const itemSource=entry.source||source;
+const favorite=isFavorite(itemSource,item);
+const checked=isEntityChecked(itemSource,item);
+const description=item.description||item.category||item.location||item.method||'';
+return `<article class="catalog-card">
+<div class="catalog-card-top">
+<span class="catalog-card-icon">${escapeHTML(item.icon||'✦')}</span>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" type="button"
+data-favorite-source="${escapeHTML(itemSource)}" data-favorite-id="${escapeHTML(item.id)}"
+data-favorite-key="${escapeHTML(entityKey(itemSource,item))}"
+aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button>
+</div>
+<small class="favorite-source-label">${escapeHTML(SOURCE_LABELS[itemSource]||itemSource)}</small>
+<strong>${escapeHTML(item.name||'Élément sans nom')}</strong>
+${description?`<small>${escapeHTML(description)}</small>`:''}
+<label class="catalog-progress-check"><input type="checkbox"
+data-entity-check-source="${escapeHTML(itemSource)}" data-entity-check-id="${escapeHTML(item.id)}"
+data-entity-check-key="${escapeHTML(entityKey(itemSource,item))}"
+${checked?'checked':''}><span>${escapeHTML(checkedLabel(itemSource))}</span></label>
+</article>`;
+}).join('')}</div>`;
+}
+
+function wireEntityCards(host,items){
+host.querySelectorAll('[data-favorite-source]').forEach(button=>{
+button.onclick=()=>{
+const record=items.find(entry=>entityKey(entry.source,entry.item)===button.dataset.favoriteKey);
+if(!record)return;
+toggleFavorite(record.source,record.item);
+renderActiveDataPage();
 };
 });
+host.querySelectorAll('[data-entity-check-source]').forEach(input=>{
+input.onchange=()=>{
+const record=items.find(entry=>entityKey(entry.source,entry.item)===input.dataset.entityCheckKey);
+if(!record)return;
+toggleEntityCheck(record.source,record.item,input.checked);
+renderActiveDataPage();
+};
+});
+}
+
+const SUBCATEGORY_MATCHERS={
+cultures:item=>['Céréale','Céréale / huile','Légume','Légume / huile','Légume événementiel','Épice','Sucrerie'].includes(item.category),
+fruits:item=>['Fruit','Arbre fruitier','Buisson fruitier'].includes(item.category),
+fleurs:item=>item.category==='Fleurs',
+herbes_epices:item=>item.category==='Épice',
+poissons:item=>item.category==='Poissons et prises',
+gemmes:item=>item.category==='Gemmes et minéraux',
+materiaux:item=>item.category==='Matériaux et objets à récolter',
+objets_speciaux:item=>false,
+materiaux_rafines:item=>item.category==='Matériaux',
+objets_fonctionnels:item=>item.category==='Objets fonctionnels',
+enchantements:item=>item.category==='Potions et enchantements',
+meubles:item=>item.category==='Meubles et décorations',
+clotures_paves:item=>item.category==='Chemins et clôtures',
+autres_creations:item=>false
+};
+
+function renderDataCatalog(){
+const params=new URLSearchParams(window.location.search);
+const source=params.get('source')||document.body.dataset.catalogSource||'';
+const filter=params.get('filter')||'';
+const title=params.get('title')||'Catalogue';
+const titleHost=document.getElementById('catalog-page-title');
+const description=document.getElementById('catalog-page-description');
+const host=document.getElementById('catalog-items');
+if(!host)return;
+if(titleHost)titleHost.textContent=title;
+document.title=`${title} — Dreamlight Companion`;
+if(description){
+const notes={
+herbes_epices:'Le catalogue local distingue les épices, mais pas encore un groupe séparé pour les herbes.',
+objets_speciaux:'Aucune catégorie distincte « Objets spéciaux » n’existe dans les données locales.',
+materiaux_rafines:'Le JSON classe ces entrées sous « Matériaux »; leur correspondance avec « Matériaux raffinés » reste à vérifier.',
+autres_creations:'Aucune catégorie distincte « Autres créations » n’existe dans les données locales.'
+};
+description.textContent=notes[filter]||'';
+}
+const back=document.querySelector('.page-back');
+const parent=params.get('parent');
+if(back&&parent)back.href=parent.startsWith('pages/')?parent:`pages/${parent}`;
+if(back&&parent)back.textContent=`← Retour à ${params.get('parentTitle')||'la catégorie'}`;
+
+const all=sourceItems(source);
+const matcher=SUBCATEGORY_MATCHERS[filter];
+const base=matcher?all.filter(matcher):all;
+const types=[...new Set(base.map(item=>item.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+const query=catalogPageFilters.search.trim().toLocaleLowerCase('fr');
+const visible=base.filter(item=>{
+const text=[item.name,item.category,item.description,item.location,item.method].filter(Boolean).join(' ').toLocaleLowerCase('fr');
+return (!query||text.includes(query))&&
+(catalogPageFilters.type==='all'||item.category===catalogPageFilters.type);
+});
+const emptyMessage=all.length===0
+?'Aucune donnée de catalogue disponible pour le moment.'
+:'Aucun élément enregistré dans cette sous-catégorie.';
+
+host.innerHTML=`
+<div class="character-toolbar">
+<label class="character-search">⌕<input id="data-catalog-search" type="search" placeholder="Rechercher dans ce catalogue…" value="${escapeHTML(catalogPageFilters.search)}"></label>
+<button class="character-filter-toggle" id="data-catalog-filter-toggle" type="button">⚙ Filtres</button>
+</div>
+<div class="character-filters ${catalogPageFilters.show?'':'is-collapsed'}" id="data-catalog-filters">
+<label>Type<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>
+</div>
+<p class="character-count">${visible.length} élément(s) affiché(s) sur ${base.length}</p>
+${renderEntityCards(visible,source,emptyMessage)}`;
+
+const search=host.querySelector('#data-catalog-search');
+search.oninput=()=>{catalogPageFilters.search=search.value;renderDataCatalog();const next=host.querySelector('#data-catalog-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
+host.querySelector('#data-catalog-filter-toggle').onclick=()=>{catalogPageFilters.show=!catalogPageFilters.show;renderDataCatalog();};
+const type=host.querySelector('#data-catalog-type');
+type.value=catalogPageFilters.type;
+type.onchange=()=>{catalogPageFilters.type=type.value;renderDataCatalog();};
+wireEntityCards(host,base.map(item=>({source,item})));
+}
+
+function favoriteRecords(){
+return Object.keys(SOURCE_LABELS).flatMap(source=>
+sourceItems(source).filter(item=>isFavorite(source,item)).map(item=>({source,item}))
+);
+}
+
+function renderFavoritesCatalog(){
+const host=document.getElementById('catalog-items');
+if(!host)return;
+const records=favoriteRecords();
+const categoryKeys=[...new Set(Object.values(SOURCE_LABELS))].sort((a,b)=>a.localeCompare(b,'fr'));
+const query=favoritesFilters.search.trim().toLocaleLowerCase('fr');
+const visible=records.filter(({source,item})=>{
+const text=[item.name,item.category,item.description,item.location,item.method].filter(Boolean).join(' ').toLocaleLowerCase('fr');
+return (!query||text.includes(query))&&(favoritesFilters.category==='all'||SOURCE_LABELS[source]===favoritesFilters.category);
+});
+host.innerHTML=`<div class="character-toolbar">
+<label class="character-search">⌕<input id="favorites-search" type="search" placeholder="Rechercher dans mes favoris…" value="${escapeHTML(favoritesFilters.search)}"></label>
+<button class="character-filter-toggle" id="favorites-filter-toggle" type="button">⚙ Filtres</button>
+</div>
+<div class="character-filters ${favoritesFilters.show?'':'is-collapsed'}" id="favorites-filters">
+<label>Catégorie<select id="favorites-category"><option value="all">Toutes</option>${categoryKeys.map(category=>`<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join('')}</select></label>
+</div>
+${renderEntityCards(visible,null,records.length?'Aucun favori ne correspond à cette recherche ou à ce filtre.':'Aucun favori pour le moment. Utilise l’étoile sur une carte pour en ajouter.')}`;
+const search=host.querySelector('#favorites-search');
+search.oninput=()=>{favoritesFilters.search=search.value;renderFavoritesCatalog();const next=host.querySelector('#favorites-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
+host.querySelector('#favorites-filter-toggle').onclick=()=>{favoritesFilters.show=!favoritesFilters.show;renderFavoritesCatalog();};
+const category=host.querySelector('#favorites-category');
+category.value=favoritesFilters.category;
+category.onchange=()=>{favoritesFilters.category=category.value;renderFavoritesCatalog();};
+wireEntityCards(host,records);
+}
+
+function renderCreatureCatalog(){
+const host=document.getElementById('catalog-items');
+if(!host)return;
+renderDataCatalog();
+}
+
+function renderActiveDataPage(){
+if(document.body.dataset.initialCategory==='favorites')renderFavoritesCatalog();
+else if(document.body.dataset.initialCategory==='creatures')renderCreatureCatalog();
+else if(document.body.dataset.catalogPage==='true')renderDataCatalog();
+else if(document.body.dataset.initialCategory==='recipes')renderRecipes();
+else if(document.body.dataset.initialCategory==='characters')renderCharacters();
 }
 
 function filteredRecipes(){
@@ -439,8 +663,8 @@ if(recipeFilters.ingredient!=='all'&&
 i.name===recipeFilters.ingredient
 ))return false;
 
-if(recipeFilters.status==='discovered'&&!state.checks[recipe.id])return false;
-if(recipeFilters.status==='undiscovered'&&state.checks[recipe.id])return false;
+if(recipeFilters.status==='discovered'&&!isEntityChecked('recipes',recipe))return false;
+if(recipeFilters.status==='undiscovered'&&isEntityChecked('recipes',recipe))return false;
 
 return true;
 });
@@ -516,12 +740,14 @@ ${(catalogData.recipes||[]).length}
 ${list.length
 ?list.map(recipe=>`
 <div class="recipe-card">
+<div class="catalog-card-top">
 <strong>${escapeHTML(recipe.name||'Recette sans nom')}</strong>
-<label>
-<input type="checkbox" data-check="${escapeHTML(recipe.id)}"
-${state.checks[recipe.id]?'checked':''}>
-Recette découverte
-</label>
+<button class="favorite-toggle ${isFavorite('recipes',recipe)?'is-favorite':''}"
+type="button" data-favorite="${escapeHTML(recipe.id)}"
+aria-label="${isFavorite('recipes',recipe)?'Retirer des':'Ajouter aux'} favoris">${isFavorite('recipes',recipe)?'★':'☆'}</button>
+</div>
+<label class="catalog-progress-check"><input type="checkbox" data-check="${escapeHTML(recipe.id)}"
+${isEntityChecked('recipes',recipe)?'checked':''}><span>Recette connue</span></label>
 </div>
 `).join('')
 :'<p class="muted">Aucune recette à afficher pour le moment.</p>'}
@@ -531,7 +757,11 @@ Recette découverte
 const search=host.querySelector('#recipe-search');
 search.oninput=()=>{
 recipeFilters.search=search.value;
+const position=search.selectionStart;
 renderRecipes();
+const next=host.querySelector('#recipe-search');
+next.focus();
+next.setSelectionRange(position,position);
 };
 
 host.querySelector('#recipe-toggle-filters').onclick=()=>{
@@ -569,8 +799,16 @@ renderRecipes();
 };
 host.querySelectorAll('[data-check]').forEach(el=>{
 el.onchange=()=>{
-state.checks[el.dataset.check]=el.checked;
-saveState();
+const recipe=(catalogData.recipes||[]).find(item=>item.id===el.dataset.check);
+if(recipe)toggleEntityCheck('recipes',recipe,el.checked);
+renderRecipes();
+};
+});
+host.querySelectorAll('[data-favorite]').forEach(el=>{
+el.onclick=()=>{
+const recipe=(catalogData.recipes||[]).find(item=>item.id===el.dataset.favorite);
+if(!recipe)return;
+toggleFavorite('recipes',recipe);
 renderRecipes();
 };
 });
@@ -584,9 +822,6 @@ if(q&&
 !ch.name.toLocaleLowerCase('fr').includes(q)&&
 !(ch.universe||'').toLocaleLowerCase('fr').includes(q)
 )return false;
-
-if(filters.unlocked==='yes'&&!p.unlocked)return false;
-if(filters.unlocked==='no'&&p.unlocked)return false;
 
 if(filters.friendship!=='all'&&
 String(p.friendship_level)!==filters.friendship
@@ -631,14 +866,6 @@ value="${escapeHTML(filters.search)}">
 <div class="character-filters ${filters.show?'':'is-collapsed'}"
 id="character-filters">
 
-<label>Déblocage
-<select id="f-unlocked">
-<option value="all">Tous</option>
-<option value="yes">Débloqués</option>
-<option value="no">Non débloqués</option>
-</select>
-</label>
-
 <label>Niveau d'amitié
 <select id="f-friendship">
 <option value="all">Tous les niveaux</option>
@@ -680,11 +907,17 @@ ${(catalogData.characters||[]).length}
 ${list.map(ch=>{
 const p=progress(ch);
 const r=ROLES.find(x=>x.id===p.assigned_role);
+const favorite=isFavorite('characters',ch);
 
 return `
-<button class="character-card"
-data-character="${ch.id}" type="button">
-
+<article class="character-card">
+<button class="favorite-toggle character-favorite ${favorite?'is-favorite':''}" type="button"
+data-character-favorite="${ch.id}" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button>
+<label class="character-unlocked-check" title="Indiquer si le personnage est débloqué">
+<input type="checkbox" data-character-unlocked="${ch.id}" ${p.unlocked?'checked':''}>
+<span class="visually-hidden">Personnage débloqué</span>
+</label>
+<button class="character-card-open" data-character="${ch.id}" type="button">
 <span class="character-avatar">
 ${ch.image
 ?`<img src="${escapeHTML(ch.image)}" alt="">`
@@ -704,8 +937,8 @@ Amitié ${p.friendship_level}/10
 <span class="character-role">
 ${r?`${roleIcon(r)}<small>${r.label}</small>`:'Rôle non attribué'}
 </span>
-
-</button>`;
+</button>
+</article>`;
 }).join('')}
 </div>
 
@@ -731,7 +964,6 @@ renderCharacters();
 };
 
 [
-['f-unlocked','unlocked'],
 ['f-friendship','friendship'],
 ['f-role','role'],
 ['f-biome','biome']
@@ -747,7 +979,6 @@ renderCharacters();
 host.querySelector('#reset-filters').onclick=()=>{
 filters={
 search:'',
-unlocked:'all',
 friendship:'all',
 role:'all',
 biome:'all',
@@ -760,6 +991,28 @@ host.querySelectorAll('[data-character]').forEach(b=>{
 b.onclick=()=>{
 characterListScrollY=getPageScrollY();
 openCharacter(b.dataset.character);
+};
+});
+
+host.querySelectorAll('[data-character-unlocked]').forEach(input=>{
+input.onchange=()=>{
+const id=input.dataset.characterUnlocked;
+const character=(catalogData.characters||[]).find(item=>item.id===id);
+if(!character)return;
+const value=progress(character);
+value.unlocked=input.checked;
+state.characterProgress[id]=value;
+saveState();
+renderCharacters();
+};
+});
+
+host.querySelectorAll('[data-character-favorite]').forEach(button=>{
+button.onclick=()=>{
+const character=(catalogData.characters||[]).find(item=>item.id===button.dataset.characterFavorite);
+if(!character)return;
+toggleFavorite('characters',character);
+renderCharacters();
 };
 });
 
@@ -788,6 +1041,11 @@ host.innerHTML=`
 </button>
 
 <div class="character-detail">
+
+<button class="favorite-toggle character-detail-favorite ${isFavorite('characters',ch)?'is-favorite':''}"
+type="button" id="character-detail-favorite" aria-label="${isFavorite('characters',ch)?'Retirer des':'Ajouter aux'} favoris">
+${isFavorite('characters',ch)?'★':'☆'} ${isFavorite('characters',ch)?'En favori':'Ajouter aux favoris'}
+</button>
 
 <div class="character-detail-avatar">
 ${ch.image
@@ -850,6 +1108,11 @@ class="${!p.assigned_role?'selected':''}">
 `;
 
 host.querySelector('#character-back').onclick=returnToCharacterList;
+
+host.querySelector('#character-detail-favorite').onclick=()=>{
+toggleFavorite('characters',ch);
+openCharacter(id);
+};
 
 host.querySelectorAll('[data-unlocked]').forEach(b=>{
 b.onclick=()=>{
@@ -933,16 +1196,15 @@ const dy=e.clientY-pointerStart.y;
 pointerStart=null;
 
 if(dx>85&&Math.abs(dx)>Math.abs(dy)*1.4){
-if(window.location.pathname.endsWith('categories.html')){
-window.location.href='index.html';
-return;
-}
-
 if(currentCharacterId){
 returnToCharacterList();
 }
 }
 });
+
+document.addEventListener('pointercancel',()=>{
+pointerStart=null;
+},{passive:true});
 
 function renderGoals(){
 const host=document.getElementById('goals-list');
@@ -1234,5 +1496,6 @@ renderSessions();
 }
 loadCatalogs().then(()=>{
 const initialCategory=document.body.dataset.initialCategory;
-if(initialCategory)openCategory(initialCategory);
+if(document.body.dataset.catalogPage==='true')renderDataCatalog();
+else if(initialCategory)openCategory(initialCategory);
 });

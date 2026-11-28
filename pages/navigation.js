@@ -41,4 +41,9 @@
 
     window.location.href = backLink.href;
   }, { passive: true });
+
+  document.addEventListener('pointercancel', () => {
+    touchStart = null;
+    characterDetailAtStart = false;
+  }, { passive: true });
 })();
