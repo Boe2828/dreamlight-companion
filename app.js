@@ -50,6 +50,7 @@ goals:[]
 
 let state=loadState(),
 catalogData={},
+catalogMetadata={},
 filters={
 search:'',
 friendship:'all',
@@ -402,17 +403,25 @@ catalogData[c.id]=[];
 }
 }));
 
-if(document.body.dataset.catalogPage==='true'||document.body.dataset.initialCategory==='favorites')await Promise.all([
+if(document.body.dataset.catalogPage==='true'||document.body.dataset.initialCategory==='favorites'){
+const extendedFiles=[
 ['crops','crops.json'],
 ['realms','realms.json']
-].map(async([id,file])=>{
+];
+const requestedSource=new URLSearchParams(window.location.search).get('source');
+if(requestedSource==='crops_base_game'||document.body.dataset.initialCategory==='favorites'){
+extendedFiles.push(['crops_base_game','crops_base_game.json']);
+}
+await Promise.all(extendedFiles.map(async([id,file])=>{
 try{
 const response=await fetch('data/'+file+'?v=20261128-1',{cache:'no-store'});
 if(!response.ok)throw Error();
 const data=await response.json();
 catalogData[id]=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
+if(id==='crops_base_game')catalogMetadata[id]={currency:data.currency||null,scope:data.scope||null};
 }catch{catalogData[id]=[];}
 }));
+}
 
 renderCategories();
 updateProgress();
@@ -456,7 +465,7 @@ wireEntityCards(host,a.map(item=>({source,item})));
 
 const SOURCE_LABELS={
 characters:'Personnages',recipes:'Recettes',resources:'Ressources & cultures',
-crops:'Ressources & cultures',crafting:'Artisanat',biomes:'Exploration',
+crops:'Ressources & cultures',crops_base_game:'Ressources & cultures',crafting:'Artisanat',biomes:'Exploration',
 realms:'Exploration',creatures:'Créatures'
 };
 
@@ -468,6 +477,7 @@ function checkedLabel(source){
 if(source==='crafting')return 'Plan de fabrication obtenu';
 if(source==='recipes')return 'Recette connue';
 if(source==='creatures')return 'Créature découverte';
+if(source==='crops_base_game')return 'Culture débloquée';
 if(source==='biomes'||source==='realms')return 'Lieu débloqué';
 return 'Élément découvert';
 }
@@ -518,8 +528,86 @@ renderActiveDataPage();
 });
 }
 
+function renderCropCards(items){
+if(!items.length)return '<p class="muted catalog-empty">Aucune culture ne correspond à cette recherche ou à ce filtre.</p>';
+return `<div class="catalog-card-grid">${items.map(item=>{
+const favorite=isFavorite('crops_base_game',item);
+const checked=isEntityChecked('crops_base_game',item);
+return `<article class="catalog-card crop-card">
+<div class="catalog-card-top"><span class="catalog-card-icon">${escapeHTML(item.category||'Culture')}</span>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" type="button" data-crop-favorite="${escapeHTML(item.id)}" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+<button class="crop-card-open" type="button" data-crop-open="${escapeHTML(item.id)}">
+<strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.nativeBiome||'')}</small>
+</button>
+<label class="catalog-progress-check"><input type="checkbox" data-crop-check="${escapeHTML(item.id)}" ${checked?'checked':''}><span>Culture débloquée</span></label>
+</article>`;
+}).join('')}</div>`;
+}
+
+function cropFact(label,value,suffix=''){
+if(value===null||value===undefined||value==='')return '';
+const shown=typeof value==='number'?value.toLocaleString('fr-FR'):value;
+return `<div class="crop-fact"><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(shown)}${suffix?` ${escapeHTML(suffix)}`:''}</dd></div>`;
+}
+
+function renderCropDetail(item){
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const currency=catalogMetadata.crops_base_game?.currency;
+const favorite=isFavorite('crops_base_game',item);
+const image=item.image
+?`<img class="crop-detail-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">`
+:'<div class="crop-image-placeholder" aria-label="Image en attente"><span>Image à ajouter</span></div>';
+host.innerHTML=`
+<button class="character-back crop-detail-back" id="crop-detail-back" type="button">← Retour au catalogue des cultures</button>
+<article class="crop-detail">
+<div class="crop-detail-heading"><h3>${escapeHTML(item.name)}</h3>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" id="crop-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+${image}
+${item.category?`<p class="crop-detail-category">${escapeHTML(item.category)}</p>`:''}
+<dl class="crop-facts">
+${cropFact('Prix des graines',item.seedPrice,currency)}
+${cropFact('Étal de Dingo',item.seedSource)}
+${cropFact('Biome',item.nativeBiome)}
+${cropFact('Temps de pousse',item.growTimeMinutes,'min')}
+${cropFact('Nombre d’arrosages',item.waterings)}
+${cropFact('Rendement de base',item.baseYield)}
+${cropFact('Prix de vente par unité',item.sellPricePerUnit,currency)}
+${cropFact('Énergie',item.energy)}
+</dl>
+${item.notes?`<p class="crop-detail-note">${escapeHTML(item.notes)}</p>`:''}
+</article>`;
+host.querySelector('#crop-detail-back').onclick=renderDataCatalog;
+host.querySelector('#crop-detail-favorite').onclick=()=>{
+toggleFavorite('crops_base_game',item);
+renderCropDetail(item);
+};
+}
+
+function wireCropCards(host,items){
+host.querySelectorAll('[data-crop-open]').forEach(button=>{
+button.onclick=()=>renderCropDetail(items.find(item=>item.id===button.dataset.cropOpen));
+});
+host.querySelectorAll('[data-crop-favorite]').forEach(button=>{
+button.onclick=()=>{
+const item=items.find(entry=>entry.id===button.dataset.cropFavorite);
+if(!item)return;
+toggleFavorite('crops_base_game',item);
+renderDataCatalog();
+};
+});
+host.querySelectorAll('[data-crop-check]').forEach(input=>{
+input.onchange=()=>{
+const item=items.find(entry=>entry.id===input.dataset.cropCheck);
+if(!item)return;
+toggleEntityCheck('crops_base_game',item,input.checked);
+renderDataCatalog();
+};
+});
+}
+
 const SUBCATEGORY_MATCHERS={
-cultures:item=>['Céréale','Céréale / huile','Légume','Légume / huile','Légume événementiel','Épice','Sucrerie'].includes(item.category),
+cultures:item=>['Culture','Céréale','Céréale / huile','Légume','Légume / huile','Légume événementiel','Épice','Sucrerie'].includes(item.category),
 fruits:item=>['Fruit','Arbre fruitier','Buisson fruitier'].includes(item.category),
 fleurs:item=>item.category==='Fleurs',
 herbes_epices:item=>item.category==='Épice',
@@ -553,7 +641,9 @@ objets_speciaux:'Aucune catégorie distincte « Objets spéciaux » n’existe d
 materiaux_rafines:'Le JSON classe ces entrées sous « Matériaux »; leur correspondance avec « Matériaux raffinés » reste à vérifier.',
 autres_creations:'Aucune catégorie distincte « Autres créations » n’existe dans les données locales.'
 };
-description.textContent=notes[filter]||'';
+description.textContent=source==='crops_base_game'
+?(catalogMetadata.crops_base_game?.scope||'')
+:(notes[filter]||'');
 }
 const back=document.querySelector('.page-back');
 const parent=params.get('parent');
@@ -566,7 +656,10 @@ const base=matcher?all.filter(matcher):all;
 const types=[...new Set(base.map(item=>item.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
 const query=catalogPageFilters.search.trim().toLocaleLowerCase('fr');
 const visible=base.filter(item=>{
-const text=[item.name,item.category,item.description,item.location,item.method].filter(Boolean).join(' ').toLocaleLowerCase('fr');
+const cropFields=source==='crops_base_game'
+?[item.seedSource,item.nativeBiome,item.seedPrice,item.growTimeMinutes,item.waterings,item.baseYield,item.sellPricePerUnit,item.energy]
+:[];
+const text=[item.name,item.category,item.description,item.location,item.method,...cropFields].filter(Boolean).join(' ').toLocaleLowerCase('fr');
 return (!query||text.includes(query))&&
 (catalogPageFilters.type==='all'||item.category===catalogPageFilters.type);
 });
@@ -583,7 +676,7 @@ host.innerHTML=`
 <label>Type<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>
 </div>
 <p class="character-count">${visible.length} élément(s) affiché(s) sur ${base.length}</p>
-${renderEntityCards(visible,source,emptyMessage)}`;
+${source==='crops_base_game'?renderCropCards(visible):renderEntityCards(visible,source,emptyMessage)}`;
 
 const search=host.querySelector('#data-catalog-search');
 search.oninput=()=>{catalogPageFilters.search=search.value;renderDataCatalog();const next=host.querySelector('#data-catalog-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
@@ -591,7 +684,8 @@ host.querySelector('#data-catalog-filter-toggle').onclick=()=>{catalogPageFilter
 const type=host.querySelector('#data-catalog-type');
 type.value=catalogPageFilters.type;
 type.onchange=()=>{catalogPageFilters.type=type.value;renderDataCatalog();};
-wireEntityCards(host,base.map(item=>({source,item})));
+if(source==='crops_base_game')wireCropCards(host,base);
+else wireEntityCards(host,base.map(item=>({source,item})));
 }
 
 function favoriteRecords(){
@@ -1059,15 +1153,7 @@ ${escapeHTML(ch.universe||'Personnage')}
 
 <h3>${escapeHTML(ch.name)}</h3>
 
-<section class="detail-field">
-<h4>Personnage débloqué</h4>
-<div class="choice-row">
-<button data-unlocked="yes"
-class="${p.unlocked?'selected':''}">Oui</button>
-<button data-unlocked="no"
-class="${!p.unlocked?'selected':''}">Non</button>
-</div>
-</section>
+${p.unlocked?'<p class="character-status is-unlocked"><span aria-hidden="true">✓</span> Débloqué</p>':''}
 
 <section class="detail-field">
 <h4>
@@ -1113,16 +1199,6 @@ host.querySelector('#character-detail-favorite').onclick=()=>{
 toggleFavorite('characters',ch);
 openCharacter(id);
 };
-
-host.querySelectorAll('[data-unlocked]').forEach(b=>{
-b.onclick=()=>{
-const v=progress(ch);
-v.unlocked=b.dataset.unlocked==='yes';
-state.characterProgress[id]=v;
-saveState();
-openCharacter(id);
-};
-});
 
 host.querySelectorAll('[data-friendship]').forEach(b=>{
 b.onclick=()=>{

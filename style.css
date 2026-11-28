@@ -1250,6 +1250,122 @@ footer {
     transition: none;
   }
 }
+
+/* Fiches détaillées des cultures du jeu de base */
+.crop-card-open {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+}
+
+.crop-card-open strong {
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.crop-card-open small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.crop-detail {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fffdf9;
+}
+
+.crop-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.crop-detail-heading h3 {
+  margin: 0;
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.crop-image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  margin-bottom: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: #f8f3ea;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.crop-detail-image {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
+.crop-detail-category {
+  margin: 0 0 10px;
+  color: var(--rose);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.crop-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.crop-fact {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffaf5;
+}
+
+.crop-fact dt {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.crop-fact dd {
+  margin: 4px 0 0;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.crop-detail-note {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 420px) {
+  .crop-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* Correction affichage mobile du catalogue */
 #catalog-view,
 #catalog-items,
