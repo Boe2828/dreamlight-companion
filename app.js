@@ -1653,6 +1653,10 @@ aria-label="${isFavorite('recipes',recipe)?'Retirer des':'Ajouter aux'} favoris"
 </div>
 <label class="catalog-progress-check"><input type="checkbox" data-check="${escapeHTML(recipe.id)}"
 ${isEntityChecked('recipes',recipe)?'checked':''}><span>Recette connue</span></label>
+<div class="recipe-details">
+<div class="recipe-details-stats"><span>${recipe.stars===null?'Étoiles à compléter':`${escapeHTML(recipe.stars)} / 5 étoiles`}</span><span>${recipe.price===null?'Prix de vente à compléter':`${escapeHTML(recipe.price)} pièces étoiles`}</span><span>${recipe.energy===null?'Énergie à compléter':`${escapeHTML(recipe.energy)} énergie`}</span></div>
+<p class="recipe-details-ingredients">Ingrédients : ${(Array.isArray(recipe.ingredients)&&recipe.ingredients.length)?escapeHTML(recipe.ingredients.map(ingredient=>`${Number(ingredient.quantity)||1} × ${ingredient.name}`).join(' · ')):'À compléter'}</p>
+</div>
 </div>
 `).join('')
 :'<p class="muted">Aucune recette à afficher pour le moment.</p>'}

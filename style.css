@@ -1055,6 +1055,26 @@ footer {
   overflow-wrap: anywhere;
 }
 
+.recipe-details {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.recipe-details-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+}
+
+.recipe-details-ingredients {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .catalog-card > small {
   color: var(--muted);
   font-size: 10px;
