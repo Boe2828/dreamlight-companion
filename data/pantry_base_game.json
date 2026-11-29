@@ -9,7 +9,7 @@
     "Les prix et énergies proviennent des pages d'ingrédients du Dreamlight Valley Wiki; les valeurs inconnues restent null."
   ],
   "items": [
-    {"id":"cocoa-bean","name":"Fève de cacao","itemType":"Sucreries","location":"Cacaoyers — Bayou de la confiance et Plateau ensoleillé; vente occasionnelle au stand de Dingo du Plateau ensoleillé","unlockCondition":null,"buyPrice":75,"sellPrice":38,"energy":450,"image":null},
+    {"id":"cocoa-bean","name":"Fève de cacao","itemType":"Sucreries","location":"Cacaoyers — Bayou de la confiance et Plateau ensoleillé; vente occasionnelle au stand de Dingo du Plateau ensoleillé","unlockCondition":null,"buyPrice":75,"sellPrice":38,"energy":450,"image":"assets/resources/fruits/cocoa_bean.png"},
     {"id":"chrysanthemum-tea-leaves","name":"Feuilles de thé au chrysanthème","itemType":"Épice","location":"Étal de thé de Mulan","unlockCondition":"Étal obtenu pendant la quête de niveau 2 de Mulan « Un entraînement quotidien »","buyPrice":0,"sellPrice":25,"energy":25,"image":null},
     {"id":"jasmine-tea-leaves","name":"Feuilles de thé au jasmin","itemType":"Épice","location":"Étal de thé de Mulan","unlockCondition":"Étal obtenu pendant la quête de niveau 2 de Mulan « Un entraînement quotidien »","buyPrice":0,"sellPrice":25,"energy":25,"image":null},
     {"id":"oolong-tea-leaves","name":"Feuilles de thé oolong","itemType":"Épice","location":"Étal de thé de Mulan","unlockCondition":"Étal obtenu pendant la quête de niveau 2 de Mulan « Un entraînement quotidien »","buyPrice":0,"sellPrice":25,"energy":25,"image":null},

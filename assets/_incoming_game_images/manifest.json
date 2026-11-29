@@ -1,0 +1,16 @@
+{
+  "project": "Dreamlight Companion",
+  "generatedBy": "tools/download_dreamlight_images.py",
+  "source": "Dreamlight Valley Wiki",
+  "sourceUrl": "https://dreamlightvalleywiki.com/",
+  "licenseNotice": "Wiki text is CC BY-NC-SA 4.0. Game images/assets remain © Disney/Gameloft. Use only for this personal/non-commercial companion project; verify permissions before redistribution or commercial use.",
+  "categoriesRequested": [
+    "Item Images",
+    "Fish Images",
+    "Flower Images",
+    "Meal Images"
+  ],
+  "fileCount": 0,
+  "downloadedCount": 0,
+  "files": []
+}

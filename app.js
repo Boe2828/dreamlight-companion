@@ -731,9 +731,10 @@ const detailDescription=DETAIL_CATALOG_SOURCES.has(itemSource)
 :'';
 const description=item.description||item.category||detailDescription||(itemSource==='guide_jeu_base_game'?item.summary:'')||item.location||item.method||'';
 const title=item.name||item.title||'Élément sans nom';
+const catalogImage=item.image&&(itemSource==='fruits_base_game'||(itemSource==='pantry_base_game'&&item.id==='cocoa-bean'));
 return `<article class="catalog-card">
 <div class="catalog-card-top">
-<span class="catalog-card-icon">${escapeHTML(item.icon||(itemSource==='dream_castle'?'🏰':'✦'))}</span>
+${catalogImage?`<img class="catalog-card-image" src="${escapeHTML(item.image)}" alt="">`:`<span class="catalog-card-icon">${escapeHTML(item.icon||(itemSource==='dream_castle'?'🏰':'✦'))}</span>`}
 <button class="favorite-toggle ${favorite?'is-favorite':''}" type="button"
 data-favorite-source="${escapeHTML(itemSource)}" data-favorite-id="${escapeHTML(item.id)}"
 data-favorite-key="${escapeHTML(entityKey(itemSource,item))}"

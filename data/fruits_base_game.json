@@ -11,7 +11,7 @@
     "La quantité correspond à la récolte standard par arbre ou buisson, sans bonus de compagnon.",
     "Le prix de vente et l'énergie sont indiqués par unité.",
     "Les noms français sont proposés pour l'interface et pourront être ajustés si le libellé exact en jeu diffère.",
-    "Les images sont laissées à null pour ajouter ultérieurement les véritables visuels du jeu."
+    "Les images disponibles sont référencées par chemin local ; les éléments sans visuel fourni restent à null."
   ],
   "items": [
     {
@@ -27,7 +27,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 25,
       "energy": 300,
-      "image": null,
+      "image": "assets/resources/fruits/apple.png",
       "notes": "Les pommiers peuvent être déplacés."
     },
     {
@@ -44,7 +44,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 29,
       "energy": 350,
-      "image": null,
+      "image": "assets/resources/fruits/banana.png",
       "notes": "Les bananiers peuvent être déplacés."
     },
     {
@@ -60,7 +60,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 29,
       "energy": 350,
-      "image": null,
+      "image": "assets/resources/fruits/blueberry.png",
       "notes": "Les buissons peuvent être déplacés."
     },
     {
@@ -76,7 +76,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 83,
       "energy": 500,
-      "image": null,
+      "image": "assets/resources/fruits/cherry.png",
       "notes": "Les cerisiers peuvent être déplacés."
     },
     {
@@ -92,7 +92,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 42,
       "energy": 500,
-      "image": null,
+      "image": "assets/resources/fruits/coconut.png",
       "notes": "Disponible après la quête liée à l'anguille de Maui ; les cocotiers peuvent être déplacés."
     },
     {
@@ -141,7 +141,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 50,
       "energy": 600,
-      "image": null,
+      "image": "assets/resources/fruits/gooseberry.png",
       "notes": "Les buissons peuvent être déplacés."
     },
     {
@@ -157,7 +157,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 33,
       "energy": 400,
-      "image": null,
+      "image": "assets/resources/fruits/lemon.png",
       "notes": "Les citronniers peuvent être déplacés."
     },
     {
@@ -173,7 +173,7 @@
       "harvestQuantity": 3,
       "sellPricePerUnit": 21,
       "energy": 275,
-      "image": null,
+      "image": "assets/resources/fruits/raspberry.png",
       "notes": "Les buissons peuvent être déplacés."
     }
   ]

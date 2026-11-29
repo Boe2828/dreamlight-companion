@@ -1376,6 +1376,13 @@ body:not(.home-page):not(.category-directory):not(.character-directory) .detail-
   font-size: 18px;
 }
 
+.catalog-card-image {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
 .favorite-toggle {
   display: inline-grid;
   place-items: center;
