@@ -1,1 +1,5742 @@
-[]
+[
+  {
+    "energy": 2102,
+    "category": "Entrée",
+    "stars": 5,
+    "price": 556,
+    "name": "Harengs saumurés d'Arendelle",
+    "ingredients": [
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Hareng",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-arendellian-pickled-herring"
+  },
+  {
+    "energy": 1272,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 606,
+    "name": "Gougères aux poivrons",
+    "ingredients": [
+      {
+        "name": "Poivron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-bell-pepper-puffs"
+  },
+  {
+    "energy": 1881,
+    "category": "Entrée",
+    "stars": 4,
+    "price": 948,
+    "name": "Buñuelos",
+    "ingredients": [
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-bunuelos"
+  },
+  {
+    "energy": 482,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 216,
+    "name": "Plateau de fromages",
+    "ingredients": [
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-cheese-platter"
+  },
+  {
+    "energy": 1382,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 669,
+    "name": "Gougères au piment",
+    "ingredients": [
+      {
+        "name": "Piment",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-chili-pepper-puffs"
+  },
+  {
+    "energy": 644,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 69,
+    "name": "Thé au chrysanthème",
+    "ingredients": [
+      {
+        "name": "Feuilles de thé au chrysanthème",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Myrtille",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-chrysanthemum-tea"
+  },
+  {
+    "energy": 730,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 43,
+    "name": "Café",
+    "ingredients": [
+      {
+        "name": "Grain de café",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-coffee"
+  },
+  {
+    "energy": 80,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 2,
+    "name": "Crackers",
+    "ingredients": [
+      {
+        "category": "grain",
+        "name": "N’importe quelle céréale",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-crackers"
+  },
+  {
+    "energy": 1138,
+    "category": "Entrée",
+    "stars": 4,
+    "price": 576,
+    "name": "Soupe crémeuse",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-creamy-soup"
+  },
+  {
+    "energy": 83,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 26,
+    "name": "Crudités",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-crudités"
+  },
+  {
+    "energy": 1550,
+    "category": "Entrée",
+    "stars": 4,
+    "price": 316,
+    "name": "Soda de rêve",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fruit de Dreamlight",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-dream-fizz"
+  },
+  {
+    "energy": 1941,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 991,
+    "name": "Gougères à l'aubergine",
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-eggplant-puffs"
+  },
+  {
+    "energy": 342,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 304,
+    "name": "Frites",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Colza",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-french-fries"
+  },
+  {
+    "energy": 821,
+    "category": "Entrée",
+    "stars": 4,
+    "price": 556,
+    "name": "Gaspacho",
+    "ingredients": [
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-gazpacho"
+  },
+  {
+    "energy": 180,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 20,
+    "name": "Salade verte",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-green-salad"
+  },
+  {
+    "energy": 349,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 796,
+    "name": "Légumes grillés",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-grilled-vegetables"
+  },
+  {
+    "energy": 161,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 33,
+    "name": "Plat de légumes grillés",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-grilled-veggie-platter"
+  },
+  {
+    "energy": 578,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 264,
+    "name": "Oeufs durs",
+    "ingredients": [
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-hard-boiled-eggs"
+  },
+  {
+    "energy": 127,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 56,
+    "name": "Thé au jasmin",
+    "ingredients": [
+      {
+        "name": "Feuilles de thé au jasmin",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-jasmine-tea"
+  },
+  {
+    "energy": 1810,
+    "category": "Entrée",
+    "stars": 5,
+    "price": 340,
+    "name": "Grand plateau de fruits de mer",
+    "ingredients": [
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-large-seafood-platter"
+  },
+  {
+    "energy": 1358,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 345,
+    "name": "Café crème",
+    "ingredients": [
+      {
+        "name": "Grain de café",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-latte"
+  },
+  {
+    "energy": 2246,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 425,
+    "name": "Mocha",
+    "ingredients": [
+      {
+        "name": "Grain de café",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mocha"
+  },
+  {
+    "energy": 99,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 136,
+    "name": "Soupe d'okras",
+    "ingredients": [
+      {
+        "name": "Okra",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-okra-soup"
+  },
+  {
+    "energy": 1392,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 798,
+    "name": "Gougères aux oignons",
+    "ingredients": [
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-onion-puffs"
+  },
+  {
+    "energy": 516,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 59,
+    "name": "Thé oolong",
+    "ingredients": [
+      {
+        "name": "Feuilles de thé Oolong",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Framboise",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-oolong-tea"
+  },
+  {
+    "energy": 1155,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 367,
+    "name": "Plateau d'huîtres",
+    "ingredients": [
+      {
+        "name": "Huître",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-oyster-platter"
+  },
+  {
+    "energy": 993,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 146,
+    "name": "Thé à la menthe poivrée",
+    "ingredients": [
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Menthe",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-peppermint-tea"
+  },
+  {
+    "energy": 723,
+    "category": "Entrée",
+    "stars": 4,
+    "price": 305,
+    "name": "Hareng saumuré",
+    "ingredients": [
+      {
+        "name": "Hareng",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-pickled-herring"
+  },
+  {
+    "energy": 1984,
+    "category": "Entrée",
+    "stars": 5,
+    "price": 1400,
+    "name": "Soupe de pommes de terre et de poireaux",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Poireau",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-potato-leek-soup"
+  },
+  {
+    "energy": 1333,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 736,
+    "name": "Gougères aux pommes de terre",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-potato-puffs"
+  },
+  {
+    "energy": 461,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 215,
+    "name": "Potage",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-pottage"
+  },
+  {
+    "energy": 1466,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 1400,
+    "name": "Gougères à la citrouille",
+    "ingredients": [
+      {
+        "name": "Citrouille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-pumpkin-puffs"
+  },
+  {
+    "energy": 1431,
+    "category": "Entrée",
+    "stars": 4,
+    "price": 1500,
+    "name": "Potage à la citrouille",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citrouille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-pumpkin-soup"
+  },
+  {
+    "energy": 230,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 151,
+    "name": "Purée",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-puree"
+  },
+  {
+    "energy": 221,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 313,
+    "name": "Asperges rôties",
+    "ingredients": [
+      {
+        "name": "Asperge",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Colza",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-roasted-asparagus"
+  },
+  {
+    "energy": 139,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 9,
+    "name": "Salade",
+    "ingredients": [
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-salad"
+  },
+  {
+    "energy": 712,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 286,
+    "name": "Sauté de champignons",
+    "ingredients": [
+      {
+        "name": "Champignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sauteed-mushrooms"
+  },
+  {
+    "energy": 242,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 54,
+    "name": "Hors-d'oeuvre de fruits de mer",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-seafood-appetizer"
+  },
+  {
+    "energy": 458,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 116,
+    "name": "Plateau de fruits de mer",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-seafood-platter"
+  },
+  {
+    "energy": 722,
+    "category": "Entrée",
+    "stars": 5,
+    "price": 322,
+    "name": "Boulettes de sésame",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Soja",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Algues",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sesame-balls"
+  },
+  {
+    "energy": 2386,
+    "category": "Entrée",
+    "stars": 4,
+    "price": 1200,
+    "name": "Soufflé",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-souffle"
+  },
+  {
+    "energy": 1742,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 431,
+    "name": "Hareng doux",
+    "ingredients": [
+      {
+        "name": "Hareng",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sweet-herring"
+  },
+  {
+    "energy": 1378,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 91,
+    "name": "Sandwichs pour le thé",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Cerise",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-tea-sandwiches"
+  },
+  {
+    "energy": 83,
+    "category": "Entrée",
+    "stars": 1,
+    "price": 26,
+    "name": "Soupe à la tomate",
+    "ingredients": [
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-tomato-soup"
+  },
+  {
+    "energy": 120,
+    "category": "Entrée",
+    "stars": 2,
+    "price": 20,
+    "name": "Soupe aux légumes",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-vegetable-soup"
+  },
+  {
+    "energy": 1216,
+    "category": "Entrée",
+    "stars": 3,
+    "price": 632,
+    "name": "Gougères à la courgette",
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-zucchini-puffs"
+  },
+  {
+    "energy": 1572,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 271,
+    "name": "Saumon glacé au cidre",
+    "ingredients": [
+      {
+        "name": "Pomme",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Saumon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-apple-cider-glazed-salmon"
+  },
+  {
+    "energy": 1894,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 767,
+    "name": "Carpe au four",
+    "ingredients": [
+      {
+        "name": "Carpe",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-baked-carp"
+  },
+  {
+    "energy": 2035,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 982,
+    "name": "Omelette au basilic",
+    "ingredients": [
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Basilic",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-basil-omelet"
+  },
+  {
+    "energy": 2114,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 671,
+    "name": "Bouillabaisse",
+    "ingredients": [
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Crevette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-bouillabaisse"
+  },
+  {
+    "energy": 2336,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 757,
+    "name": "Brandade de morue",
+    "ingredients": [
+      {
+        "name": "Morue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-brandade-de-morue"
+  },
+  {
+    "energy": 2310,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 617,
+    "name": "Salade à la carpe",
+    "ingredients": [
+      {
+        "name": "Carpe",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-carp-salad"
+  },
+  {
+    "name": "Morue au four croustillante au fromage",
+    "energy": 840,
+    "id": "recipe-cheesy-crispy-baked-cod",
+    "price": 303,
+    "category": "Plat principal",
+    "stars": 3,
+    "ingredients": [
+      {
+        "name": "Morue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ]
+  },
+  {
+    "energy": 1186,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 613,
+    "name": "Chaudrée",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-chowder"
+  },
+  {
+    "energy": 1844,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 499,
+    "name": "Pétoncles crémeux à l'ail",
+    "ingredients": [
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pétoncle",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-creamy-garlic-scallops"
+  },
+  {
+    "name": "Morue croustillante au four",
+    "energy": 337,
+    "id": "recipe-crispy-baked-cod",
+    "price": 47,
+    "category": "Plat principal",
+    "stars": 2,
+    "ingredients": [
+      {
+        "name": "Morue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ]
+  },
+  {
+    "energy": 822,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 280,
+    "name": "Poisson créole",
+    "ingredients": [
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-fish-creole"
+  },
+  {
+    "energy": 697,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 392,
+    "name": "Fish'n'Chips",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Colza",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-fish-n-chips"
+  },
+  {
+    "energy": 1282,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 475,
+    "name": "Pâtes au poisson",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-fish-pasta"
+  },
+  {
+    "energy": 867,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 303,
+    "name": "Parmentier de poisson",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-fish-pie"
+  },
+  {
+    "energy": 939,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 386,
+    "name": "Risotto au poisson",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-fish-risotto"
+  },
+  {
+    "energy": 1140,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 92,
+    "name": "Salade de poisson",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-fish-salad"
+  },
+  {
+    "energy": 337,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 34,
+    "name": "Sandwich au poisson",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-fish-sandwiches"
+  },
+  {
+    "energy": 978,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 368,
+    "name": "Soupe de poisson",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-fish-soup"
+  },
+  {
+    "energy": 537,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 100,
+    "name": "Steak de poisson",
+    "ingredients": [
+      {
+        "name": "Basilic",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-fish-steak"
+  },
+  {
+    "energy": 1171,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 448,
+    "name": "Tacos de poisson",
+    "ingredients": [
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Piment",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-fish-tacos"
+  },
+  {
+    "energy": 3261,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 1300,
+    "name": "Sushi au fugu",
+    "ingredients": [
+      {
+        "name": "Fugu",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Algues",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-fugu-sushi"
+  },
+  {
+    "energy": 3282,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 349,
+    "name": "Steak de poisson spectral",
+    "ingredients": [
+      {
+        "name": "Poisson de l'ici et là",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Asperge",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Poivron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Origan",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-ghostly-fish Steak"
+  },
+  {
+    "energy": 1152,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 630,
+    "name": "Pizza grecque",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-greek-pizza"
+  },
+  {
+    "energy": 290,
+    "category": "Plat principal",
+    "stars": 1,
+    "price": 30,
+    "name": "Poisson grillé",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-grilled-fish"
+  },
+  {
+    "energy": 340,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 42,
+    "name": "Entrée de poisson grillé",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-grilled-fish-entree"
+  },
+  {
+    "energy": 2226,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 1000,
+    "name": "Gombo",
+    "ingredients": [
+      {
+        "name": "Crevette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Okra",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Piment",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-gumbo"
+  },
+  {
+    "energy": 224,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 33,
+    "name": "Salade copieuse",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-hearty-salad"
+  },
+  {
+    "energy": 202,
+    "category": "Plat principal",
+    "stars": 1,
+    "price": 24,
+    "name": "Hors-d'oeuvre",
+    "ingredients": [
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-hors-d-oeuvres"
+  },
+  {
+    "energy": 462,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 335,
+    "name": "Maki au concombre",
+    "ingredients": [
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Algues",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-kappa-maki"
+  },
+  {
+    "energy": 750,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 461,
+    "name": "Gougères aux épinards de Kronk",
+    "ingredients": [
+      {
+        "name": "Épinards",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Colza",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-kronk's-spinach-puffs"
+  },
+  {
+    "energy": 4550,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 1700,
+    "name": "Paëlla de cavalos",
+    "ingredients": [
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Cavalos",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Crevette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-lancetfish-paella"
+  },
+  {
+    "energy": 1280,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 937,
+    "name": "Latkes",
+    "ingredients": [
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Colza",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-latkes"
+  },
+  {
+    "energy": 414,
+    "category": "Plat principal",
+    "stars": 1,
+    "price": 370,
+    "name": "Soupe de poireau",
+    "ingredients": [
+      {
+        "name": "Poireau",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-leek-soup"
+  },
+  {
+    "energy": 3713,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 1100,
+    "name": "Espadon à l'ail et au citron",
+    "ingredients": [
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Espadon",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-lemon-garlic-swordfish"
+  },
+  {
+    "energy": 2368,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 109,
+    "name": "Festin de lionne",
+    "ingredients": [
+      {
+        "name": "Champignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Origan",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Poisson de l'ici et là",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-lioness-feast"
+  },
+  {
+    "energy": 4928,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 1900,
+    "name": "Sandwich au homard",
+    "ingredients": [
+      {
+        "name": "Homard",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-lobster-roll"
+  },
+  {
+    "energy": 1206,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 413,
+    "name": "Sushi au thon",
+    "ingredients": [
+      {
+        "name": "Thon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Algues",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-maguro-sushi"
+  },
+  {
+    "energy": 471,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 148,
+    "name": "Maki",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Algues",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-maki"
+  },
+  {
+    "energy": 818,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 336,
+    "name": "Pizza margherita",
+    "ingredients": [
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-margherita-pizza"
+  },
+  {
+    "energy": 932,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 54,
+    "name": "Confiture merveilleuse",
+    "ingredients": [
+      {
+        "name": "Fruit de Dreamlight",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-marvelous-jam"
+  },
+  {
+    "energy": 976,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 605,
+    "name": "Salade méditerranéenne",
+    "ingredients": [
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-mediterranean-salad"
+  },
+  {
+    "energy": 837,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 351,
+    "name": "Pizza aux champignons",
+    "ingredients": [
+      {
+        "name": "Champignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mushroom-pizza"
+  },
+  {
+    "energy": 1658,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 753,
+    "name": "Bouillie de riz de Mushu",
+    "ingredients": [
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Champignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mushu_s-congee"
+  },
+  {
+    "energy": 842,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 383,
+    "name": "Nachos",
+    "ingredients": [
+      {
+        "name": "Piment",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-nachos"
+  },
+  {
+    "energy": 1751,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 882,
+    "name": "Omelette",
+    "ingredients": [
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-omelet"
+  },
+  {
+    "energy": 4194,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 2500,
+    "name": "Baudroie grillée à la poêle",
+    "ingredients": [
+      {
+        "name": "Baudroie",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Courgette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-pan-fried-angler-fish"
+  },
+  {
+    "energy": 394,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 57,
+    "name": "Bar et légumes poêlés",
+    "ingredients": [
+      {
+        "name": "Bar",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-pan-fried-bass-vegetables"
+  },
+  {
+    "energy": 2194,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 862,
+    "name": "Tilapia et légumes poêlés",
+    "ingredients": [
+      {
+        "name": "Tilapia",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-pan-seared-tilapia-vegetables"
+  },
+  {
+    "energy": 117,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 30,
+    "name": "Pâtes",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-pasta"
+  },
+  {
+    "energy": 592,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 262,
+    "name": "Sandwich au beurre de cacahuète",
+    "ingredients": [
+      {
+        "name": "Cacahuète",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-peanut-butter-sandwich"
+  },
+  {
+    "energy": 1063,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 438,
+    "name": "Linguini au pesto",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Origan",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-pesto-with-linguine"
+  },
+  {
+    "energy": 607,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 284,
+    "name": "Pizza",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-pizza"
+  },
+  {
+    "energy": 4961,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 2200,
+    "name": "Esturgeon poché au beurre de basilic",
+    "ingredients": [
+      {
+        "name": "Esturgeon blanc",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Basilic",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-poached-basil-butter-sturgeon"
+  },
+  {
+    "energy": 845,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 580,
+    "name": "Poutine",
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Colza",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-poutine"
+  },
+  {
+    "energy": 714,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 396,
+    "name": "Salade ranch",
+    "ingredients": [
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Poivron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-ranch-salad"
+  },
+  {
+    "energy": 1572,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 914,
+    "name": "Ratatouille",
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Courgette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-ratatouille"
+  },
+  {
+    "energy": 1101,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 323,
+    "name": "Maki au saumon",
+    "ingredients": [
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Saumon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Algues",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sake-maki"
+  },
+  {
+    "energy": 1000,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 274,
+    "name": "Sushi au saumon",
+    "ingredients": [
+      {
+        "name": "Saumon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sake-sushi"
+  },
+  {
+    "energy": 985,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 74,
+    "name": "Poisson savoureux",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-savory-fish"
+  },
+  {
+    "energy": 1070,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 520,
+    "name": "Oeuf brouillé",
+    "ingredients": [
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-scrambled-egg"
+  },
+  {
+    "energy": 967,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 86,
+    "name": "Bouilli de fruits de mer",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-seafood-boil"
+  },
+  {
+    "energy": 921,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 387,
+    "name": "Pâtes aux fruits de mer",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-seafood-pasta"
+  },
+  {
+    "energy": 813,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 331,
+    "name": "Tarte aux fruits de mer",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-seafood-pie"
+  },
+  {
+    "energy": 349,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 68,
+    "name": "Salade de fruits de mer",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-seafood-salad"
+  },
+  {
+    "energy": 340,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 85,
+    "name": "Soupe aux fruits de mer",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-seafood-soup"
+  },
+  {
+    "energy": 889,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 338,
+    "name": "Truite arc-en-ciel grillée",
+    "ingredients": [
+      {
+        "name": "Truite arc-en-ciel",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-seared-rainbow-trout"
+  },
+  {
+    "energy": 1317,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 380,
+    "name": "Perche frite simple",
+    "ingredients": [
+      {
+        "name": "Perche",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-simple-fried-perch"
+  },
+  {
+    "energy": 3960,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 2200,
+    "name": "Cacahuètes fumées et baudroie",
+    "ingredients": [
+      {
+        "name": "Baudroie",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Cacahuète",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-smoked-peanuts-and-anglerfish"
+  },
+  {
+    "energy": 2337,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 637,
+    "name": "Sole meunière",
+    "ingredients": [
+      {
+        "name": "Sole",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sole-meuniere"
+  },
+  {
+    "energy": 373,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 141,
+    "name": "Spaghetti arrabbiata",
+    "ingredients": [
+      {
+        "name": "Piment",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-spaghetti-arrabbiata"
+  },
+  {
+    "energy": 2075,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 767,
+    "name": "Brême au four épicée",
+    "ingredients": [
+      {
+        "name": "Piment",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Brème",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-spicy-baked-bream"
+  },
+  {
+    "energy": 3668,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 1400,
+    "name": "Fugu cuit à la vapeur",
+    "ingredients": [
+      {
+        "name": "Fugu",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-steamed-fugu"
+  },
+  {
+    "energy": 405,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 111,
+    "name": "Sushi",
+    "ingredients": [
+      {
+        "category": "fish",
+        "name": "N’importe quel poisson",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sushi"
+  },
+  {
+    "energy": 2292,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 702,
+    "name": "Steak de thazard aigre-doux",
+    "ingredients": [
+      {
+        "name": "Thazard",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sweet-sour-kingfish-steak"
+  },
+  {
+    "energy": 1427,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 180,
+    "name": "Udon sucré",
+    "ingredients": [
+      {
+        "name": "Fruit de Dreamlight",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "sweet",
+        "name": "N’importe quelle sucrerie",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-sweet-udon"
+  },
+  {
+    "energy": 689,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 310,
+    "name": "Tamagoyaki",
+    "ingredients": [
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-tamagoyaki"
+  },
+  {
+    "energy": 650,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 292,
+    "name": "Salade délicieuse",
+    "ingredients": [
+      {
+        "name": "Concombre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Laitue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-tasty-salad"
+  },
+  {
+    "energy": 246,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 36,
+    "name": "Légumes délicieux",
+    "ingredients": [
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-tasty-veggies"
+  },
+  {
+    "energy": 984,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 366,
+    "name": "Maki au thon",
+    "ingredients": [
+      {
+        "name": "Soja",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Algues",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Thon",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-tekka-maki"
+  },
+  {
+    "energy": 1726,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 637,
+    "name": "Saumon teriyaki",
+    "ingredients": [
+      {
+        "name": "Saumon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Soja",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Riz",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-teriyaki-salmon"
+  },
+  {
+    "energy": 1922,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 491,
+    "name": "Burger de thon",
+    "ingredients": [
+      {
+        "name": "Thon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-tuna-burger"
+  },
+  {
+    "energy": 754,
+    "category": "Plat principal",
+    "stars": 5,
+    "price": 350,
+    "name": "Pizza végétarienne",
+    "ingredients": [
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-vegetarian-pizza"
+  },
+  {
+    "energy": 617,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 475,
+    "name": "Ragoût végétarien",
+    "ingredients": [
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Carotte",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-vegetarian-stew"
+  },
+  {
+    "energy": 925,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 423,
+    "name": "Taco végétarien",
+    "ingredients": [
+      {
+        "name": "Piment",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Maïs",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-vegetarian-taco"
+  },
+  {
+    "energy": 821,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 324,
+    "name": "Casserole de légumes",
+    "ingredients": [
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "spice",
+        "name": "N’importe quelle épice",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-veggie-casserole"
+  },
+  {
+    "energy": 158,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 43,
+    "name": "Pâtes végétariennes",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Tomate",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-veggie-pasta"
+  },
+  {
+    "energy": 634,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 279,
+    "name": "Tarte végétarienne",
+    "ingredients": [
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-veggie-pie"
+  },
+  {
+    "energy": 767,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 427,
+    "name": "Brochettes végétariennes",
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Poivron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Champignon",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-veggie-skewers"
+  },
+  {
+    "energy": 3689,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 1700,
+    "name": "Doré jaune en papillote",
+    "ingredients": [
+      {
+        "name": "Doré jaune",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Origan",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Basilic",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "vegetable",
+        "name": "N’importe quel légume",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-walleye-en-papillote"
+  },
+  {
+    "energy": 668,
+    "category": "Plat principal",
+    "stars": 2,
+    "price": 301,
+    "name": "Porridge au blé",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-porridge"
+  },
+  {
+    "energy": 1155,
+    "category": "Plat principal",
+    "stars": 3,
+    "price": 353,
+    "name": "Porridge au blé et aux fruits",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-porridge-with-fruits"
+  },
+  {
+    "energy": 2415,
+    "category": "Plat principal",
+    "stars": 4,
+    "price": 1038,
+    "name": "Soupe wonton",
+    "ingredients": [
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Crevette",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oignon",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-wonton-soup"
+  },
+  {
+    "energy": 679,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 294,
+    "name": "Biscuit \"Mon héros\"",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "sweet",
+        "name": "N’importe quelle sucrerie",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-my-hero-cookie"
+  },
+  {
+    "energy": 1137,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 303,
+    "name": "Tarte aux pommes",
+    "ingredients": [
+      {
+        "name": "Pomme",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-apple-pie"
+  },
+  {
+    "energy": 1077,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 271,
+    "name": "Sorbet à la pomme",
+    "ingredients": [
+      {
+        "name": "Pomme",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-apple-sorbet"
+  },
+  {
+    "energy": 2030,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 786,
+    "name": "Gâteau d'Aurore",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-aurora-cake"
+  },
+  {
+    "energy": 1884,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 641,
+    "name": "Crème glacée à la banane",
+    "ingredients": [
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-banana-ice-cream"
+  },
+  {
+    "energy": 1227,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 308,
+    "name": "Gâteau à la banane",
+    "ingredients": [
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-banana-pie"
+  },
+  {
+    "energy": 2074,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 714,
+    "name": "Banana Split",
+    "ingredients": [
+      {
+        "name": "Banane",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "sweet",
+        "name": "N’importe quelle sucrerie",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-banana-split"
+  },
+  {
+    "energy": 912,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 524,
+    "name": "Beignets",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Colza",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-beignets"
+  },
+  {
+    "energy": 2210,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 139,
+    "name": "Salade de fruits rouges",
+    "ingredients": [
+      {
+        "name": "Groseille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Framboise",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Myrtille",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-berry-salad"
+  },
+  {
+    "energy": 2310,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 749,
+    "name": "Gâteau d'anniversaire",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-birthday-cake"
+  },
+  {
+    "energy": 679,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 294,
+    "name": "Biscuits",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-biscuits"
+  },
+  {
+    "energy": 1227,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 308,
+    "name": "Tarte aux myrtilles",
+    "ingredients": [
+      {
+        "name": "Myrtille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-blueberry-pie"
+  },
+  {
+    "energy": 714,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 323,
+    "name": "Thé aux perles",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-boba-tea"
+  },
+  {
+    "energy": 123,
+    "category": "Dessert",
+    "stars": 1,
+    "price": 22,
+    "name": "Bonbon",
+    "ingredients": [
+      {
+        "category": "sweet",
+        "name": "N’importe quelle sucrerie",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-candy"
+  },
+  {
+    "energy": 1482,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 678,
+    "name": "Cannoli",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-cannoli"
+  },
+  {
+    "energy": 638,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 56,
+    "name": "Pommes au caramel",
+    "ingredients": [
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pomme",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-caramel-apples"
+  },
+  {
+    "energy": 908,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 427,
+    "name": "Gâteau à la carotte",
+    "ingredients": [
+      {
+        "name": "Carotte",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-carrot-cake"
+  },
+  {
+    "energy": 1161,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 332,
+    "name": "Cheesecake",
+    "ingredients": [
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-cheesecake"
+  },
+  {
+    "energy": 1497,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 326,
+    "name": "Tarte aux cerises",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Cerise",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-cherry-pie"
+  },
+  {
+    "energy": 1655,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 418,
+    "name": "Queue de Chat de Cheshire (Dessert)",
+    "ingredients": [
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-cheshire-cat-tail"
+  },
+  {
+    "energy": 1569,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 373,
+    "name": "Biscuits aux pépites de chocolat",
+    "ingredients": [
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-chocolate-chip-cookies"
+  },
+  {
+    "energy": 2074,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 655,
+    "name": "Crème glacée au chocolat",
+    "ingredients": [
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-chocolate-ice-cream"
+  },
+  {
+    "energy": 1843,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 709,
+    "name": "Gaufres au chocolat",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-chocolate-waffles"
+  },
+  {
+    "energy": 1653,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 406,
+    "name": "Thé aux perles à la noix de coco",
+    "ingredients": [
+      {
+        "name": "Noix de coco",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-coconut-boba-tea"
+  },
+  {
+    "energy": 1750,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 424,
+    "name": "Gâteau à la noix de coco",
+    "ingredients": [
+      {
+        "name": "Noix de coco",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-coconut-cake"
+  },
+  {
+    "energy": 2169,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 661,
+    "name": "Crème glacée à la noix de coco",
+    "ingredients": [
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Noix de coco",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-coconut-ice-cream"
+  },
+  {
+    "energy": 1624,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 768,
+    "name": "Crêpe",
+    "ingredients": [
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-crepe"
+  },
+  {
+    "energy": 1976,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 588,
+    "name": "Crème glacée de rêve",
+    "ingredients": [
+      {
+        "name": "Fruit de Dreamlight",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-dream-ice-cream"
+  },
+  {
+    "energy": 1047,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 297,
+    "name": "Tarte aux fruits",
+    "ingredients": [
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Framboise",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-red-fruit-pie"
+  },
+  {
+    "energy": 450,
+    "category": "Dessert",
+    "stars": 1,
+    "price": 25,
+    "name": "Salade de fruits",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-fruit-salad"
+  },
+  {
+    "energy": 857,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 222,
+    "name": "Sorbet aux fruits",
+    "ingredients": [
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-fruit-sorbet"
+  },
+  {
+    "energy": 1511,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 96,
+    "name": "Cake aux fruits",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-fruitcake"
+  },
+  {
+    "energy": 2458,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 783,
+    "name": "Tarte au chocolat et à l'ail",
+    "ingredients": [
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Ail",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-garlic-chocolate-tart"
+  },
+  {
+    "energy": 1460,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 641,
+    "name": "Maison en pain d'épices",
+    "ingredients": [
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-gingerbread-house"
+  },
+  {
+    "energy": 1833,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 418,
+    "name": "Thé aux perles à la groseille",
+    "ingredients": [
+      {
+        "name": "Groseille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-gooseberry-boba-tea"
+  },
+  {
+    "energy": 1046,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 175,
+    "name": "Truc gris",
+    "ingredients": [
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "dairy",
+        "name": "N’importe quel produit laitier",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-gray-stuff"
+  },
+  {
+    "energy": 735,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 1001,
+    "name": "Gâteaux au pain d'épices d'Halloween",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citrouille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-halloween-gingerbread-cookies"
+  },
+  {
+    "energy": 1563,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 401,
+    "name": "Chocolat chaud",
+    "ingredients": [
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-hot-cocoa"
+  },
+  {
+    "energy": 1158,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 558,
+    "name": "Crème glacée",
+    "ingredients": [
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-ice-cream"
+  },
+  {
+    "energy": 1843,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 709,
+    "name": "Gaufres à la confiture",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-jam-waffles"
+  },
+  {
+    "energy": 1112,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 237,
+    "name": "Sorbet au citron",
+    "ingredients": [
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-lemon-sorbet"
+  },
+  {
+    "energy": 2014,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 667,
+    "name": "Tarte meringuée",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-meringue-pie"
+  },
+  {
+    "energy": 1690,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 785,
+    "name": "Cupcake de sirène",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pétoncle",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mermaid-cupcake"
+  },
+  {
+    "energy": 2040,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 745,
+    "name": "Cupcake de Minnie",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Pomme",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-minnie-cupcake"
+  },
+  {
+    "energy": 379,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 132,
+    "name": "Gâteaux au pain d'épices de Minnie",
+    "ingredients": [
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-minnie_s-gingerbread-cookies"
+  },
+  {
+    "energy": 1032,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 460,
+    "name": "Thé aux perles à la menthe",
+    "ingredients": [
+      {
+        "name": "Menthe",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mint-boba-tea"
+  },
+  {
+    "energy": 391,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 128,
+    "name": "Bonbon à la menthe",
+    "ingredients": [
+      {
+        "name": "Menthe",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mint-candy"
+  },
+  {
+    "energy": 1287,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 490,
+    "name": "Chocolat à la menthe",
+    "ingredients": [
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Menthe",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mint-chocolate"
+  },
+  {
+    "energy": 695,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 299,
+    "name": "Sorbet à la menthe",
+    "ingredients": [
+      {
+        "name": "Menthe",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-mint-sorbet"
+  },
+  {
+    "energy": 1645,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 774,
+    "name": "Pastéis de Nata",
+    "ingredients": [
+      {
+        "name": "Maïs",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-pasteis-de-nata"
+  },
+  {
+    "energy": 2332,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 497,
+    "name": "Crème pâtissière et fruits",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-pastry-cream-and-fruits"
+  },
+  {
+    "energy": 987,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 265,
+    "name": "Glace à l'eau",
+    "ingredients": [
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-pawpsicle"
+  },
+  {
+    "energy": 1843,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 709,
+    "name": "Gaufres au beurre de cacahuète",
+    "ingredients": [
+      {
+        "name": "Cacahuète",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-peanut-butter-waffles"
+  },
+  {
+    "energy": 410,
+    "category": "Dessert",
+    "stars": 1,
+    "price": 180,
+    "name": "Granité nature",
+    "ingredients": [
+      {
+        "category": "ice",
+        "name": "N’importe quelle glace",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-plain-snow-cones"
+  },
+  {
+    "energy": 1990,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 738,
+    "name": "Cupcake à la framboise de la princesse Aurore",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Framboise",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-princess-aurora-raspberry-cupcake"
+  },
+  {
+    "energy": 1248,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 377,
+    "name": "Thé aux perles à la framboise",
+    "ingredients": [
+      {
+        "name": "Framboise",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-raspberry-boba-tea"
+  },
+  {
+    "energy": 2179,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 359,
+    "name": "Sorbet aux fruits rouges",
+    "ingredients": [
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Framboise",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Groseille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-red-fruit-sorbet"
+  },
+  {
+    "energy": 2458,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 783,
+    "name": "Red Velvet",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fromage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-red-velvet"
+  },
+  {
+    "energy": 3470,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 300,
+    "name": "Guimauves grillées",
+    "ingredients": [
+      {
+        "name": "Guimauve rose",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Guimauve rose",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Guimauve bleue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Guimauve bleue",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-roasted-marshmallows"
+  },
+  {
+    "energy": 638,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 56,
+    "name": "Racinette",
+    "ingredients": [
+      {
+        "name": "Gingembre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-root-beer"
+  },
+  {
+    "energy": 142,
+    "category": "Dessert",
+    "stars": 1,
+    "price": 82,
+    "name": "Milk shake",
+    "ingredients": [
+      {
+        "category": "dairy",
+        "name": "N’importe quel produit laitier",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-shake"
+  },
+  {
+    "energy": 1832,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 156,
+    "name": "S'mores",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Guimauve bleue",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Guimauve rose",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-s-mores"
+  },
+  {
+    "energy": 1677,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 7338,
+    "name": "Tarte aux groseilles de Blanche Neige",
+    "ingredients": [
+      {
+        "name": "Groseille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-snow-white_s-gooseberry-pie"
+  },
+  {
+    "energy": 1257,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 282,
+    "name": "Granité acide",
+    "ingredients": [
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Citron",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-sour-snow-cones"
+  },
+  {
+    "energy": 2440,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 772,
+    "name": "Cupcake de Spaceship Earth",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Noix de coco",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-spaceship-earth-cupcake"
+  },
+  {
+    "energy": 1392,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 254,
+    "name": "Chocolat du printemps",
+    "ingredients": [
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "L'OEUF-gume de printemps",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-spring-chocolate"
+  },
+  {
+    "energy": 1942,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 370,
+    "name": "Bol d'oeufs printaniers",
+    "ingredients": [
+      {
+        "name": "Fruit délici-oeuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oeuf printanier sauvage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "L'OEUF-gume de printemps",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-spring-egg Bowl"
+  },
+  {
+    "energy": 1095,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 298,
+    "name": "Oeufs mimosas de printemps",
+    "ingredients": [
+      {
+        "name": "L'OEUF-gume de printemps",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Fruit délici-oeuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Oeuf printanier sauvage",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Basilic",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-spring-mimosa-eggs"
+  },
+  {
+    "energy": 2140,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 751,
+    "name": "Cupcake de Stitch",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Myrtille",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-stitch-cupcake"
+  },
+  {
+    "energy": 510,
+    "category": "Dessert",
+    "stars": 2,
+    "price": 219,
+    "name": "Glace pilée sucrée",
+    "ingredients": [
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "category": "sweet",
+        "name": "N’importe quelle sucrerie",
+        "quantity": 1,
+        "type": "variable"
+      }
+    ],
+    "id": "recipe-sweet-slush"
+  },
+  {
+    "energy": 1989,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 347,
+    "name": "Glace à l'eau tropicale",
+    "ingredients": [
+      {
+        "category": "fruit",
+        "name": "N’importe quel fruit",
+        "quantity": 1,
+        "type": "variable"
+      },
+      {
+        "name": "Noix de coco",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-tropical-pop"
+  },
+  {
+    "energy": 1475,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 688,
+    "name": "Crème glacée à la vanille",
+    "ingredients": [
+      {
+        "name": "Glace pilée",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-vanilla-ice-cream"
+  },
+  {
+    "energy": 1455,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 706,
+    "name": "Gaufres",
+    "ingredients": [
+      {
+        "name": "Lait",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-waffles"
+  },
+  {
+    "energy": 1680,
+    "category": "Dessert",
+    "stars": 5,
+    "price": 785,
+    "name": "Gâteau de mariage",
+    "ingredients": [
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Œuf",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-wedding-cake"
+  },
+  {
+    "energy": 1497,
+    "category": "Dessert",
+    "stars": 3,
+    "price": 324,
+    "name": "Tarte féerique",
+    "ingredients": [
+      {
+        "name": "Fruit de Dreamlight",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-whimsical-pie"
+  },
+  {
+    "energy": 970,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 406,
+    "name": "Biscuits du pays des merveilles",
+    "ingredients": [
+      {
+        "name": "Canne à sucre",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Beurre",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-wonderland-cookies"
+  },
+  {
+    "energy": 2147,
+    "category": "Dessert",
+    "stars": 4,
+    "price": 213,
+    "name": "Bûche de Noël",
+    "ingredients": [
+      {
+        "name": "Fève de cacao",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Blé",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Vanille",
+        "quantity": 1,
+        "type": "fixed"
+      },
+      {
+        "name": "Cerise",
+        "quantity": 1,
+        "type": "fixed"
+      }
+    ],
+    "id": "recipe-yule-log"
+  }
+]
