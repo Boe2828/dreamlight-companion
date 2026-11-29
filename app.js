@@ -29,6 +29,7 @@ const EXPLORATION_RESOURCE_SOURCES=[
 'gems_minerals_base_game','materials_base_game','special_items_base_game'
 ];
 const CRAFTING_RESOURCE_SOURCES=['crops_base_game',...EXPLORATION_RESOURCE_SOURCES];
+const CHEST_CATALOG_SOURCES=['crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game','fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game','recipes','crafting_base_game'];
 
 const ROLES=[
 {id:'jardinage',label:'Jardinage',image:'assets/roles/jardinage.png'},
@@ -67,6 +68,8 @@ characterProgress:{},
 creatureProgress:{},
 craftStock:{},
 craftTargets:{},
+chests:[],
+chestPreferences:{defaultFilter:'tous',sortChests:'manual'},
 goals:[]
 };
 
@@ -94,6 +97,7 @@ show:false
 let catalogPageFilters={search:'',type:'all',status:'all',biome:'all',day:'all',time:'',ingredient:'all',craftableOnly:false,show:false};
 let favoritesFilters={search:'',category:'all',show:false};
 let creatureMidnightTimer=null;
+let chestView={currentId:null,createOpen:false,catalogOpen:false,search:'',family:'tous',catalogSearch:'',catalogFamily:'tous',catalogFavorites:false,searchInitialized:false};
 
 let characterListScrollY=0;
 
@@ -154,6 +158,8 @@ if(!loaded.checks||typeof loaded.checks!=='object')loaded.checks={};
 if(!loaded.creatureProgress||typeof loaded.creatureProgress!=='object')loaded.creatureProgress={};
 if(!loaded.craftStock||typeof loaded.craftStock!=='object')loaded.craftStock={};
 if(!loaded.craftTargets||typeof loaded.craftTargets!=='object')loaded.craftTargets={};
+if(!Array.isArray(loaded.chests))loaded.chests=[];
+if(!loaded.chestPreferences||typeof loaded.chestPreferences!=='object')loaded.chestPreferences={defaultFilter:'tous',sortChests:'manual'};
 
 return loaded;
 }catch{
@@ -372,10 +378,10 @@ pct:a.length?Math.round(done/a.length*100):0
 }
 
 function renderCategories(q=''){
-  if(!document.getElementById('category-grid'))return;
 const grid=document.getElementById('category-grid');
 const s=(q||'').trim().toLocaleLowerCase('fr');
 
+if(grid){
 grid.innerHTML=CATEGORIES
 .filter(c=>
 !s||
@@ -386,19 +392,22 @@ c.name.toLocaleLowerCase('fr').includes(s)||
 )
 .map(c=>{
 const z=categoryStats(c);
+const chestInfo=c.id==='chests';
 return `
 <a class="category-card" href="pages/${c.page}">
 <span class="category-top">
 <span class="category-icon">${c.icon}</span>
-<span class="category-progress">${z.total?z.pct+' %':'À compléter'}</span>
+<span class="category-progress">${chestInfo?state.chests.length+' coffre(s)':z.total?z.pct+' %':'À compléter'}</span>
 </span>
 <strong>${c.name}</strong>
 <span class="category-progress">
-${z.total?z.done+' / '+z.total+' découverts':'Catalogue en préparation'}
+${chestInfo?(state.chests.length?'Gérer mes stocks':'Créer un premier coffre'):z.total?z.done+' / '+z.total+' découverts':'Catalogue en préparation'}
 </span>
 </a>`;
 })
 .join('');
+}
+renderGlobalChestSearch(q);
 
 }
 
@@ -434,15 +443,18 @@ catalogData[c.id]=[];
 }
 }));
 
-if(document.body.dataset.catalogPage==='true'||document.body.dataset.initialCategory==='favorites'||document.body.dataset.initialCategory==='creatures'){
+if(document.body.dataset.catalogPage==='true'||document.body.dataset.initialCategory==='favorites'||document.body.dataset.initialCategory==='creatures'||document.body.dataset.initialCategory==='chests'||!!document.getElementById('global-search')){
 const extendedFiles=[
 ['crops','crops.json'],
 ['realms','realms.json']
 ];
 const requestedSource=new URLSearchParams(window.location.search).get('source');
 const isFavoritesPage=document.body.dataset.initialCategory==='favorites';
+const isChestPage=document.body.dataset.initialCategory==='chests';
+const hasGlobalSearch=!!document.getElementById('global-search');
 let requestedSources=[];
 if(isFavoritesPage)requestedSources=[...Object.keys(DETAIL_CATALOG_FILES),...Object.keys(EXPLORATION_CATALOG_FILES)];
+else if(isChestPage||hasGlobalSearch)requestedSources=[...CHEST_CATALOG_SOURCES];
 else if(document.body.dataset.initialCategory==='creatures')requestedSources=['creatures_base_game'];
 else if(DETAIL_CATALOG_FILES[requestedSource]||EXPLORATION_CATALOG_FILES[requestedSource])requestedSources=[requestedSource];
 if(!isFavoritesPage&&requestedSource==='biomes_base_game')requestedSources.push(...EXPLORATION_RESOURCE_SOURCES);
@@ -525,6 +537,7 @@ if(id==='characters')renderCharacters();
 else if(id==='recipes')renderRecipes();
 else if(id==='creatures')renderCreatureCatalog();
 else if(id==='favorites')renderFavoritesCatalog();
+else if(id==='chests')renderChests();
 else renderGeneric(id);
 
 if(view)view.scrollIntoView({
@@ -790,8 +803,24 @@ if(!rows.has(ingredient.stockKey))rows.set(ingredient.stockKey,{key:ingredient.s
 return [...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
 }
 
+function stockTotal(catalogItemId,catalogSource){
+return (Array.isArray(state.chests)?state.chests:[]).reduce((total,chest)=>total+(Array.isArray(chest.items)?chest.items:[]).reduce((sum,item)=>sum+(item.catalogItemId===catalogItemId&&(!catalogSource||item.catalogSource===catalogSource)?Math.max(0,Number(item.quantity)||0):0),0),0);
+}
+
+function isChestCatalogItem(catalogSource,catalogItemId){
+return CHEST_CATALOG_SOURCES.includes(catalogSource)&&sourceItems(catalogSource).some(item=>item.id===catalogItemId);
+}
+
+function craftingIngredientStock(ingredient){
+const reference=ingredient.materialRef;
+if(!reference||!isChestCatalogItem(reference.source,reference.id))return {tracked:false,total:null};
+return {tracked:true,total:stockTotal(reference.id,reference.source)};
+}
+
+window.DreamlightCompanionInventory={stockTotal,stock_total:stockTotal,isChestCatalogItem};
+
 function craftingCanMakeBatch(item){
-return (item.ingredients||[]).every(ingredient=>(Number(state.craftStock[ingredient.stockKey])||0)>=Number(ingredient.quantity||0));
+return (item.ingredients||[]).every(ingredient=>{const stock=craftingIngredientStock(ingredient);return stock.tracked&&stock.total>=Number(ingredient.quantity||0);});
 }
 
 function renderCraftingCalculator(item){
@@ -800,8 +829,8 @@ const produced=Math.max(1,Number(item.producedQuantity)||1);
 const batches=Math.ceil(target/produced);
 const rows=(item.ingredients||[]).map(ingredient=>{
 const needed=Number(ingredient.quantity||0)*batches;
-const stock=Number(state.craftStock[ingredient.stockKey])||0;
-return `<li><span>${escapeHTML(ingredient.name)}</span><strong>${needed}</strong><small>Stock : ${stock} · ${stock>=needed?'suffisant':'manque '+(needed-stock)}</small></li>`;
+const stock=craftingIngredientStock(ingredient);
+return `<li><span>${escapeHTML(ingredient.name)}</span><strong>${needed}</strong><small>${stock.tracked?`Stock des coffres : ${stock.total} · ${stock.total>=needed?'suffisant':'manque '+(needed-stock.total)}`:'Non suivi dans le catalogue des coffres'}</small></li>`;
 }).join('');
 const output=document.getElementById('crafting-calculation');
 if(output)output.innerHTML=`<p>${batches} fabrication(s) nécessaires · ${batches*produced} objet(s) produits</p><ul>${rows}</ul>`;
@@ -1186,7 +1215,197 @@ return renderEntityCards(records,null)+(!visibleRealms.length?'<p class="muted c
 }
 
 function renderCraftStockPanel(){
-return `<details class="crafting-stock-panel"><summary>Stock manuel des matériaux</summary><p class="muted">Ce stock est enregistré sur cet appareil et n’est pas encore relié à Mes coffres.</p><div class="crafting-stock-grid">${craftingStockRows().map(row=>`<label>${escapeHTML(row.name)}<input type="number" min="0" step="1" inputmode="numeric" data-craft-stock="${escapeHTML(row.key)}" value="${Number(state.craftStock[row.key])||0}"></label>`).join('')}</div></details>`;
+return `<details class="crafting-stock-panel"><summary>Stocks disponibles dans Mes coffres</summary><p class="muted">Lecture seule : modifie les quantités depuis Mes coffres. Un ingrédient sans référence de catalogue est indiqué comme non suivi.</p><ul class="crafting-stock-grid">${craftingStockRows().map(row=>{const stock=row.reference&&isChestCatalogItem(row.reference.source,row.reference.id)?stockTotal(row.reference.id,row.reference.source):null;return `<li>${escapeHTML(row.name)} <strong>${stock===null?'Non suivi':stock}</strong></li>`;}).join('')}</ul></details>`;
+}
+
+const CHEST_FAMILIES=[['tous','Tous'],['ressources_cultures','Ressources & cultures'],['poissons','Poissons'],['fleurs','Fleurs'],['gemmes','Gemmes'],['bois_minerais_materiaux','Bois, minerais & matériaux'],['recettes','Recettes'],['autres_objets','Autres objets'],['favoris','Favoris']];
+
+function chestReferenceKey(source,id){return `${source}:${id}`;}
+
+function createChestRecord(name,location='',notes=''){
+const cleanName=String(name||'').trim();if(!cleanName)return null;
+const now=new Date().toISOString(),chest={id:`chest-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name:cleanName,location:String(location||'').trim(),notes:String(notes||'').trim(),createdAt:now,updatedAt:now,items:[]};
+state.chests.push(chest);saveState();return chest;
+}
+
+function updateChestDetails(chest,name,location='',notes=''){
+const cleanName=String(name||'').trim();if(!cleanName)return false;
+chest.name=cleanName;chest.location=String(location||'').trim();chest.notes=String(notes||'').trim();chest.updatedAt=new Date().toISOString();saveState();return true;
+}
+
+function setChestItemQuantity(chest,source,itemId,quantity){
+const entry=(chest.items||[]).find(value=>value.catalogSource===source&&value.catalogItemId===itemId);if(!entry)return false;
+entry.quantity=Math.max(0,Math.floor(Number(quantity)||0));entry.updatedAt=chest.updatedAt=new Date().toISOString();saveState();return true;
+}
+
+function addChestCatalogItem(chest,source,item,quantity){
+const amount=Math.floor(Number(quantity));if(!item||!Number.isFinite(amount)||amount<1)return false;
+const existing=chest.items.find(value=>value.catalogSource===source&&value.catalogItemId===item.id),now=new Date().toISOString();
+if(existing){existing.quantity=(Number(existing.quantity)||0)+amount;existing.updatedAt=now;}else chest.items.push({catalogItemId:item.id,catalogSource:source,quantity:amount,updatedAt:now});
+chest.updatedAt=now;saveState();return true;
+}
+
+function removeChestCatalogItem(chest,source,itemId){
+const before=chest.items.length;chest.items=chest.items.filter(value=>value.catalogSource!==source||value.catalogItemId!==itemId);if(chest.items.length===before)return false;chest.updatedAt=new Date().toISOString();saveState();return true;
+}
+
+function transferChestCatalogItem(sourceChest,targetChest,source,itemId,quantity){
+const amount=Math.floor(Number(quantity)),entry=sourceChest.items.find(value=>value.catalogSource===source&&value.catalogItemId===itemId);if(!entry||!targetChest||amount<1||amount>Number(entry.quantity))return false;
+const existing=targetChest.items.find(value=>value.catalogSource===source&&value.catalogItemId===itemId),now=new Date().toISOString();
+if(existing){existing.quantity=(Number(existing.quantity)||0)+amount;existing.updatedAt=now;}else targetChest.items.push({catalogItemId:itemId,catalogSource:source,quantity:amount,updatedAt:now});
+entry.quantity-=amount;if(entry.quantity===0)sourceChest.items=sourceChest.items.filter(value=>value!==entry);
+sourceChest.updatedAt=targetChest.updatedAt=now;saveState();return true;
+}
+
+function resolveChestCatalogItem(source,id){
+return sourceItems(source).find(item=>item.id===id)||null;
+}
+
+function resolveStoredChestItem(stored){
+if(stored.catalogSource==='custom')return stored.customItem||{id:stored.catalogItemId,name:'Objet personnalisé',image:null};
+return resolveChestCatalogItem(stored.catalogSource,stored.catalogItemId);
+}
+
+function addCustomChestItem(chest,name,family,quantity){
+const cleanName=String(name||'').trim(),amount=Math.floor(Number(quantity));if(!cleanName||!Number.isFinite(amount)||amount<1)return false;
+const id=`custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,now=new Date().toISOString();
+chest.items.push({catalogItemId:id,catalogSource:'custom',customItem:{id,name:cleanName,image:null,family:CHEST_FAMILIES.some(([value])=>value===family&&value!=='tous'&&value!=='favoris')?family:'autres_objets'},quantity:amount,updatedAt:now});chest.updatedAt=now;saveState();return true;
+}
+
+function chestFamilyFor(source,item){
+if(['crops_base_game','fruits_base_game','herbs_spices_base_game'].includes(source))return 'ressources_cultures';
+if(source==='fish_seafood_base_game')return 'poissons';
+if(source==='flowers_base_game')return 'fleurs';
+if(source==='gems_minerals_base_game')return 'gemmes';
+if(source==='materials_base_game')return 'bois_minerais_materiaux';
+if(source==='special_items_base_game')return 'autres_objets';
+if(source==='recipes')return 'recettes';
+if(source==='crafting_base_game')return item.craftCategoryId==='materiaux_raffines'?'bois_minerais_materiaux':'autres_objets';
+return 'autres_objets';
+}
+
+function chestCatalogEntries(){
+const entries=[],seenCatalogIds=new Set();
+for(const source of CHEST_CATALOG_SOURCES){
+for(const item of sourceItems(source)){
+if(source==='crafting_base_game'&&item.id==='dreamlight')continue;
+if(seenCatalogIds.has(item.id))continue;
+if(source==='crafting_base_game'&&CHEST_CATALOG_SOURCES.filter(id=>id!=='crafting_base_game').some(id=>sourceItems(id).some(resource=>normalizeCraftingName(resource.name)===normalizeCraftingName(item.name))))continue;
+seenCatalogIds.add(item.id);
+entries.push({source,item,family:chestFamilyFor(source,item)});
+}
+}
+return entries;
+}
+
+function chestItemRecords(query='',family='tous',favoritesOnly=false){
+const normalizedQuery=query.trim().toLocaleLowerCase('fr'),records=new Map();
+for(const chest of state.chests){
+for(const stored of chest.items||[]){
+const item=resolveStoredChestItem(stored);
+if(!item)continue;
+const itemFamily=stored.catalogSource==='custom'?(item.family||'autres_objets'):chestFamilyFor(stored.catalogSource,item),favorite=stored.catalogSource!=='custom'&&isFavorite(stored.catalogSource,item);
+if(family!=='tous'&&family!=='favoris'&&itemFamily!==family)continue;
+if((family==='favoris'||favoritesOnly)&&!favorite)continue;
+if(normalizedQuery&&!`${item.name||''} ${itemFamily} ${chest.name||''} ${chest.location||''}`.toLocaleLowerCase('fr').includes(normalizedQuery))continue;
+const key=chestReferenceKey(stored.catalogSource,stored.catalogItemId);
+if(!records.has(key))records.set(key,{source:stored.catalogSource,item,family:itemFamily,locations:[],total:0});
+const record=records.get(key);record.locations.push({chest,quantity:Math.max(0,Number(stored.quantity)||0)});record.total+=Math.max(0,Number(stored.quantity)||0);
+}
+}
+return [...records.values()].sort((a,b)=>(a.item.name||'').localeCompare(b.item.name||'','fr'));
+}
+
+function renderChestSearchResults(records,emptyText){
+if(!records.length)return `<p class="muted chest-empty">${escapeHTML(emptyText)}</p>`;
+return `<div class="chest-results-list">${records.map(record=>`<article class="chest-search-result"><div>${record.item.image?`<img src="${escapeHTML(record.item.image)}" alt="">`:'<span class="chest-item-placeholder" aria-hidden="true">✦</span>'}</div><section><strong>${escapeHTML(record.item.name||'Objet sans nom')}</strong><small>${escapeHTML(CHEST_FAMILIES.find(([id])=>id===record.family)?.[1]||'Autres objets')}</small><ul>${record.locations.map(location=>`<li><button type="button" data-chest-open="${escapeHTML(location.chest.id)}">${escapeHTML(location.chest.name)}${location.chest.location?' · '+escapeHTML(location.chest.location):''}</button><strong>${location.quantity}</strong></li>`).join('')}</ul></section><strong class="chest-total">Total : ${record.total}</strong></article>`).join('')}</div>`;
+}
+
+function renderGlobalChestSearch(query){
+const host=document.getElementById('global-chest-search-results');
+if(!host)return;
+const value=(query||'').trim();
+if(!value){host.innerHTML='';host.classList.add('hidden');return;}
+const records=chestItemRecords(value);
+host.innerHTML=`<section class="global-chest-results"><h3>Dans tes coffres</h3>${renderChestSearchResults(records,'Aucun objet correspondant dans tes coffres.')}</section>`;
+host.classList.remove('hidden');
+host.querySelectorAll('[data-chest-open]').forEach(button=>button.onclick=()=>{window.location.href=`pages/coffres.html?search=${encodeURIComponent(value)}&chest=${encodeURIComponent(button.dataset.chestOpen)}`;});
+}
+
+function chestCardHtml(chest){
+const items=(chest.items||[]).map(stored=>({stored,item:resolveStoredChestItem(stored)}));
+const preview=items.slice(0,3).map(({stored,item})=>`${escapeHTML(item?.name||'Objet indisponible')} × ${Math.max(0,Number(stored.quantity)||0)}`).join(' · ');
+return `<button class="chest-card" type="button" data-chest-open="${escapeHTML(chest.id)}"><span class="chest-card-icon" aria-hidden="true">📦</span><span class="chest-card-content"><strong>${escapeHTML(chest.name)}</strong>${chest.location?`<small>${escapeHTML(chest.location)}</small>`:''}<small>${items.length} objet(s) référencé(s)</small>${preview?`<span class="chest-card-preview">${preview}${items.length>3?'…':''}</span>`:'<span class="chest-card-preview">Coffre vide</span>'}</span><span aria-hidden="true">›</span></button>`;
+}
+
+function renderChestCreateForm(){
+return `<form class="chest-edit-form" id="chest-create-form"><label>Nom du coffre<input name="name" maxlength="60" required placeholder="Ex. : Réserve principale"></label><label>Emplacement (facultatif)<input name="location" maxlength="100" placeholder="Ex. : Prairie tranquille"></label><label>Notes (facultatif)<textarea name="notes" rows="2"></textarea></label><div><button class="small-button" type="submit">Créer le coffre</button><button class="text-button" type="button" id="chest-create-cancel">Annuler</button></div></form>`;
+}
+
+function renderChests(){
+const host=document.getElementById('chests-content');
+if(!host)return;
+const chest=chestView.currentId&&state.chests.find(entry=>entry.id===chestView.currentId);
+if(chest)renderChestDetail(chest);else{chestView.currentId=null;renderChestsHome();}
+}
+
+function renderChestsHome(){
+const host=document.getElementById('chests-content');
+if(!host)return;
+if(!chestView.searchInitialized){const params=new URLSearchParams(window.location.search);chestView.search=params.get('search')||'';chestView.family=state.chestPreferences.defaultFilter||'tous';chestView.currentId=params.get('chest')||null;chestView.searchInitialized=true;const selected=chestView.currentId&&state.chests.some(entry=>entry.id===chestView.currentId);if(!selected)chestView.currentId=null;}
+const query=chestView.search;
+const searchRecords=query||chestView.family!=='tous'?chestItemRecords(query,chestView.family,chestView.family==='favoris'):[];
+host.innerHTML=`<div class="chest-actions"><button class="small-button" id="chest-add-toggle" type="button">＋ Ajouter un coffre</button></div>${chestView.createOpen?renderChestCreateForm():''}<section class="chest-search-panel"><h3>Rechercher dans tous les coffres</h3><div class="character-toolbar"><label class="character-search">⌕<input type="search" id="chest-search" placeholder="Nom d’un objet, d’un coffre ou d’un emplacement…" value="${escapeHTML(query)}"></label></div><div class="character-filters"><label>Famille<select id="chest-family-filter">${CHEST_FAMILIES.map(([id,label])=>`<option value="${id}">${escapeHTML(label)}</option>`).join('')}</select></label></div><div id="chest-search-results" aria-live="polite">${query||chestView.family!=='tous'?renderChestSearchResults(searchRecords,'Aucun objet ne correspond à la recherche ou au filtre.'):''}</div></section><section class="chest-list-section"><h3>Mes coffres <span>${state.chests.length}</span></h3>${state.chests.length?`<div class="chest-card-list">${state.chests.map(chestCardHtml).join('')}</div>`:'<p class="muted">Aucun coffre pour le moment. Crée ton premier coffre pour organiser tes réserves.</p>'}</section>`;
+const search=host.querySelector('#chest-search');search.oninput=()=>{chestView.search=search.value;renderChestsHome();const next=host.querySelector('#chest-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
+const family=host.querySelector('#chest-family-filter');family.value=chestView.family;family.onchange=()=>{chestView.family=family.value;state.chestPreferences.defaultFilter=family.value;saveState();renderChestsHome();};
+host.querySelector('#chest-add-toggle').onclick=()=>{chestView.createOpen=!chestView.createOpen;renderChestsHome();};
+host.querySelectorAll('[data-chest-open]').forEach(button=>button.onclick=()=>{chestView.currentId=button.dataset.chestOpen;renderChests();});
+const createForm=host.querySelector('#chest-create-form');
+if(createForm){createForm.onsubmit=event=>{event.preventDefault();const data=new FormData(createForm),chest=createChestRecord(data.get('name'),data.get('location'),data.get('notes'));if(!chest)return;chestView.currentId=chest.id;chestView.createOpen=false;renderChests();};host.querySelector('#chest-create-cancel').onclick=()=>{chestView.createOpen=false;renderChestsHome();};}
+}
+
+function renderChestDetail(chest){
+const host=document.getElementById('chests-content');
+if(!host)return;
+const contents=(chest.items||[]).map(stored=>({stored,item:resolveStoredChestItem(stored)}));
+host.innerHTML=`<button class="character-back" id="character-back" type="button">← Retour à mes coffres</button><section class="chest-detail"><header class="chest-detail-header"><div><p class="eyebrow">MON COFFRE</p><h3>${escapeHTML(chest.name)}</h3></div><button class="small-button" id="chest-delete" type="button">Supprimer</button></header><form class="chest-edit-form" id="chest-edit-form"><label>Nom<input name="name" maxlength="60" required value="${escapeHTML(chest.name)}"></label><label>Emplacement<input name="location" maxlength="100" value="${escapeHTML(chest.location||'')}"></label><label>Notes<textarea name="notes" rows="2">${escapeHTML(chest.notes||'')}</textarea></label><button class="small-button" type="submit">Enregistrer les détails</button></form><div class="chest-actions"><button class="small-button" type="button" id="chest-add-item">＋ Ajouter un objet</button></div>${chestView.catalogOpen?renderChestCatalogPicker(chest):''}<section class="chest-contents"><h4>Contenu <span>${contents.length} objet(s)</span></h4>${contents.length?`<div class="chest-item-list">${contents.map(({stored,item})=>renderChestItemRow(chest,stored,item)).join('')}</div>`:'<p class="muted">Ce coffre est vide.</p>'}</section></section>`;
+host.querySelector('#character-back').onclick=()=>{chestView.currentId=null;chestView.catalogOpen=false;renderChestsHome();};
+host.querySelector('#chest-delete').onclick=()=>{if(!confirm(`Supprimer le coffre « ${chest.name} » et son contenu ?`))return;state.chests=state.chests.filter(entry=>entry.id!==chest.id);saveState();chestView.currentId=null;renderChestsHome();};
+host.querySelector('#chest-edit-form').onsubmit=event=>{event.preventDefault();const data=new FormData(event.currentTarget);if(!updateChestDetails(chest,data.get('name'),data.get('location'),data.get('notes')))return;renderChestDetail(chest);};
+host.querySelector('#chest-add-item').onclick=()=>{chestView.catalogOpen=!chestView.catalogOpen;renderChestDetail(chest);};
+host.querySelectorAll('[data-chest-quantity]').forEach(input=>input.onchange=()=>{if(setChestItemQuantity(chest,input.dataset.source,input.dataset.itemId,input.value))renderChestDetail(chest);});
+host.querySelectorAll('[data-chest-remove]').forEach(button=>button.onclick=()=>{if(!chest.items.some(entry=>entry.catalogSource===button.dataset.source&&entry.catalogItemId===button.dataset.itemId)||!confirm('Retirer cet objet de ce coffre ?'))return;removeChestCatalogItem(chest,button.dataset.source,button.dataset.itemId);renderChestDetail(chest);});
+host.querySelectorAll('[data-chest-move]').forEach(button=>button.onclick=()=>moveChestItem(chest,button.dataset.source,button.dataset.itemId,button));
+wireChestCatalogPicker(host,chest);
+}
+
+function renderChestItemRow(chest,stored,item){
+const name=item?.name||`Objet indisponible (${stored.catalogSource}/${stored.catalogItemId})`,itemFamily=stored.catalogSource==='custom'?(item?.family||'autres_objets'):chestFamilyFor(stored.catalogSource,item),family=item?CHEST_FAMILIES.find(([id])=>id===itemFamily)?.[1]||'Autres objets':'Référence absente';
+return `<article class="chest-item-row"><div class="chest-item-image">${item?.image?`<img src="${escapeHTML(item.image)}" alt="">`:'<span aria-hidden="true">✦</span>'}</div><div class="chest-item-name"><strong>${escapeHTML(name)}</strong><small>${escapeHTML(family)}</small></div><label>Quantité<input type="number" min="0" step="1" inputmode="numeric" data-chest-quantity data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}" value="${Math.max(0,Number(stored.quantity)||0)}"></label><button type="button" class="text-button" data-chest-remove data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}">Retirer</button><div class="chest-move-controls"><select data-move-target="${escapeHTML(stored.catalogSource)}:${escapeHTML(stored.catalogItemId)}"><option value="">Déplacer vers…</option>${state.chests.filter(other=>other.id!==chest.id).map(other=>`<option value="${escapeHTML(other.id)}">${escapeHTML(other.name)}</option>`).join('')}</select><input type="number" min="1" step="1" value="${Math.max(1,Number(stored.quantity)||1)}" aria-label="Quantité à déplacer" data-move-quantity="${escapeHTML(stored.catalogSource)}:${escapeHTML(stored.catalogItemId)}"><button type="button" class="text-button" data-chest-move data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}">Déplacer</button></div></article>`;
+}
+
+function moveChestItem(chest,source,itemId,button){
+const targetId=button.closest('.chest-item-row')?.querySelector(`[data-move-target="${source}:${itemId}"]`)?.value;
+const quantityInput=button.closest('.chest-item-row')?.querySelector(`[data-move-quantity="${source}:${itemId}"]`);
+const target=state.chests.find(value=>value.id===targetId);
+if(!target||!transferChestCatalogItem(chest,target,source,itemId,quantityInput?.value)){alert('Choisis un coffre de destination et une quantité valide.');return;}
+renderChestDetail(chest);
+}
+
+function renderChestCatalogPicker(chest){
+const query=chestView.catalogSearch.trim().toLocaleLowerCase('fr');
+const matches=chestCatalogEntries().filter(({source,item,family})=>(!query||`${item.name||''} ${item.category||''} ${item.type||''}`.toLocaleLowerCase('fr').includes(query))&&(chestView.catalogFamily==='tous'||chestView.catalogFamily==='favoris'?chestView.catalogFamily!=='favoris'||isFavorite(source,item):family===chestView.catalogFamily)&&(!chestView.catalogFavorites||isFavorite(source,item)));
+const results=query||chestView.catalogFamily!=='tous'||chestView.catalogFavorites;
+return `<section class="chest-catalog-picker"><h4>Choisir dans le catalogue partagé</h4><div class="character-toolbar"><label class="character-search">⌕<input type="search" id="chest-catalog-search" placeholder="Rechercher un objet…" value="${escapeHTML(chestView.catalogSearch)}"></label></div><div class="character-filters"><label>Famille<select id="chest-catalog-family">${CHEST_FAMILIES.map(([id,label])=>`<option value="${id}">${escapeHTML(label)}</option>`).join('')}</select></label><label class="chest-favorites-filter"><input type="checkbox" id="chest-catalog-favorites" ${chestView.catalogFavorites?'checked':''}>Favoris uniquement</label></div>${results?`<p class="character-count">${matches.length} objet(s) trouvé(s)</p><div class="chest-picker-grid">${matches.map(({source,item,family})=>`<article class="catalog-card"><div class="catalog-card-top">${item.image?`<img class="chest-picker-image" src="${escapeHTML(item.image)}" alt="">`:'<span class="catalog-card-icon">✦</span>'}<button class="favorite-toggle ${isFavorite(source,item)?'is-favorite':''}" type="button" data-chest-favorite-source="${escapeHTML(source)}" data-chest-favorite-id="${escapeHTML(item.id)}">${isFavorite(source,item)?'★':'☆'}</button></div><strong>${escapeHTML(item.name||'Objet sans nom')}</strong><small>${escapeHTML(CHEST_FAMILIES.find(([id])=>id===family)?.[1]||'Autres objets')}</small><button class="small-button" type="button" data-chest-catalog-add-source="${escapeHTML(source)}" data-chest-catalog-add-id="${escapeHTML(item.id)}">Ajouter</button></article>`).join('')||'<p class="muted">Aucun objet ne correspond à la recherche ou au filtre.</p>'}</div>`:'<p class="muted">Saisis un nom ou choisis une famille pour parcourir le catalogue.</p>'}<details class="chest-custom-item"><summary>Objet absent des catalogues ? Ajouter manuellement</summary><form id="chest-custom-item-form" class="chest-edit-form"><label>Nom de l’objet<input name="name" maxlength="80" required></label><label>Famille<select name="family">${CHEST_FAMILIES.filter(([id])=>id!=='tous'&&id!=='favoris').map(([id,label])=>`<option value="${id}">${escapeHTML(label)}</option>`).join('')}</select></label><label>Quantité<input name="quantity" type="number" min="1" step="1" value="1" required></label><button type="submit" class="small-button">Ajouter l’objet personnalisé</button></form></details></section>`;
+}
+
+function wireChestCatalogPicker(host,chest){
+const customForm=host.querySelector('#chest-custom-item-form');if(customForm)customForm.onsubmit=event=>{event.preventDefault();const data=new FormData(customForm);if(!addCustomChestItem(chest,data.get('name'),data.get('family'),data.get('quantity'))){alert('Vérifie le nom et la quantité.');return;}renderChestDetail(chest);};
+const search=host.querySelector('#chest-catalog-search');if(search)search.oninput=()=>{chestView.catalogSearch=search.value;renderChestDetail(chest);const next=host.querySelector('#chest-catalog-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
+const family=host.querySelector('#chest-catalog-family');if(family){family.value=chestView.catalogFamily;family.onchange=()=>{chestView.catalogFamily=family.value;renderChestDetail(chest);};}
+const favorites=host.querySelector('#chest-catalog-favorites');if(favorites)favorites.onchange=()=>{chestView.catalogFavorites=favorites.checked;renderChestDetail(chest);};
+host.querySelectorAll('[data-chest-favorite-source]').forEach(button=>button.onclick=()=>{const source=button.dataset.chestFavoriteSource,item=resolveChestCatalogItem(source,button.dataset.chestFavoriteId);if(item){toggleFavorite(source,item);renderChestDetail(chest);}});
+host.querySelectorAll('[data-chest-catalog-add-source]').forEach(button=>button.onclick=()=>{const source=button.dataset.chestCatalogAddSource,itemId=button.dataset.chestCatalogAddId,item=resolveChestCatalogItem(source,itemId);if(!item)return;const current=chest.items.find(entry=>entry.catalogSource===source&&entry.catalogItemId===itemId),raw=prompt(current?`${item.name} existe déjà dans ce coffre (${current.quantity}). Quantité à ajouter :`:`Quantité de ${item.name} à ajouter :`,'1');if(raw===null)return;if(!addChestCatalogItem(chest,source,item,raw)){alert('Saisis une quantité entière supérieure à zéro.');return;}renderChestDetail(chest);});
 }
 
 function renderDataCatalog(){
@@ -1267,7 +1486,6 @@ const ingredientFilter=host.querySelector('#crafting-ingredient-filter');
 if(ingredientFilter){ingredientFilter.value=catalogPageFilters.ingredient||'all';ingredientFilter.onchange=()=>{catalogPageFilters.ingredient=ingredientFilter.value;renderDataCatalog();};}
 const craftableFilter=host.querySelector('#crafting-craftable-filter');
 if(craftableFilter)craftableFilter.onchange=()=>{catalogPageFilters.craftableOnly=craftableFilter.checked;renderDataCatalog();};
-host.querySelectorAll('[data-craft-stock]').forEach(input=>{input.onchange=()=>{const key=input.dataset.craftStock,panelWasOpen=host.querySelector('.crafting-stock-panel')?.open;state.craftStock[key]=Math.max(0,Math.floor(Number(input.value)||0));saveState();renderDataCatalog();const panel=host.querySelector('.crafting-stock-panel');if(panel&&panelWasOpen)panel.open=true;host.querySelector(`[data-craft-stock="${key}"]`)?.focus();};});
 for(const [id,key] of [['creature-biome','biome'],['creature-day','day'],['creature-time','time']]){
 const control=host.querySelector('#'+id);
 if(control){control.value=catalogPageFilters[key]||'all';control.onchange=()=>{catalogPageFilters[key]=control.value;renderDataCatalog();};}
@@ -1321,6 +1539,7 @@ renderDataCatalog();
 
 function renderActiveDataPage(){
 if(document.body.dataset.initialCategory==='favorites')renderFavoritesCatalog();
+else if(document.body.dataset.initialCategory==='chests')renderChests();
 else if(document.body.dataset.initialCategory==='creatures')renderCreatureCatalog();
 else if(document.body.dataset.catalogPage==='true')renderDataCatalog();
 else if(document.body.dataset.initialCategory==='recipes')renderRecipes();
