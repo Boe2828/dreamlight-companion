@@ -148,7 +148,7 @@
       "image": null,
       "gameScope": "base_game",
       "id": "kingfish",
-      "name": "Kingfish",
+      "name": "Thazard",
       "type": "Poisson",
       "biomes": [
         "Plage enchantée"
@@ -163,7 +163,7 @@
       "image": null,
       "gameScope": "base_game",
       "id": "lotte",
-      "name": "Lotte",
+      "name": "Baudroie",
       "type": "Poisson",
       "biomes": [
         "Terres oubliées"
@@ -241,7 +241,7 @@
       "image": null,
       "gameScope": "base_game",
       "id": "poisson_épée",
-      "name": "Poisson-épée",
+      "name": "Espadon",
       "type": "Poisson",
       "biomes": [
         "Plage enchantée"
@@ -380,7 +380,7 @@
       "image": null,
       "gameScope": "base_game",
       "id": "walleye",
-      "name": "Walleye",
+      "name": "Doré jaune",
       "type": "Poisson",
       "biomes": [
         "Plateau ensoleillé"

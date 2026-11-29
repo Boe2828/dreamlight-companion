@@ -81,7 +81,7 @@
       "image": null,
       "gameScope": "base_game",
       "id": "cailloux",
-      "name": "Cailloux",
+      "name": "Galets",
       "type": "Matériau brut",
       "biomes": [
         "Plage enchantée",
@@ -97,7 +97,7 @@
       "image": null,
       "gameScope": "base_game",
       "id": "charbon",
-      "name": "Charbon",
+      "name": "Minerai de charbon",
       "type": "Matériau brut",
       "biomes": [
         "Tous les biomes"
@@ -222,7 +222,7 @@
       "image": null,
       "gameScope": "base_game",
       "id": "neige",
-      "name": "Neige",
+      "name": "Boule de neige",
       "type": "Matériau brut",
       "biomes": [
         "Hauteurs glacées"
@@ -256,6 +256,17 @@
       "obtainingMethod": "Miner des rochers",
       "sellPrice": 2,
       "notes": null
+    },
+    {
+      "image": null,
+      "gameScope": "base_game",
+      "id": "terre_enrichie",
+      "name": "Terre enrichie",
+      "type": "Matériau brut",
+      "biomes": [],
+      "obtainingMethod": "Récolter des cultures",
+      "sellPrice": 25,
+      "notes": "Ressource obtenue occasionnellement en récoltant des cultures."
     }
   ]
 }

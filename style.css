@@ -842,6 +842,48 @@ body:not(.home-page):not(.category-directory):not(.character-directory) .creatur
   cursor: default;
 }
 
+body:not(.home-page):not(.category-directory):not(.character-directory) .detail-section-collapse {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.detail-section-collapse > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  gap: 10px;
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.detail-section-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail-section-collapse > summary::after {
+  content: '⌄';
+  flex: 0 0 auto;
+  color: var(--terracotta);
+  font-family: system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1;
+  transition: transform .15s ease;
+}
+
+.detail-section-collapse[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.detail-section-collapse[open] {
+  padding-bottom: 7px;
+}
+
 @media (max-width: 600px) {
   body:not(.home-page):not(.category-directory):not(.character-directory) .page-shell {
     width: min(100% - 18px, 900px);
