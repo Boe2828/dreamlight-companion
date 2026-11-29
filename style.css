@@ -1761,3 +1761,102 @@ footer {
     padding-block: 8px;
   }
 }
+
+/* Présentation dédiée au sommaire « Mon encyclopédie ». */
+body.category-directory {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+body.category-directory > .hero {
+  display: none;
+}
+
+body.category-directory > .page-shell {
+  flex: 1 0 auto;
+  width: min(100% - 30px, 760px);
+  gap: 14px;
+  margin: 8px auto 18px;
+}
+
+body.category-directory .page-navigation {
+  top: calc(env(safe-area-inset-top) + 8px);
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+body.category-directory .page-navigation .page-back {
+  min-height: 38px;
+  padding: 3px 8px;
+  color: var(--rose);
+  font-size: 13px;
+}
+
+body.category-directory .catalog-section {
+  padding-top: 0;
+}
+
+body.category-directory .search-box {
+  min-height: 48px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+}
+
+body.category-directory .catalog-heading {
+  margin: 0 2px 13px;
+}
+
+body.category-directory .catalog-heading .eyebrow {
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+body.category-directory .catalog-heading h2 {
+  font-size: clamp(23px, 6vw, 27px);
+  line-height: 1.15;
+}
+
+body.category-directory .catalog-heading .muted {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body.category-directory .category-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body.category-directory .category-card {
+  min-height: clamp(116px, 14vh, 132px);
+  padding: 16px;
+  border-radius: 21px;
+  gap: 14px;
+}
+
+body.category-directory .category-icon {
+  font-size: 27px;
+}
+
+body.category-directory .category-card strong {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+body.category-directory .category-progress {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+body.category-directory > footer {
+  flex: 0 0 auto;
+  width: min(100% - 30px, 760px);
+  margin: auto auto 12px;
+  padding-top: 14px;
+}
