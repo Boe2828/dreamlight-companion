@@ -1334,7 +1334,7 @@ footer {
 }
 
 .crop-detail {
-  padding: clamp(12px, 3vw, 18px);
+  padding: clamp(11px, 2.5vw, 16px);
   border: 1px solid var(--line);
   border-radius: 18px;
   background: #fffdf9;
@@ -1388,11 +1388,11 @@ footer {
 
 .detail-thumbnail {
   display: block;
-  flex: 0 0 58px;
-  width: 58px;
-  height: 58px;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 13px;
   background: var(--sage-wash);
   object-fit: cover;
 }
@@ -1454,16 +1454,15 @@ footer {
 .crop-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  column-gap: 18px;
+  row-gap: 0;
   margin: 0;
 }
 
 .crop-fact {
   min-width: 0;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fffaf5;
+  padding: 7px 2px;
+  border-bottom: 1px solid rgba(201, 143, 115, .18);
 }
 
 .crop-fact dt {
@@ -1472,7 +1471,7 @@ footer {
 }
 
 .crop-fact dd {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   color: var(--navy);
   font-size: 12px;
   font-weight: 700;
@@ -1480,8 +1479,8 @@ footer {
 }
 
 .crop-detail-note {
-  margin: 9px 0 0;
-  padding-top: 8px;
+  margin: 7px 0 0;
+  padding-top: 6px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 11px;
@@ -1612,10 +1611,22 @@ footer {
 }
 
 @media (max-width: 420px) {
-  .crop-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .crop-facts { column-gap: 12px; }
 }
+
+.recipe-open-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.recipe-open-button:hover,
+.recipe-open-button:focus-visible { color: var(--rose); }
 /* Correction affichage mobile du catalogue */
 #catalog-view,
 #catalog-items,
@@ -1703,7 +1714,7 @@ footer {
 .chest-actions { display: flex; justify-content: flex-end; margin: .5rem 0 1rem; }
 .chest-edit-form { display: grid; gap: .8rem; margin: 1rem 0; padding: 1rem; border: 1px solid rgba(201,143,115,.2); border-radius: 16px; background: rgba(255,255,255,.65); }
 .chest-edit-form label { display: grid; gap: .35rem; }
-.chest-edit-form input, .chest-edit-form textarea, .chest-move-controls select, .chest-move-controls input { width: 100%; }
+.chest-edit-form input, .chest-edit-form textarea, .chest-edit-form select, .chest-move-controls select, .chest-move-controls input { width: 100%; }
 .chest-edit-form > div { display: flex; flex-wrap: wrap; gap: .5rem; }
 .chest-search-panel, .chest-list-section, .chest-detail, .chest-catalog-picker { margin: 1.25rem 0; padding: clamp(.9rem, 2vw, 1.4rem); border: 1px solid rgba(201,143,115,.18); border-radius: 18px; background: rgba(255,255,255,.55); }
 .chest-search-panel h3, .chest-list-section h3, .chest-contents h4, .chest-catalog-picker h4 { display: flex; justify-content: space-between; gap: .75rem; margin-top: 0; }
@@ -1729,6 +1740,13 @@ footer {
 .chest-favorites-filter input { width: auto; }
 .chest-picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: .7rem; }
 .chest-picker-grid .catalog-card { display: grid; align-content: start; gap: .35rem; }
+.chest-picker-card.is-selected { border-color: var(--sage); background: rgba(168,181,162,.17); box-shadow: inset 0 0 0 1px var(--sage); }
+.chest-picker-select { display: flex; align-items: center; gap: .4rem; margin-top: .25rem; color: var(--sage-dark, #667b65); font-size: .8rem; }
+.chest-picker-select input { width: auto; }
+.chest-picker-card label:not(.chest-picker-select) { display: grid; gap: .2rem; font-size: .8rem; }
+.chest-picker-submit { position: sticky; bottom: .5rem; display: flex; justify-content: flex-end; padding-top: .7rem; }
+.chest-picker-submit button:disabled { opacity: .55; cursor: not-allowed; }
+.chest-presence-status { padding: .4rem .65rem; border-radius: 99px; background: rgba(168,181,162,.18); color: #52684f; font-size: .82rem; font-weight: 700; }
 .chest-picker-image { display: block; width: 44px; height: 44px; }
 .chest-search-result { display: grid; grid-template-columns: 48px minmax(120px, 1fr) auto; align-items: center; gap: .75rem; padding: .75rem; border: 1px solid rgba(201,143,115,.16); border-radius: 13px; background: rgba(255,255,255,.7); }
 .chest-search-result > div { width: 44px; height: 44px; }

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "category": "Récoltes alimentaires",
+  "language": "fr",
+  "scope": "Jeu de base uniquement",
+  "dataNotes": [
+    "Les fèves de cacao et les trois feuilles de thé sont des ingrédients du jeu de base.",
+    "Les ingrédients de Chez Rémy correspondent au groupe appelé Garde-manger de Chez Rémy dans la documentation française.",
+    "Les prix et énergies proviennent des pages d'ingrédients du Dreamlight Valley Wiki; les valeurs inconnues restent null."
+  ],
+  "items": [
+    {"id":"cocoa-bean","name":"Fève de cacao","itemType":"Sucreries","location":"Cacaoyers — Bayou de la confiance et Plateau ensoleillé; vente occasionnelle au stand de Dingo du Plateau ensoleillé","unlockCondition":null,"buyPrice":75,"sellPrice":38,"energy":450,"image":null},
+    {"id":"chrysanthemum-tea-leaves","name":"Feuilles de thé au chrysanthème","itemType":"Épice","location":"Étal de thé de Mulan","unlockCondition":"Étal obtenu pendant la quête de niveau 2 de Mulan « Un entraînement quotidien »","buyPrice":0,"sellPrice":25,"energy":25,"image":null},
+    {"id":"jasmine-tea-leaves","name":"Feuilles de thé au jasmin","itemType":"Épice","location":"Étal de thé de Mulan","unlockCondition":"Étal obtenu pendant la quête de niveau 2 de Mulan « Un entraînement quotidien »","buyPrice":0,"sellPrice":25,"energy":25,"image":null},
+    {"id":"oolong-tea-leaves","name":"Feuilles de thé oolong","itemType":"Épice","location":"Étal de thé de Mulan","unlockCondition":"Étal obtenu pendant la quête de niveau 2 de Mulan « Un entraînement quotidien »","buyPrice":0,"sellPrice":25,"energy":25,"image":null},
+    {"id":"remy-butter","name":"Beurre","itemType":"Produits laitiers et huile","location":"Garde-manger de Chez Rémy","unlockCondition":null,"buyPrice":190,"sellPrice":190,"energy":285,"image":null},
+    {"id":"remy-cheese","name":"Fromage","itemType":"Produits laitiers et huile","location":"Garde-manger de Chez Rémy","unlockCondition":null,"buyPrice":180,"sellPrice":180,"energy":270,"image":null},
+    {"id":"remy-egg","name":"Œuf","itemType":"Produits laitiers et huile","location":"Garde-manger de Chez Rémy","unlockCondition":null,"buyPrice":220,"sellPrice":220,"energy":330,"image":null},
+    {"id":"remy-milk","name":"Lait","itemType":"Produits laitiers et huile","location":"Garde-manger de Chez Rémy","unlockCondition":null,"buyPrice":230,"sellPrice":230,"energy":345,"image":null},
+    {"id":"remy-peanut","name":"Cacahuète","itemType":"Produits laitiers et huile","location":"Garde-manger de Chez Rémy","unlockCondition":"Disponible après la quête de Rémy « Le livre de recettes de Rémy »","buyPrice":200,"sellPrice":200,"energy":300,"image":null},
+    {"id":"remy-slush-ice","name":"Glace pilée","itemType":"Glace pilée","location":"Garde-manger de Chez Rémy","unlockCondition":"Disponible après la quête « La saveur inconnue »","buyPrice":150,"sellPrice":150,"energy":225,"image":null}
+  ]
+}

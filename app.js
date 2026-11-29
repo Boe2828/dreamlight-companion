@@ -16,6 +16,7 @@ crafting_base_game:'artisanat_base_game.json',
 creatures_base_game:'creatures_base_game.json',
 crops_base_game:'crops_base_game.json',fruits_base_game:'fruits_base_game.json',
 flowers_base_game:'flowers_base_game.json',herbs_spices_base_game:'herbs_spices_base_game.json',
+ pantry_base_game:'pantry_base_game.json',
 fish_seafood_base_game:'fish_seafood_base_game.json',gems_minerals_base_game:'gems_minerals_base_game.json',
 materials_base_game:'materials_base_game.json',special_items_base_game:'special_items_base_game.json'
 };
@@ -25,11 +26,11 @@ royaumes_chateau_base_game:'royaumes_chateau_base_game.json',
 guide_jeu_base_game:'guide_jeu_base_game.json'
 };
 const EXPLORATION_RESOURCE_SOURCES=[
-'fruits_base_game','flowers_base_game','herbs_spices_base_game','fish_seafood_base_game',
+'fruits_base_game','flowers_base_game','herbs_spices_base_game','pantry_base_game','fish_seafood_base_game',
 'gems_minerals_base_game','materials_base_game','special_items_base_game'
 ];
 const CRAFTING_RESOURCE_SOURCES=['crops_base_game',...EXPLORATION_RESOURCE_SOURCES];
-const CHEST_CATALOG_SOURCES=['crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game','fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game','recipes','crafting_base_game'];
+const CHEST_CATALOG_SOURCES=['crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game','pantry_base_game','fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game','recipes','crafting_base_game'];
 
 const ROLES=[
 {id:'jardinage',label:'Jardinage',image:'assets/roles/jardinage.png'},
@@ -98,7 +99,7 @@ show:false
 let catalogPageFilters={search:'',type:'all',status:'all',biome:'all',day:'all',time:'',ingredient:'all',craftableOnly:false,show:false};
 let favoritesFilters={search:'',category:'all',show:false};
 let creatureMidnightTimer=null;
-let chestView={currentId:null,createOpen:false,catalogOpen:false,search:'',family:'tous',catalogSearch:'',catalogFamily:'tous',catalogFavorites:false,searchInitialized:false};
+let chestView={currentId:null,createOpen:false,catalogOpen:false,search:'',family:'tous',catalogSearch:'',catalogFamily:'tous',catalogFavorites:false,selectedCatalogItems:[],catalogQuantities:{},catalogTrackingModes:{},searchInitialized:false};
 
 let characterListScrollY=0;
 
@@ -160,6 +161,7 @@ if(!loaded.creatureProgress||typeof loaded.creatureProgress!=='object')loaded.cr
 if(!loaded.craftStock||typeof loaded.craftStock!=='object')loaded.craftStock={};
 if(!loaded.craftTargets||typeof loaded.craftTargets!=='object')loaded.craftTargets={};
 if(!Array.isArray(loaded.chests))loaded.chests=[];
+loaded.chests=loaded.chests.map(chest=>({...chest,icon:chest.icon||'📦',managementMode:['presence','quantity','both'].includes(chest.managementMode)?chest.managementMode:'quantity',items:Array.isArray(chest.items)?chest.items.map(item=>({...item,trackingMode:item.trackingMode||'quantity'})):[]}));
 if(!loaded.chestPreferences||typeof loaded.chestPreferences!=='object')loaded.chestPreferences={defaultFilter:'tous',sortChests:'manual'};
 
 return loaded;
@@ -389,7 +391,7 @@ grid.innerHTML=CATEGORIES
 c.name.toLocaleLowerCase('fr').includes(s)||
 (catalogData[c.id]||[]).some(x=>
 (x.name||'').toLocaleLowerCase('fr').includes(s)
-)
+ )||c.id==='resources'&&['crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game','pantry_base_game'].some(source=>sourceItems(source).some(item=>String(item.name||'').toLocaleLowerCase('fr').includes(s)))
 )
 .map(c=>{
 const z=categoryStats(c);
@@ -559,8 +561,8 @@ wireEntityCards(host,a.map(item=>({source,item})));
 
 const SOURCE_LABELS={
 characters:'Personnages',recipes:'Recettes',resources:'Ressources & cultures',
-crops:'Ressources & cultures',crops_base_game:'Ressources & cultures',fruits_base_game:'Ressources & cultures',flowers_base_game:'Ressources & cultures',herbs_spices_base_game:'Ressources & cultures',
-fish_seafood_base_game:'Ressources & cultures',gems_minerals_base_game:'Ressources & cultures',materials_base_game:'Ressources & cultures',special_items_base_game:'Ressources & cultures',
+ crops:'Ressources & cultures',crops_base_game:'Ressources & cultures',fruits_base_game:'Ressources & cultures',flowers_base_game:'Ressources & cultures',herbs_spices_base_game:'Ressources & cultures',pantry_base_game:'Ressources & cultures',
+ fish_seafood_base_game:'Ressources & cultures',gems_minerals_base_game:'Ressources & cultures',materials_base_game:'Ressources & cultures',special_items_base_game:'Ressources & cultures',
 crafting:'Artisanat',crafting_base_game:'Artisanat',biomes:'Exploration',realms:'Exploration',
 biomes_base_game:'Exploration',royaumes_chateau_base_game:'Exploration',dream_castle:'Exploration',guide_jeu_base_game:'Exploration',
 creatures:'Créatures'
@@ -569,7 +571,8 @@ creatures:'Créatures'
 const DETAIL_CATALOG_SOURCES=new Set([
 'crafting_base_game',
 'creatures',
-'crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game',
+'recipes',
+'crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game','pantry_base_game',
 'fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game',
 'biomes_base_game','royaumes_chateau_base_game'
 ]);
@@ -739,21 +742,22 @@ if(!host||!item)return;
 const currency=catalogMetadata.crops_base_game?.currency;
 const favorite=isFavorite('crops_base_game',item);
 const favoriteButton=`<button class="favorite-toggle ${favorite?'is-favorite':''}" id="crop-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button>`;
+const seedSource=String(item.seedSource||'').replace(/\s+—\s+.*$/,'');
+const detailCategory=[item.category,item.nativeBiome].filter(Boolean).join(' · ');
 host.innerHTML=`
 <button class="character-back crop-detail-back" id="crop-detail-back" type="button">← Retour au catalogue des cultures</button>
 <article class="crop-detail">
-${renderDetailHeader(item.name,item.image,item.category||'',favoriteButton)}
+ ${renderDetailHeader(item.name,item.image,detailCategory,favoriteButton)}
 <label class="detail-discovered"><input id="crop-detail-discovered" type="checkbox" ${isEntityChecked('crops_base_game',item)?'checked':''}><span>Découvert</span></label>
 <dl class="crop-facts">
 ${cropFact('Prix des graines',item.seedPrice,currency)}
-${cropFact('Étal de Dingo',item.seedSource)}
-${cropFact('Biome',item.nativeBiome)}
+ ${cropFact('Prix de vente',item.sellPricePerUnit,currency)}
 ${cropFact('Temps de pousse',item.growTimeMinutes===null||item.growTimeMinutes===undefined?'':formatDuration(item.growTimeMinutes))}
 ${cropFact('Nombre d’arrosages',item.waterings)}
 ${cropFact('Rendement de base',item.baseYield)}
-${cropFact('Prix de vente par unité',item.sellPricePerUnit,currency)}
 ${cropFact('Énergie',item.energy)}
 </dl>
+ ${seedSource?`<p class="crop-detail-note"><strong>Lieu d’achat :</strong> ${escapeHTML(seedSource)}</p>`:''}
 ${item.notes?`<p class="crop-detail-note">${escapeHTML(item.notes)}</p>`:''}
 </article>`;
 host.querySelector('#crop-detail-back').onclick=returnFromCatalogDetail;
@@ -769,6 +773,7 @@ renderCropDetail(item);
 
 const DETAIL_SUBCATEGORY_LABELS={
 fruits_base_game:'Fruits',flowers_base_game:'Fleurs',herbs_spices_base_game:'Herbes et épices',
+pantry_base_game:'Récoltes alimentaires',
 fish_seafood_base_game:'Poissons et fruits de mer',gems_minerals_base_game:'Gemmes et minéraux',
 materials_base_game:'Matériaux',special_items_base_game:'Objets spéciaux'
 };
@@ -842,7 +847,13 @@ return [...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
 }
 
 function stockTotal(catalogItemId,catalogSource){
-return (Array.isArray(state.chests)?state.chests:[]).reduce((total,chest)=>total+(Array.isArray(chest.items)?chest.items:[]).reduce((sum,item)=>sum+(item.catalogItemId===catalogItemId&&(!catalogSource||item.catalogSource===catalogSource)?Math.max(0,Number(item.quantity)||0):0),0),0);
+return (Array.isArray(state.chests)?state.chests:[]).reduce((total,chest)=>total+(Array.isArray(chest.items)?chest.items:[]).reduce((sum,item)=>sum+(item.catalogItemId===catalogItemId&&(!catalogSource||item.catalogSource===catalogSource)&&item.trackingMode!=='presence'?Math.max(0,Number(item.quantity)||0):0),0),0);
+}
+
+function stockDisplay(catalogItemId,catalogSource){
+const total=stockTotal(catalogItemId,catalogSource);
+const presenceOnly=(state.chests||[]).some(chest=>(chest.items||[]).some(item=>item.catalogItemId===catalogItemId&&(!catalogSource||item.catalogSource===catalogSource)&&item.trackingMode==='presence'));
+return total>0?String(total):presenceOnly?'Présent, quantité inconnue':'0';
 }
 
 function isChestCatalogItem(catalogSource,catalogItemId){
@@ -900,17 +911,21 @@ function renderCatalogDetail(source,item){
 if(source==='crafting_base_game')return renderCraftingDetail(item);
 if(source==='creatures')return renderCreatureDetail(item);
 if(source==='crops_base_game')return renderCropDetail(item);
+if(source==='recipes')return renderRecipeDetail(item);
 if(['biomes_base_game','royaumes_chateau_base_game','dream_castle','guide_jeu_base_game'].includes(source))return renderExplorationDetail(source,item);
 const host=document.getElementById('catalog-items');
 if(!host||!item)return;
 const meta=catalogMetadata[source]||{};
 const favorite=isFavorite(source,item);
 const subcategory=DETAIL_SUBCATEGORY_LABELS[source]||meta.category||'';
-const category=item.type||item.fruitType||item.category||meta.category||'';
+const category=item.type||item.fruitType||item.category||item.itemType||meta.category||'';
 let where=[],information=[],extra='';
 const currency=meta.currency||'';
 
-if(source==='fruits_base_game'){
+if(source==='pantry_base_game'){
+where=[['Lieu d’obtention',item.location],['Condition de déblocage',item.unlockCondition]];
+information=[['Catégorie de jeu',item.itemType],['Prix d’achat',item.buyPrice,'Pièces étoiles'],['Prix de vente',item.sellPrice,'Pièces étoiles'],['Énergie récupérée',item.energy]];
+}else if(source==='fruits_base_game'){
 where=[['Méthode d’obtention',item.obtainingMethod],['Biomes / lieux de récolte',item.biomes]];
 information=[['Temps de repousse',typeof item.regrowTimeMinutes==='number'?formatDuration(item.regrowTimeMinutes):item.regrowTimeMinutes],['Quantité récoltée par arbre ou buisson',item.harvestQuantity],['Prix de vente par unité',item.sellPricePerUnit,currency],['Énergie récupérée',item.energy]];
 }else if(source==='flowers_base_game'){
@@ -934,6 +949,7 @@ const variantControl=variant
 const relationLabel=item.type==='Gemme brillante'?'Gemme normale':'Gemme brillante';
 extra=`<section class="catalog-detail-section"><h4>Variante</h4><p class="crop-detail-note">${relationLabel} : ${variantControl}</p>${item.shinySellPrice!==null&&item.shinySellPrice!==undefined?`<dl class="crop-facts">${detailFact('Prix de vente de la gemme brillante',item.shinySellPrice,currency)}</dl>`:''}</section>`;
 }
+
 }else if(source==='materials_base_game'){
 where=[['Biomes / lieux d’obtention',item.biomes],['Méthode d’obtention',item.obtainingMethod]];
 information=[['Prix de vente',item.sellPrice,currency]];
@@ -962,6 +978,17 @@ const variant=sourceItems(source).find(entry=>entry.id===button.dataset.detailVa
 if(variant)openNestedCatalogDetail(source,variant,()=>renderCatalogDetail(source,item));
 };
 });
+}
+
+function renderRecipeDetail(item){
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const favorite=isFavorite('recipes',item),ingredients=Array.isArray(item.ingredients)?item.ingredients:[];
+const favoriteButton=`<button class="favorite-toggle ${favorite?'is-favorite':''}" id="recipe-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button>`;
+host.innerHTML=`<button class="character-back crop-detail-back" id="recipe-detail-back" type="button">← Retour aux recettes</button><article class="crop-detail catalog-detail recipe-detail">${renderDetailHeader(item.name||'Recette sans nom',item.image||null,item.category||'Recette',favoriteButton)}<label class="detail-discovered"><input id="recipe-detail-discovered" type="checkbox" ${isEntityChecked('recipes',item)?'checked':''}><span>Recette connue</span></label><dl class="crop-facts">${detailFact('Étoiles',item.stars===null||item.stars===undefined?'À compléter':`${item.stars} / 5`)}${detailFact('Prix de vente',item.price===null||item.price===undefined?'À compléter':item.price,'Pièces étoiles')}${detailFact('Énergie restaurée',item.energy===null||item.energy===undefined?'À compléter':item.energy)}</dl><section class="catalog-detail-section"><h4>Ingrédients</h4>${ingredients.length?`<ul class="exploration-detail-list">${ingredients.map(value=>`<li>${escapeHTML(Number(value.quantity)||1)} × ${escapeHTML(value.name||'Ingrédient à compléter')}</li>`).join('')}</ul>`:'<p class="muted">Ingrédients à compléter.</p>'}${item.dataStatus?`<p class="crop-detail-note">${escapeHTML(item.dataStatus)}</p>`:''}</section></article>`;
+host.querySelector('#recipe-detail-back').onclick=returnFromCatalogDetail;
+host.querySelector('#recipe-detail-favorite').onclick=()=>{toggleFavorite('recipes',item);renderRecipeDetail(item);};
+host.querySelector('#recipe-detail-discovered').onchange=event=>{toggleEntityCheck('recipes',item,event.target.checked);renderRecipeDetail(item);};
 }
 
 function explorationListSection(title,values){
@@ -1174,6 +1201,7 @@ if(source==='crafting_base_game')return '';
 if(source==='creatures')return item.family||'';
 if(source==='guide_jeu_base_game')return item.name||item.title||'';
 if(source==='biomes_base_game'||source==='royaumes_chateau_base_game')return '';
+if(source==='pantry_base_game')return item.itemType||'';
 if(source==='fruits_base_game')return item.fruitType||'';
 if(source==='flowers_base_game')return item.biome||'';
 if(source==='herbs_spices_base_game')return item.category||'';
@@ -1194,6 +1222,7 @@ function matchesCatalogSubcategory(source,filter,item,matcher){
 if(source==='crafting_base_game')return !filter||item.craftCategoryId===CRAFTING_FILTER_CATEGORIES[filter];
 if(['biomes_base_game','royaumes_chateau_base_game','guide_jeu_base_game'].includes(source))return true;
 if(source==='fruits_base_game'&&filter==='fruits')return true;
+if(source==='pantry_base_game'&&filter==='recoltes_alimentaires')return true;
 if(source==='flowers_base_game'&&filter==='fleurs')return true;
 if(source==='herbs_spices_base_game'&&filter==='herbes_epices')return true;
 if(source==='fish_seafood_base_game'&&filter==='poissons')return true;
@@ -1248,22 +1277,23 @@ return renderEntityCards(records,null)+(!visibleRealms.length?'<p class="muted c
 }
 
 function renderCraftStockPanel(){
-return `<details class="crafting-stock-panel"><summary>Stocks disponibles dans Mes coffres</summary><p class="muted">Lecture seule : modifie les quantités depuis Mes coffres. Un ingrédient sans référence de catalogue est indiqué comme non suivi.</p><ul class="crafting-stock-grid">${craftingStockRows().map(row=>{const stock=row.reference&&isChestCatalogItem(row.reference.source,row.reference.id)?stockTotal(row.reference.id,row.reference.source):null;return `<li>${escapeHTML(row.name)} <strong>${stock===null?'Non suivi':stock}</strong></li>`;}).join('')}</ul></details>`;
+return `<details class="crafting-stock-panel"><summary>Stocks disponibles dans Mes coffres</summary><p class="muted">Lecture seule : modifie les quantités depuis Mes coffres. Les objets suivis par présence restent signalés sans être comptés comme une quantité connue.</p><ul class="crafting-stock-grid">${craftingStockRows().map(row=>{const tracked=row.reference&&isChestCatalogItem(row.reference.source,row.reference.id),stock=tracked?stockDisplay(row.reference.id,row.reference.source):null;return `<li>${escapeHTML(row.name)} <strong>${stock===null?'Non suivi':escapeHTML(stock)}</strong></li>`;}).join('')}</ul></details>`;
 }
 
-const CHEST_FAMILIES=[['tous','Tous'],['ressources_cultures','Ressources & cultures'],['poissons','Poissons'],['fleurs','Fleurs'],['gemmes','Gemmes'],['bois_minerais_materiaux','Bois, minerais & matériaux'],['recettes','Recettes'],['autres_objets','Autres objets'],['favoris','Favoris']];
+const CHEST_FAMILIES=[['tous','Tous'],['ressources_cultures','Récoltes alimentaires'],['poissons','Poissons'],['fleurs','Fleurs'],['gemmes','Gemmes'],['bois_minerais_materiaux','Bois, minerais & matériaux'],['recettes','Recettes'],['autres_objets','Autres objets'],['favoris','Favoris']];
+const CHEST_ICONS=['📦','🧺','🪵','🌱','🍎','🌸','🐟','💎','🍲','✨'];
 
 function chestReferenceKey(source,id){return `${source}:${id}`;}
 
-function createChestRecord(name,location='',notes=''){
+function createChestRecord(name,location='',notes='',icon='📦',managementMode='quantity'){
 const cleanName=String(name||'').trim();if(!cleanName)return null;
-const now=new Date().toISOString(),chest={id:`chest-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name:cleanName,location:String(location||'').trim(),notes:String(notes||'').trim(),createdAt:now,updatedAt:now,items:[]};
+const now=new Date().toISOString(),chest={id:`chest-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name:cleanName,icon:CHEST_ICONS.includes(icon)?icon:'📦',managementMode:['presence','quantity','both'].includes(managementMode)?managementMode:'quantity',location:String(location||'').trim(),notes:String(notes||'').trim(),createdAt:now,updatedAt:now,items:[]};
 state.chests.push(chest);saveState();return chest;
 }
 
-function updateChestDetails(chest,name,location='',notes=''){
+function updateChestDetails(chest,name,location='',notes='',icon=chest.icon,managementMode=chest.managementMode){
 const cleanName=String(name||'').trim();if(!cleanName)return false;
-chest.name=cleanName;chest.location=String(location||'').trim();chest.notes=String(notes||'').trim();chest.updatedAt=new Date().toISOString();saveState();return true;
+chest.name=cleanName;chest.icon=CHEST_ICONS.includes(icon)?icon:'📦';chest.managementMode=['presence','quantity','both'].includes(managementMode)?managementMode:'quantity';chest.location=String(location||'').trim();chest.notes=String(notes||'').trim();chest.updatedAt=new Date().toISOString();saveState();return true;
 }
 
 function setChestItemQuantity(chest,source,itemId,quantity){
@@ -1274,8 +1304,22 @@ entry.quantity=Math.max(0,Math.floor(Number(quantity)||0));entry.updatedAt=chest
 function addChestCatalogItem(chest,source,item,quantity){
 const amount=Math.floor(Number(quantity));if(!item||!Number.isFinite(amount)||amount<1)return false;
 const existing=chest.items.find(value=>value.catalogSource===source&&value.catalogItemId===item.id),now=new Date().toISOString();
-if(existing){existing.quantity=(Number(existing.quantity)||0)+amount;existing.updatedAt=now;}else chest.items.push({catalogItemId:item.id,catalogSource:source,quantity:amount,updatedAt:now});
+const trackingMode=chest.managementMode==='presence'?'presence':'quantity';
+if(existing){existing.quantity=trackingMode==='presence'?1:(Number(existing.quantity)||0)+amount;existing.trackingMode=trackingMode;existing.updatedAt=now;}else chest.items.push({catalogItemId:item.id,catalogSource:source,quantity:trackingMode==='presence'?1:amount,trackingMode,updatedAt:now});
 chest.updatedAt=now;saveState();return true;
+}
+
+function saveChestCatalogSelection(chest,records){
+const now=new Date().toISOString();
+for(const record of records){
+const {source,item}=record,key=chestReferenceKey(source,item.id),mode=chest.managementMode==='presence'?'presence':chest.managementMode==='both'?(chestView.catalogTrackingModes[key]||'quantity'):'quantity';
+const amount=mode==='presence'?1:Math.floor(Number(chestView.catalogQuantities[key])||1);
+let existing=chest.items.find(entry=>entry.catalogSource===source&&entry.catalogItemId===item.id);
+if(existing){existing.trackingMode=mode;existing.quantity=amount;existing.updatedAt=now;}
+else chest.items.push({catalogItemId:item.id,catalogSource:source,quantity:amount,trackingMode:mode,updatedAt:now});
+}
+if(records.length){chest.updatedAt=now;saveState();}
+chestView.selectedCatalogItems=[];chestView.catalogQuantities={};chestView.catalogTrackingModes={};
 }
 
 function removeChestCatalogItem(chest,source,itemId){
@@ -1283,9 +1327,14 @@ const before=chest.items.length;chest.items=chest.items.filter(value=>value.cata
 }
 
 function transferChestCatalogItem(sourceChest,targetChest,source,itemId,quantity){
-const amount=Math.floor(Number(quantity)),entry=sourceChest.items.find(value=>value.catalogSource===source&&value.catalogItemId===itemId);if(!entry||!targetChest||amount<1||amount>Number(entry.quantity))return false;
+const entry=sourceChest.items.find(value=>value.catalogSource===source&&value.catalogItemId===itemId),amount=entry?.trackingMode==='presence'?1:Math.floor(Number(quantity));if(!entry||!targetChest||amount<1||amount>Number(entry.quantity))return false;
 const existing=targetChest.items.find(value=>value.catalogSource===source&&value.catalogItemId===itemId),now=new Date().toISOString();
-if(existing){existing.quantity=(Number(existing.quantity)||0)+amount;existing.updatedAt=now;}else targetChest.items.push({catalogItemId:itemId,catalogSource:source,quantity:amount,updatedAt:now});
+const targetTracking=targetChest.managementMode==='presence'?'presence':targetChest.managementMode==='both'?(entry.trackingMode||'quantity'):'quantity';
+if(entry.trackingMode==='presence'&&targetTracking==='quantity')return false;
+if(targetTracking==='presence'){
+if(existing){existing.trackingMode='presence';existing.quantity=1;existing.updatedAt=now;}else targetChest.items.push({catalogItemId:itemId,catalogSource:source,quantity:1,trackingMode:'presence',updatedAt:now});
+}else if(existing){existing.quantity=(existing.trackingMode==='presence'?0:Number(existing.quantity)||0)+amount;existing.trackingMode='quantity';existing.updatedAt=now;}else targetChest.items.push({catalogItemId:itemId,catalogSource:source,quantity:amount,trackingMode:'quantity',updatedAt:now});
+if(entry.trackingMode==='presence'){sourceChest.items=sourceChest.items.filter(value=>value!==entry);sourceChest.updatedAt=targetChest.updatedAt=now;saveState();return true;}
 entry.quantity-=amount;if(entry.quantity===0)sourceChest.items=sourceChest.items.filter(value=>value!==entry);
 sourceChest.updatedAt=targetChest.updatedAt=now;saveState();return true;
 }
@@ -1302,11 +1351,11 @@ return resolveChestCatalogItem(stored.catalogSource,stored.catalogItemId);
 function addCustomChestItem(chest,name,family,quantity){
 const cleanName=String(name||'').trim(),amount=Math.floor(Number(quantity));if(!cleanName||!Number.isFinite(amount)||amount<1)return false;
 const id=`custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,now=new Date().toISOString();
-chest.items.push({catalogItemId:id,catalogSource:'custom',customItem:{id,name:cleanName,image:null,family:CHEST_FAMILIES.some(([value])=>value===family&&value!=='tous'&&value!=='favoris')?family:'autres_objets'},quantity:amount,updatedAt:now});chest.updatedAt=now;saveState();return true;
+ const trackingMode=chest.managementMode==='presence'?'presence':'quantity';chest.items.push({catalogItemId:id,catalogSource:'custom',customItem:{id,name:cleanName,image:null,family:CHEST_FAMILIES.some(([value])=>value===family&&value!=='tous'&&value!=='favoris')?family:'autres_objets'},quantity:trackingMode==='presence'?1:amount,trackingMode,updatedAt:now});chest.updatedAt=now;saveState();return true;
 }
 
 function chestFamilyFor(source,item){
-if(['crops_base_game','fruits_base_game','herbs_spices_base_game'].includes(source))return 'ressources_cultures';
+ if(['crops_base_game','fruits_base_game','herbs_spices_base_game','pantry_base_game'].includes(source))return 'ressources_cultures';
 if(source==='fish_seafood_base_game')return 'poissons';
 if(source==='flowers_base_game')return 'fleurs';
 if(source==='gems_minerals_base_game')return 'gemmes';
@@ -1342,8 +1391,8 @@ if(family!=='tous'&&family!=='favoris'&&itemFamily!==family)continue;
 if((family==='favoris'||favoritesOnly)&&!favorite)continue;
 if(normalizedQuery&&!`${item.name||''} ${itemFamily} ${chest.name||''} ${chest.location||''}`.toLocaleLowerCase('fr').includes(normalizedQuery))continue;
 const key=chestReferenceKey(stored.catalogSource,stored.catalogItemId);
-if(!records.has(key))records.set(key,{source:stored.catalogSource,item,family:itemFamily,locations:[],total:0});
-const record=records.get(key);record.locations.push({chest,quantity:Math.max(0,Number(stored.quantity)||0)});record.total+=Math.max(0,Number(stored.quantity)||0);
+ if(!records.has(key))records.set(key,{source:stored.catalogSource,item,family:itemFamily,locations:[],total:0,trackedCount:0});
+ const quantity=stored.trackingMode==='presence'?null:Math.max(0,Number(stored.quantity)||0);const record=records.get(key);record.locations.push({chest,quantity});if(quantity!==null){record.total+=quantity;record.trackedCount++;}
 }
 }
 return [...records.values()].sort((a,b)=>(a.item.name||'').localeCompare(b.item.name||'','fr'));
@@ -1351,7 +1400,7 @@ return [...records.values()].sort((a,b)=>(a.item.name||'').localeCompare(b.item.
 
 function renderChestSearchResults(records,emptyText){
 if(!records.length)return `<p class="muted chest-empty">${escapeHTML(emptyText)}</p>`;
-return `<div class="chest-results-list">${records.map(record=>`<article class="chest-search-result"><div>${record.item.image?`<img src="${escapeHTML(record.item.image)}" alt="">`:'<span class="chest-item-placeholder" aria-hidden="true">✦</span>'}</div><section><strong>${escapeHTML(record.item.name||'Objet sans nom')}</strong><small>${escapeHTML(CHEST_FAMILIES.find(([id])=>id===record.family)?.[1]||'Autres objets')}</small><ul>${record.locations.map(location=>`<li><button type="button" data-chest-open="${escapeHTML(location.chest.id)}">${escapeHTML(location.chest.name)}${location.chest.location?' · '+escapeHTML(location.chest.location):''}</button><strong>${location.quantity}</strong></li>`).join('')}</ul></section><strong class="chest-total">Total : ${record.total}</strong></article>`).join('')}</div>`;
+ return `<div class="chest-results-list">${records.map(record=>`<article class="chest-search-result"><div>${record.item.image?`<img src="${escapeHTML(record.item.image)}" alt="">`:'<span class="chest-item-placeholder" aria-hidden="true">✦</span>'}</div><section><strong>${escapeHTML(record.item.name||'Objet sans nom')}</strong><small>${escapeHTML(CHEST_FAMILIES.find(([id])=>id===record.family)?.[1]||'Autres objets')}</small><ul>${record.locations.map(location=>`<li><button type="button" data-chest-open="${escapeHTML(location.chest.id)}">${escapeHTML(location.chest.name)}${location.chest.location?' · '+escapeHTML(location.chest.location):''}</button><strong>${location.quantity===null?'Présent':location.quantity}</strong></li>`).join('')}</ul></section><strong class="chest-total">${record.trackedCount?'Stock quantifié : '+record.total:'Stock quantifié non renseigné'}</strong></article>`).join('')}</div>`;
 }
 
 function renderGlobalChestSearch(query){
@@ -1367,12 +1416,12 @@ host.querySelectorAll('[data-chest-open]').forEach(button=>button.onclick=()=>{w
 
 function chestCardHtml(chest){
 const items=(chest.items||[]).map(stored=>({stored,item:resolveStoredChestItem(stored)}));
-const preview=items.slice(0,3).map(({stored,item})=>`${escapeHTML(item?.name||'Objet indisponible')} × ${Math.max(0,Number(stored.quantity)||0)}`).join(' · ');
-return `<button class="chest-card" type="button" data-chest-open="${escapeHTML(chest.id)}"><span class="chest-card-icon" aria-hidden="true">📦</span><span class="chest-card-content"><strong>${escapeHTML(chest.name)}</strong>${chest.location?`<small>${escapeHTML(chest.location)}</small>`:''}<small>${items.length} objet(s) référencé(s)</small>${preview?`<span class="chest-card-preview">${preview}${items.length>3?'…':''}</span>`:'<span class="chest-card-preview">Coffre vide</span>'}</span><span aria-hidden="true">›</span></button>`;
+const preview=items.slice(0,3).map(({stored,item})=>`${escapeHTML(item?.name||'Objet indisponible')}${stored.trackingMode==='presence'?' · présent':` × ${Math.max(0,Number(stored.quantity)||0)}`}`).join(' · ');
+return `<button class="chest-card" type="button" data-chest-open="${escapeHTML(chest.id)}"><span class="chest-card-icon" aria-hidden="true">${escapeHTML(chest.icon||'📦')}</span><span class="chest-card-content"><strong>${escapeHTML(chest.name)}</strong>${chest.location?`<small>${escapeHTML(chest.location)}</small>`:''}<small>${items.length} objet(s) référencé(s) · ${chest.managementMode==='presence'?'présence':chest.managementMode==='both'?'présence / quantités':'quantités'}</small>${preview?`<span class="chest-card-preview">${preview}${items.length>3?'…':''}</span>`:'<span class="chest-card-preview">Coffre vide</span>'}</span><span aria-hidden="true">›</span></button>`;
 }
 
 function renderChestCreateForm(){
-return `<form class="chest-edit-form" id="chest-create-form"><label>Nom du coffre<input name="name" maxlength="60" required placeholder="Ex. : Réserve principale"></label><label>Emplacement (facultatif)<input name="location" maxlength="100" placeholder="Ex. : Prairie tranquille"></label><label>Notes (facultatif)<textarea name="notes" rows="2"></textarea></label><div><button class="small-button" type="submit">Créer le coffre</button><button class="text-button" type="button" id="chest-create-cancel">Annuler</button></div></form>`;
+return `<form class="chest-edit-form" id="chest-create-form"><label>Nom du coffre<input name="name" maxlength="60" required placeholder="Ex. : Réserve principale"></label><label>Icône<select name="icon">${CHEST_ICONS.map(icon=>`<option value="${icon}">${icon}</option>`).join('')}</select></label><label>Mode de gestion<select name="managementMode"><option value="quantity">Gestion des quantités</option><option value="presence">Présence uniquement</option><option value="both">Présence ou quantité par objet</option></select></label><label>Emplacement (facultatif)<input name="location" maxlength="100" placeholder="Ex. : Prairie tranquille"></label><label>Notes (facultatif)<textarea name="notes" rows="2"></textarea></label><div><button class="small-button" type="submit">Créer le coffre</button><button class="text-button" type="button" id="chest-create-cancel">Annuler</button></div></form>`;
 }
 
 function renderChests(){
@@ -1392,21 +1441,22 @@ host.innerHTML=`<div class="chest-actions"><button class="small-button" id="ches
 const search=host.querySelector('#chest-search');search.oninput=()=>{chestView.search=search.value;renderChestsHome();const next=host.querySelector('#chest-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
 const family=host.querySelector('#chest-family-filter');family.value=chestView.family;family.onchange=()=>{chestView.family=family.value;state.chestPreferences.defaultFilter=family.value;saveState();renderChestsHome();};
 host.querySelector('#chest-add-toggle').onclick=()=>{chestView.createOpen=!chestView.createOpen;renderChestsHome();};
-host.querySelectorAll('[data-chest-open]').forEach(button=>button.onclick=()=>{chestView.currentId=button.dataset.chestOpen;renderChests();});
+host.querySelectorAll('[data-chest-open]').forEach(button=>button.onclick=()=>{chestView.selectedCatalogItems=[];chestView.currentId=button.dataset.chestOpen;renderChests();});
 const createForm=host.querySelector('#chest-create-form');
-if(createForm){createForm.onsubmit=event=>{event.preventDefault();const data=new FormData(createForm),chest=createChestRecord(data.get('name'),data.get('location'),data.get('notes'));if(!chest)return;chestView.currentId=chest.id;chestView.createOpen=false;renderChests();};host.querySelector('#chest-create-cancel').onclick=()=>{chestView.createOpen=false;renderChestsHome();};}
+if(createForm){createForm.onsubmit=event=>{event.preventDefault();const data=new FormData(createForm),chest=createChestRecord(data.get('name'),data.get('location'),data.get('notes'),data.get('icon'),data.get('managementMode'));if(!chest)return;chestView.currentId=chest.id;chestView.createOpen=false;renderChests();};host.querySelector('#chest-create-cancel').onclick=()=>{chestView.createOpen=false;renderChestsHome();};}
 }
 
 function renderChestDetail(chest){
 const host=document.getElementById('chests-content');
 if(!host)return;
 const contents=(chest.items||[]).map(stored=>({stored,item:resolveStoredChestItem(stored)}));
-host.innerHTML=`<button class="character-back" id="character-back" type="button">← Retour à mes coffres</button><section class="chest-detail"><header class="chest-detail-header"><div><p class="eyebrow">MON COFFRE</p><h3>${escapeHTML(chest.name)}</h3></div><button class="small-button" id="chest-delete" type="button">Supprimer</button></header><form class="chest-edit-form" id="chest-edit-form"><label>Nom<input name="name" maxlength="60" required value="${escapeHTML(chest.name)}"></label><label>Emplacement<input name="location" maxlength="100" value="${escapeHTML(chest.location||'')}"></label><label>Notes<textarea name="notes" rows="2">${escapeHTML(chest.notes||'')}</textarea></label><button class="small-button" type="submit">Enregistrer les détails</button></form><div class="chest-actions"><button class="small-button" type="button" id="chest-add-item">＋ Ajouter un objet</button></div>${chestView.catalogOpen?renderChestCatalogPicker(chest):''}<section class="chest-contents"><h4>Contenu <span>${contents.length} objet(s)</span></h4>${contents.length?`<div class="chest-item-list">${contents.map(({stored,item})=>renderChestItemRow(chest,stored,item)).join('')}</div>`:'<p class="muted">Ce coffre est vide.</p>'}</section></section>`;
-host.querySelector('#character-back').onclick=()=>{chestView.currentId=null;chestView.catalogOpen=false;renderChestsHome();};
+ host.innerHTML=`<button class="character-back" id="character-back" type="button">← Retour à mes coffres</button><section class="chest-detail"><header class="chest-detail-header"><div><p class="eyebrow">MON COFFRE</p><h3><span aria-hidden="true">${escapeHTML(chest.icon||'📦')}</span> ${escapeHTML(chest.name)}</h3></div><button class="small-button" id="chest-delete" type="button">Supprimer</button></header><form class="chest-edit-form" id="chest-edit-form"><label>Nom<input name="name" maxlength="60" required value="${escapeHTML(chest.name)}"></label><label>Icône<select name="icon">${CHEST_ICONS.map(icon=>`<option value="${icon}" ${icon===(chest.icon||'📦')?'selected':''}>${icon}</option>`).join('')}</select></label><label>Mode de gestion<select name="managementMode"><option value="quantity" ${chest.managementMode==='quantity'?'selected':''}>Gestion des quantités</option><option value="presence" ${chest.managementMode==='presence'?'selected':''}>Présence uniquement</option><option value="both" ${chest.managementMode==='both'?'selected':''}>Présence ou quantité par objet</option></select></label><label>Emplacement<input name="location" maxlength="100" value="${escapeHTML(chest.location||'')}"></label><label>Notes<textarea name="notes" rows="2">${escapeHTML(chest.notes||'')}</textarea></label><button class="small-button" type="submit">Enregistrer les détails</button></form><div class="chest-actions"><button class="small-button" type="button" id="chest-add-item">＋ Ajouter un objet</button></div>${chestView.catalogOpen?renderChestCatalogPicker(chest):''}<section class="chest-contents"><h4>Contenu <span>${contents.length} objet(s)</span></h4>${contents.length?`<div class="chest-item-list">${contents.map(({stored,item})=>renderChestItemRow(chest,stored,item)).join('')}</div>`:'<p class="muted">Ce coffre est vide.</p>'}</section></section>`;
+host.querySelector('#character-back').onclick=()=>{chestView.currentId=null;chestView.catalogOpen=false;chestView.selectedCatalogItems=[];renderChestsHome();};
 host.querySelector('#chest-delete').onclick=()=>{if(!confirm(`Supprimer le coffre « ${chest.name} » et son contenu ?`))return;state.chests=state.chests.filter(entry=>entry.id!==chest.id);saveState();chestView.currentId=null;renderChestsHome();};
-host.querySelector('#chest-edit-form').onsubmit=event=>{event.preventDefault();const data=new FormData(event.currentTarget);if(!updateChestDetails(chest,data.get('name'),data.get('location'),data.get('notes')))return;renderChestDetail(chest);};
-host.querySelector('#chest-add-item').onclick=()=>{chestView.catalogOpen=!chestView.catalogOpen;renderChestDetail(chest);};
+host.querySelector('#chest-edit-form').onsubmit=event=>{event.preventDefault();const data=new FormData(event.currentTarget);if(!updateChestDetails(chest,data.get('name'),data.get('location'),data.get('notes'),data.get('icon'),data.get('managementMode')))return;renderChestDetail(chest);};
+host.querySelector('#chest-add-item').onclick=()=>{chestView.catalogOpen=!chestView.catalogOpen;if(!chestView.catalogOpen)chestView.selectedCatalogItems=[];renderChestDetail(chest);};
 host.querySelectorAll('[data-chest-quantity]').forEach(input=>input.onchange=()=>{if(setChestItemQuantity(chest,input.dataset.source,input.dataset.itemId,input.value))renderChestDetail(chest);});
+host.querySelectorAll('[data-chest-tracking]').forEach(select=>select.onchange=()=>{const entry=chest.items.find(value=>value.catalogSource===select.dataset.source&&value.catalogItemId===select.dataset.itemId);if(!entry)return;entry.trackingMode=select.value;entry.quantity=select.value==='presence'?1:Math.max(1,Number(entry.quantity)||1);chest.updatedAt=new Date().toISOString();saveState();renderChestDetail(chest);});
 host.querySelectorAll('[data-chest-remove]').forEach(button=>button.onclick=()=>{if(!chest.items.some(entry=>entry.catalogSource===button.dataset.source&&entry.catalogItemId===button.dataset.itemId)||!confirm('Retirer cet objet de ce coffre ?'))return;removeChestCatalogItem(chest,button.dataset.source,button.dataset.itemId);renderChestDetail(chest);});
 host.querySelectorAll('[data-chest-move]').forEach(button=>button.onclick=()=>moveChestItem(chest,button.dataset.source,button.dataset.itemId,button));
 wireChestCatalogPicker(host,chest);
@@ -1414,31 +1464,37 @@ wireChestCatalogPicker(host,chest);
 
 function renderChestItemRow(chest,stored,item){
 const name=item?.name||`Objet indisponible (${stored.catalogSource}/${stored.catalogItemId})`,itemFamily=stored.catalogSource==='custom'?(item?.family||'autres_objets'):chestFamilyFor(stored.catalogSource,item),family=item?CHEST_FAMILIES.find(([id])=>id===itemFamily)?.[1]||'Autres objets':'Référence absente';
-return `<article class="chest-item-row"><div class="chest-item-image">${item?.image?`<img src="${escapeHTML(item.image)}" alt="">`:'<span aria-hidden="true">✦</span>'}</div><div class="chest-item-name"><strong>${escapeHTML(name)}</strong><small>${escapeHTML(family)}</small></div><label>Quantité<input type="number" min="0" step="1" inputmode="numeric" data-chest-quantity data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}" value="${Math.max(0,Number(stored.quantity)||0)}"></label><button type="button" class="text-button" data-chest-remove data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}">Retirer</button><div class="chest-move-controls"><select data-move-target="${escapeHTML(stored.catalogSource)}:${escapeHTML(stored.catalogItemId)}"><option value="">Déplacer vers…</option>${state.chests.filter(other=>other.id!==chest.id).map(other=>`<option value="${escapeHTML(other.id)}">${escapeHTML(other.name)}</option>`).join('')}</select><input type="number" min="1" step="1" value="${Math.max(1,Number(stored.quantity)||1)}" aria-label="Quantité à déplacer" data-move-quantity="${escapeHTML(stored.catalogSource)}:${escapeHTML(stored.catalogItemId)}"><button type="button" class="text-button" data-chest-move data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}">Déplacer</button></div></article>`;
+const trackingMode=stored.trackingMode||'quantity',presence=trackingMode==='presence',canChoose=chest.managementMode==='both'||(chest.managementMode==='presence'&&!presence)||(chest.managementMode==='quantity'&&presence);
+return `<article class="chest-item-row"><div class="chest-item-image">${item?.image?`<img src="${escapeHTML(item.image)}" alt="">`:'<span aria-hidden="true">✦</span>'}</div><div class="chest-item-name"><strong>${escapeHTML(name)}</strong><small>${escapeHTML(family)}</small></div>${canChoose?`<label>Suivi<select data-chest-tracking data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}"><option value="presence" ${presence?'selected':''}>Présence</option><option value="quantity" ${!presence?'selected':''}>Quantité</option></select></label>`:''}${presence?'<span class="chest-presence-status">Présent</span>':`<label>Quantité<input type="number" min="0" step="1" inputmode="numeric" data-chest-quantity data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}" value="${Math.max(0,Number(stored.quantity)||0)}"></label>`}<button type="button" class="text-button" data-chest-remove data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}">Retirer</button><div class="chest-move-controls"><select data-move-target="${escapeHTML(stored.catalogSource)}:${escapeHTML(stored.catalogItemId)}"><option value="">Déplacer vers…</option>${state.chests.filter(other=>other.id!==chest.id).map(other=>`<option value="${escapeHTML(other.id)}">${escapeHTML(other.name)}</option>`).join('')}</select>${presence?'':`<input type="number" min="1" step="1" value="${Math.max(1,Number(stored.quantity)||1)}" aria-label="Quantité à déplacer" data-move-quantity="${escapeHTML(stored.catalogSource)}:${escapeHTML(stored.catalogItemId)}">`}<button type="button" class="text-button" data-chest-move data-source="${escapeHTML(stored.catalogSource)}" data-item-id="${escapeHTML(stored.catalogItemId)}">Déplacer</button></div></article>`;
 }
 
 function moveChestItem(chest,source,itemId,button){
 const targetId=button.closest('.chest-item-row')?.querySelector(`[data-move-target="${source}:${itemId}"]`)?.value;
 const quantityInput=button.closest('.chest-item-row')?.querySelector(`[data-move-quantity="${source}:${itemId}"]`);
 const target=state.chests.find(value=>value.id===targetId);
-if(!target||!transferChestCatalogItem(chest,target,source,itemId,quantityInput?.value)){alert('Choisis un coffre de destination et une quantité valide.');return;}
+if(!target){alert('Choisis un coffre de destination.');return;}
+const entry=chest.items.find(value=>value.catalogSource===source&&value.catalogItemId===itemId);
+if(!transferChestCatalogItem(chest,target,source,itemId,quantityInput?.value)){alert(entry?.trackingMode==='presence'&&target.managementMode==='quantity'?'La quantité de cet objet est inconnue; il ne peut être transféré qu’en suivi de présence.':'Saisis une quantité valide.');return;}
 renderChestDetail(chest);
 }
 
 function renderChestCatalogPicker(chest){
 const query=chestView.catalogSearch.trim().toLocaleLowerCase('fr');
 const matches=chestCatalogEntries().filter(({source,item,family})=>(!query||`${item.name||''} ${item.category||''} ${item.type||''}`.toLocaleLowerCase('fr').includes(query))&&(chestView.catalogFamily==='tous'||chestView.catalogFamily==='favoris'?chestView.catalogFamily!=='favoris'||isFavorite(source,item):family===chestView.catalogFamily)&&(!chestView.catalogFavorites||isFavorite(source,item)));
-const results=query||chestView.catalogFamily!=='tous'||chestView.catalogFavorites;
-return `<section class="chest-catalog-picker"><h4>Choisir dans le catalogue partagé</h4><div class="character-toolbar"><label class="character-search">⌕<input type="search" id="chest-catalog-search" placeholder="Rechercher un objet…" value="${escapeHTML(chestView.catalogSearch)}"></label></div><div class="character-filters"><label>Famille<select id="chest-catalog-family">${CHEST_FAMILIES.map(([id,label])=>`<option value="${id}">${escapeHTML(label)}</option>`).join('')}</select></label><label class="chest-favorites-filter"><input type="checkbox" id="chest-catalog-favorites" ${chestView.catalogFavorites?'checked':''}>Favoris uniquement</label></div>${results?`<p class="character-count">${matches.length} objet(s) trouvé(s)</p><div class="chest-picker-grid">${matches.map(({source,item,family})=>`<article class="catalog-card"><div class="catalog-card-top">${item.image?`<img class="chest-picker-image" src="${escapeHTML(item.image)}" alt="">`:'<span class="catalog-card-icon">✦</span>'}<button class="favorite-toggle ${isFavorite(source,item)?'is-favorite':''}" type="button" data-chest-favorite-source="${escapeHTML(source)}" data-chest-favorite-id="${escapeHTML(item.id)}">${isFavorite(source,item)?'★':'☆'}</button></div><strong>${escapeHTML(item.name||'Objet sans nom')}</strong><small>${escapeHTML(CHEST_FAMILIES.find(([id])=>id===family)?.[1]||'Autres objets')}</small><button class="small-button" type="button" data-chest-catalog-add-source="${escapeHTML(source)}" data-chest-catalog-add-id="${escapeHTML(item.id)}">Ajouter</button></article>`).join('')||'<p class="muted">Aucun objet ne correspond à la recherche ou au filtre.</p>'}</div>`:'<p class="muted">Saisis un nom ou choisis une famille pour parcourir le catalogue.</p>'}<details class="chest-custom-item"><summary>Objet absent des catalogues ? Ajouter manuellement</summary><form id="chest-custom-item-form" class="chest-edit-form"><label>Nom de l’objet<input name="name" maxlength="80" required></label><label>Famille<select name="family">${CHEST_FAMILIES.filter(([id])=>id!=='tous'&&id!=='favoris').map(([id,label])=>`<option value="${id}">${escapeHTML(label)}</option>`).join('')}</select></label><label>Quantité<input name="quantity" type="number" min="1" step="1" value="1" required></label><button type="submit" class="small-button">Ajouter l’objet personnalisé</button></form></details></section>`;
+const results=true;
+return `<section class="chest-catalog-picker"><h4>Bibliothèque des objets</h4><p class="muted">${chest.managementMode==='presence'?'Sélectionne les objets présents dans ce coffre.':chest.managementMode==='both'?'Sélectionne plusieurs objets et choisis pour chacun un suivi de présence ou de quantité.':'Sélectionne plusieurs objets et renseigne les quantités.'}</p><div class="character-toolbar"><label class="character-search">⌕<input type="search" id="chest-catalog-search" placeholder="Rechercher un objet…" value="${escapeHTML(chestView.catalogSearch)}"></label></div><div class="character-filters"><label>Famille<select id="chest-catalog-family">${CHEST_FAMILIES.map(([id,label])=>`<option value="${id}">${escapeHTML(label)}</option>`).join('')}</select></label><label class="chest-favorites-filter"><input type="checkbox" id="chest-catalog-favorites" ${chestView.catalogFavorites?'checked':''}>Favoris uniquement</label></div>${results?`<p class="character-count">${matches.length} objet(s) trouvé(s)</p><div class="chest-picker-grid">${matches.map(({source,item,family})=>{const key=chestReferenceKey(source,item.id),selected=chestView.selectedCatalogItems.includes(key),stored=chest.items.find(entry=>entry.catalogSource===source&&entry.catalogItemId===item.id),mode=chestView.catalogTrackingModes[key]||stored?.trackingMode||'quantity';return `<article class="catalog-card chest-picker-card ${selected?'is-selected':''}"><div class="catalog-card-top">${item.image?`<img class="chest-picker-image" src="${escapeHTML(item.image)}" alt="">`:'<span class="catalog-card-icon">✦</span>'}<button class="favorite-toggle ${isFavorite(source,item)?'is-favorite':''}" type="button" data-chest-favorite-source="${escapeHTML(source)}" data-chest-favorite-id="${escapeHTML(item.id)}" aria-label="${isFavorite(source,item)?'Retirer des':'Ajouter aux'} favoris">${isFavorite(source,item)?'★':'☆'}</button></div><strong>${escapeHTML(item.name||'Objet sans nom')}</strong><small>${escapeHTML(CHEST_FAMILIES.find(([id])=>id===family)?.[1]||'Autres objets')}</small><label class="chest-picker-select"><input type="checkbox" data-chest-select-source="${escapeHTML(source)}" data-chest-select-id="${escapeHTML(item.id)}" ${selected?'checked':''}>${stored?'Déjà dans ce coffre':'Sélectionner'}</label>${selected&&chest.managementMode==='both'?`<label>Suivi<select data-chest-mode-source="${escapeHTML(source)}" data-chest-mode-id="${escapeHTML(item.id)}"><option value="presence" ${mode==='presence'?'selected':''}>Présence</option><option value="quantity" ${mode!=='presence'?'selected':''}>Quantité</option></select></label>`:''}${selected&&chest.managementMode!=='presence'&&!(chest.managementMode==='both'&&mode==='presence')?`<label>Quantité<input type="number" min="1" step="1" value="${escapeHTML(chestView.catalogQuantities[key]||stored?.quantity||1)}" data-chest-select-quantity-source="${escapeHTML(source)}" data-chest-select-quantity-id="${escapeHTML(item.id)}"></label>`:''}</article>`;}).join('')||'<p class="muted">Aucun objet ne correspond à la recherche ou au filtre.</p>'}</div><div class="chest-picker-submit"><button class="small-button" type="button" id="chest-add-selected" ${chestView.selectedCatalogItems.length?'':'disabled'}>Ajouter / mettre à jour (${chestView.selectedCatalogItems.length})</button></div>`:'<p class="muted">Saisis un nom ou choisis une famille pour parcourir le catalogue.</p>'}<details class="chest-custom-item"><summary>Objet absent des catalogues ? Ajouter manuellement</summary><form id="chest-custom-item-form" class="chest-edit-form"><label>Nom de l’objet<input name="name" maxlength="80" required></label><label>Famille<select name="family">${CHEST_FAMILIES.filter(([id])=>id!=='tous'&&id!=='favoris').map(([id,label])=>`<option value="${id}">${escapeHTML(label)}</option>`).join('')}</select></label><label>Quantité<input name="quantity" type="number" min="1" step="1" value="1" required></label><button type="submit" class="small-button">Ajouter l’objet personnalisé</button></form></details></section>`;
 }
 
 function wireChestCatalogPicker(host,chest){
 const customForm=host.querySelector('#chest-custom-item-form');if(customForm)customForm.onsubmit=event=>{event.preventDefault();const data=new FormData(customForm);if(!addCustomChestItem(chest,data.get('name'),data.get('family'),data.get('quantity'))){alert('Vérifie le nom et la quantité.');return;}renderChestDetail(chest);};
-const search=host.querySelector('#chest-catalog-search');if(search)search.oninput=()=>{chestView.catalogSearch=search.value;renderChestDetail(chest);const next=host.querySelector('#chest-catalog-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
-const family=host.querySelector('#chest-catalog-family');if(family){family.value=chestView.catalogFamily;family.onchange=()=>{chestView.catalogFamily=family.value;renderChestDetail(chest);};}
-const favorites=host.querySelector('#chest-catalog-favorites');if(favorites)favorites.onchange=()=>{chestView.catalogFavorites=favorites.checked;renderChestDetail(chest);};
-host.querySelectorAll('[data-chest-favorite-source]').forEach(button=>button.onclick=()=>{const source=button.dataset.chestFavoriteSource,item=resolveChestCatalogItem(source,button.dataset.chestFavoriteId);if(item){toggleFavorite(source,item);renderChestDetail(chest);}});
-host.querySelectorAll('[data-chest-catalog-add-source]').forEach(button=>button.onclick=()=>{const source=button.dataset.chestCatalogAddSource,itemId=button.dataset.chestCatalogAddId,item=resolveChestCatalogItem(source,itemId);if(!item)return;const current=chest.items.find(entry=>entry.catalogSource===source&&entry.catalogItemId===itemId),raw=prompt(current?`${item.name} existe déjà dans ce coffre (${current.quantity}). Quantité à ajouter :`:`Quantité de ${item.name} à ajouter :`,'1');if(raw===null)return;if(!addChestCatalogItem(chest,source,item,raw)){alert('Saisis une quantité entière supérieure à zéro.');return;}renderChestDetail(chest);});
+const search=host.querySelector('#chest-catalog-search');if(search)search.oninput=()=>{const position=search.selectionStart,y=window.scrollY;chestView.catalogSearch=search.value;renderChestDetail(chest);const next=host.querySelector('#chest-catalog-search');next.focus();next.setSelectionRange(position,position);requestAnimationFrame(()=>window.scrollTo(0,y));};
+const family=host.querySelector('#chest-catalog-family');if(family){family.value=chestView.catalogFamily;family.onchange=()=>{chestView.catalogFamily=family.value;const y=window.scrollY;renderChestDetail(chest);requestAnimationFrame(()=>window.scrollTo(0,y));};}
+const favorites=host.querySelector('#chest-catalog-favorites');if(favorites)favorites.onchange=()=>{chestView.catalogFavorites=favorites.checked;const y=window.scrollY;renderChestDetail(chest);requestAnimationFrame(()=>window.scrollTo(0,y));};
+host.querySelectorAll('[data-chest-favorite-source]').forEach(button=>button.onclick=()=>{const source=button.dataset.chestFavoriteSource,item=resolveChestCatalogItem(source,button.dataset.chestFavoriteId);if(item){toggleFavorite(source,item);const y=window.scrollY;renderChestDetail(chest);requestAnimationFrame(()=>window.scrollTo(0,y));}});
+host.querySelectorAll('[data-chest-select-source]').forEach(input=>input.onchange=()=>{const source=input.dataset.chestSelectSource,id=input.dataset.chestSelectId,key=chestReferenceKey(source,id),y=window.scrollY;chestView.selectedCatalogItems=input.checked?[...new Set([...chestView.selectedCatalogItems,key])]:chestView.selectedCatalogItems.filter(value=>value!==key);renderChestDetail(chest);requestAnimationFrame(()=>{window.scrollTo(0,y);host.querySelector(`[data-chest-select-source="${source}"][data-chest-select-id="${id}"]`)?.focus();});});
+host.querySelectorAll('[data-chest-mode-source]').forEach(input=>input.onchange=()=>{const key=chestReferenceKey(input.dataset.chestModeSource,input.dataset.chestModeId),y=window.scrollY;chestView.catalogTrackingModes[key]=input.value;renderChestDetail(chest);requestAnimationFrame(()=>window.scrollTo(0,y));});
+host.querySelectorAll('[data-chest-select-quantity-source]').forEach(input=>input.oninput=()=>{const key=chestReferenceKey(input.dataset.chestSelectQuantitySource,input.dataset.chestSelectQuantityId);chestView.catalogQuantities[key]=input.value;});
+const addSelected=host.querySelector('#chest-add-selected');if(addSelected)addSelected.onclick=()=>{const selected=chestView.selectedCatalogItems.map(key=>{const [source,...idParts]=key.split(':');const id=idParts.join(':');const item=resolveChestCatalogItem(source,id);return item?{source,item}:null;}).filter(Boolean);saveChestCatalogSelection(chest,selected);renderChestDetail(chest);};
 }
 
 function renderDataCatalog(){
@@ -1612,6 +1668,8 @@ return true;
 
 function renderRecipes(){
 const host=document.getElementById('catalog-items');
+catalogDetailNavigation=null;
+catalogDetailReturnHandler=null;
 const list=filteredRecipes();
 
 const ingredients=[...new Set(
@@ -1679,9 +1737,9 @@ ${(catalogData.recipes||[]).length}
 <div class="recipe-grid">
 ${list.length
 ?list.map(recipe=>`
-<div class="recipe-card">
+<article class="recipe-card">
 <div class="catalog-card-top">
-<strong>${escapeHTML(recipe.name||'Recette sans nom')}</strong>
+<button class="recipe-open-button" type="button" data-recipe-open="${escapeHTML(recipe.id)}">${escapeHTML(recipe.name||'Recette sans nom')}</button>
 <button class="favorite-toggle ${isFavorite('recipes',recipe)?'is-favorite':''}"
 type="button" data-favorite="${escapeHTML(recipe.id)}"
 aria-label="${isFavorite('recipes',recipe)?'Retirer des':'Ajouter aux'} favoris">${isFavorite('recipes',recipe)?'★':'☆'}</button>
@@ -1692,7 +1750,7 @@ ${isEntityChecked('recipes',recipe)?'checked':''}><span>Recette connue</span></l
 <div class="recipe-details-stats"><span>${recipe.stars===null?'Étoiles à compléter':`${escapeHTML(recipe.stars)} / 5 étoiles`}</span><span>${recipe.price===null?'Prix de vente à compléter':`${escapeHTML(recipe.price)} pièces étoiles`}</span><span>${recipe.energy===null?'Énergie à compléter':`${escapeHTML(recipe.energy)} énergie`}</span></div>
 <p class="recipe-details-ingredients">Ingrédients : ${(Array.isArray(recipe.ingredients)&&recipe.ingredients.length)?escapeHTML(recipe.ingredients.map(ingredient=>`${Number(ingredient.quantity)||1} × ${ingredient.name}`).join(' · ')):'À compléter'}</p>
 </div>
-</div>
+</article>
 `).join('')
 :'<p class="muted">Aucune recette à afficher pour le moment.</p>'}
 </div>
@@ -1755,6 +1813,12 @@ if(!recipe)return;
 toggleFavorite('recipes',recipe);
 renderRecipes();
 };
+});
+host.querySelectorAll('[data-recipe-open]').forEach(button=>button.onclick=()=>{
+const recipe=list.find(item=>item.id===button.dataset.recipeOpen);
+if(!recipe)return;
+setCatalogListReturn(list.map(item=>({source:'recipes',item})),{source:'recipes',item:recipe},()=>renderRecipes());
+renderRecipeDetail(recipe);
 });
 }
 function filteredCharacters(){
