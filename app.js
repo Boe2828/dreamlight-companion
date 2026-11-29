@@ -12,6 +12,7 @@ const CATEGORIES = [
 const STORAGE_KEY='dreamlight-companion-v1';
 
 const DETAIL_CATALOG_FILES={
+creatures_base_game:'creatures_base_game.json',
 crops_base_game:'crops_base_game.json',fruits_base_game:'fruits_base_game.json',
 flowers_base_game:'flowers_base_game.json',herbs_spices_base_game:'herbs_spices_base_game.json',
 fish_seafood_base_game:'fish_seafood_base_game.json',gems_minerals_base_game:'gems_minerals_base_game.json',
@@ -61,6 +62,7 @@ tasksVersion:2,
 taskChecks:{},
 taskDate:new Date().toLocaleDateString('fr-CA'),
 characterProgress:{},
+creatureProgress:{},
 goals:[]
 };
 
@@ -85,8 +87,9 @@ status:'all',
 show:false
 };
 
-let catalogPageFilters={search:'',type:'all',status:'all',show:false};
+let catalogPageFilters={search:'',type:'all',status:'all',biome:'all',day:'all',time:'',show:false};
 let favoritesFilters={search:'',category:'all',show:false};
+let creatureMidnightTimer=null;
 
 let characterListScrollY=0;
 
@@ -143,6 +146,8 @@ loaded.tasksVersion=2;
 if(!Array.isArray(loaded.tasks))loaded.tasks=structuredClone(defaultState.tasks);
 if(!loaded.taskChecks||typeof loaded.taskChecks!=='object')loaded.taskChecks={};
 if(!Array.isArray(loaded.favorites))loaded.favorites=[];
+if(!loaded.checks||typeof loaded.checks!=='object')loaded.checks={};
+if(!loaded.creatureProgress||typeof loaded.creatureProgress!=='object')loaded.creatureProgress={};
 
 return loaded;
 }catch{
@@ -420,7 +425,7 @@ catalogData[c.id]=[];
 }
 }));
 
-if(document.body.dataset.catalogPage==='true'||document.body.dataset.initialCategory==='favorites'){
+if(document.body.dataset.catalogPage==='true'||document.body.dataset.initialCategory==='favorites'||document.body.dataset.initialCategory==='creatures'){
 const extendedFiles=[
 ['crops','crops.json'],
 ['realms','realms.json']
@@ -429,6 +434,7 @@ const requestedSource=new URLSearchParams(window.location.search).get('source');
 const isFavoritesPage=document.body.dataset.initialCategory==='favorites';
 let requestedSources=[];
 if(isFavoritesPage)requestedSources=[...Object.keys(DETAIL_CATALOG_FILES),...Object.keys(EXPLORATION_CATALOG_FILES)];
+else if(document.body.dataset.initialCategory==='creatures')requestedSources=['creatures_base_game'];
 else if(DETAIL_CATALOG_FILES[requestedSource]||EXPLORATION_CATALOG_FILES[requestedSource])requestedSources=[requestedSource];
 if(!isFavoritesPage&&requestedSource==='biomes_base_game')requestedSources.push(...EXPLORATION_RESOURCE_SOURCES);
 requestedSources=[...new Set(requestedSources)];
@@ -440,6 +446,11 @@ if(!response.ok)throw Error();
 const data=await response.json();
 catalogData[id]=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
 if(DETAIL_CATALOG_FILES[id])catalogMetadata[id]={currency:data.currency||null,scope:data.scope||null,category:data.category||null};
+if(id==='creatures_base_game'){
+const families=Array.isArray(data.familles)?data.familles:[];
+catalogMetadata.creatures={scope:data.perimetre||'',days:Array.isArray(data.jours_ordre)?data.jours_ordre:[],families:families.map(family=>({id:family.id,name:family.nom,biome:family.biome})),rules:data.regles_generales||{}};
+catalogData.creatures=families.flatMap(family=>(Array.isArray(family.items)?family.items:[]).map(item=>({...item,name:item.nom,familyId:family.id,family:family.nom,biome:family.biome,favoriteFood:item.aliment_favori||family.aliment_favori,appreciatedFoods:family.aliments_apprecies,approachMethod:family.methode,companionActivity:family.activite_compagnon})));
+}
 if(id==='biomes_base_game')catalogMetadata[id]={scope:data.scope||null,resourceListsAreExhaustive:data.resourceListsAreExhaustive};
 if(id==='royaumes_chateau_base_game'){
 catalogMetadata[id]={scope:data.scope||null,dreamCastle:data.dreamCastle||null,realmDoorCosts:data.realmDoorCosts||[],costNote:data.costNote||null};
@@ -503,6 +514,7 @@ creatures:'Créatures'
 };
 
 const DETAIL_CATALOG_SOURCES=new Set([
+'creatures',
 'crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game',
 'fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game',
 'biomes_base_game','royaumes_chateau_base_game'
@@ -515,6 +527,7 @@ return Array.isArray(catalogData[source])?catalogData[source]:[];
 }
 
 function returnFromCatalogDetail(){
+if(creatureMidnightTimer){clearTimeout(creatureMidnightTimer);creatureMidnightTimer=null;}
 const returnHandler=catalogDetailReturnHandler;
 catalogDetailReturnHandler=null;
 if(returnHandler){returnHandler();return;}
@@ -529,7 +542,7 @@ catalogDetailReturnHandler=()=>document.body.dataset.initialCategory==='favorite
 function checkedLabel(source){
 if(source==='crafting')return 'Plan de fabrication obtenu';
 if(source==='recipes')return 'Recette connue';
-if(source==='creatures')return 'Créature découverte';
+if(source==='creatures')return 'Compagnon débloqué';
 if(source==='biomes_base_game')return 'Biome débloqué';
 if(source==='royaumes_chateau_base_game')return 'Royaume débloqué';
 if(DETAIL_CATALOG_SOURCES.has(source))return 'Découvert';
@@ -681,7 +694,56 @@ const facts=fields.map(field=>detailFact(...field)).join('');
 return facts?`<section class="catalog-detail-section"><h4>${escapeHTML(title)}</h4><dl class="crop-facts">${facts}</dl></section>`:'';
 }
 
+function creatureLocalDate(){
+const now=new Date();
+return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+}
+
+function renderCreatureDetail(item){
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const favorite=isFavorite('creatures',item),checked=isEntityChecked('creatures',item);
+const progress=state.creatureProgress[item.id]||{successfulFeedCount:0,lastFedDate:'',level:''};
+const days=catalogMetadata.creatures?.days||[];
+const schedules=days.map(day=>detailFact(day[0].toLocaleUpperCase('fr')+day.slice(1),item.horaires?.[day]||'Indisponible')).join('');
+const fedToday=progress.lastFedDate===creatureLocalDate();
+const image=item.image?`<img class="creature-detail-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.nom)}">`:'<div class="creature-image-placeholder" role="img" aria-label="Image en attente">Image à ajouter</div>';
+host.innerHTML=`<button class="character-back" id="character-back" type="button">← Retour à la liste</button><article class="creature-detail">
+<button class="favorite-toggle character-detail-favorite ${favorite?'is-favorite':''}" type="button" id="creature-favorite" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'} ${favorite?'En favori':'Ajouter aux favoris'}</button>
+${image}<p class="creature-family-label">${escapeHTML(item.family||'')}</p><h3>${escapeHTML(item.nom||'Créature')}</h3>
+${checked?'<p class="character-status is-unlocked"><span aria-hidden="true">✓</span> Compagnon débloqué</p>':''}
+<label class="catalog-progress-check creature-unlock"><input id="creature-unlocked" type="checkbox" ${checked?'checked':''}><span>Compagnon débloqué</span></label>
+${detailSection('Lieu et nourriture',[['Biome',item.biome],['Nourriture favorite',item.favoriteFood],['Autres aliments appréciés',item.appreciatedFoods]])}
+<section class="catalog-detail-section creature-schedule"><h4>Disponibilité</h4><dl class="crop-facts">${schedules}</dl></section>
+${detailSection('Approche et compagnon',[['Méthode d’approche',item.approachMethod],['Activité du compagnon',item.companionActivity]])}
+<section class="catalog-detail-section creature-personal-progress"><h4>Ma progression</h4><p>Nourritures réussies enregistrées : <strong>${Number(progress.successfulFeedCount)||0}</strong></p><p class="crop-detail-note">${escapeHTML(catalogMetadata.creatures?.rules?.nombre_repas_necessaires||'Le nombre de nourritures nécessaires varie selon la créature; aucun seuil fixe n’est renseigné.')}</p><button class="small-button" id="creature-feed" type="button" ${fedToday?'disabled':''}>${fedToday?'Nourrissage du jour déjà enregistré':'Enregistrer un nourrissage réussi du jour'}</button><label class="creature-level-label">Niveau du compagnon (facultatif)<input id="creature-level" type="number" min="1" step="1" inputmode="numeric" placeholder="Non renseigné" value="${escapeHTML(progress.level??'')}"></label></section>
+</article>`;
+host.querySelector('#character-back').onclick=returnFromCatalogDetail;
+host.querySelector('#creature-favorite').onclick=()=>{toggleFavorite('creatures',item);renderCreatureDetail(item);};
+host.querySelector('#creature-unlocked').onchange=e=>{toggleEntityCheck('creatures',item,e.target.checked);renderCreatureDetail(item);};
+host.querySelector('#creature-feed').onclick=()=>{
+const current=state.creatureProgress[item.id]||{successfulFeedCount:0,lastFedDate:'',level:''};
+const today=creatureLocalDate();
+if(current.lastFedDate===today)return;
+current.successfulFeedCount=(Number(current.successfulFeedCount)||0)+1;
+current.lastFedDate=today;
+state.creatureProgress[item.id]=current;
+saveState();
+renderCreatureDetail(item);
+};
+host.querySelector('#creature-level').onchange=e=>{
+const current=state.creatureProgress[item.id]||{successfulFeedCount:0,lastFedDate:'',level:''};
+current.level=e.target.value===''?'':Math.max(1,Number(e.target.value)||1);
+state.creatureProgress[item.id]=current;
+saveState();
+};
+if(creatureMidnightTimer)clearTimeout(creatureMidnightTimer);
+const now=new Date(),midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,100);
+creatureMidnightTimer=setTimeout(()=>{creatureMidnightTimer=null;if(document.getElementById('character-back'))renderCreatureDetail(item);},midnight-now);
+}
+
 function renderCatalogDetail(source,item){
+if(source==='creatures')return renderCreatureDetail(item);
 if(source==='crops_base_game')return renderCropDetail(item);
 if(['biomes_base_game','royaumes_chateau_base_game','dream_castle','guide_jeu_base_game'].includes(source))return renderExplorationDetail(source,item);
 const host=document.getElementById('catalog-items');
@@ -956,6 +1018,7 @@ autres_creations:item=>false
 };
 
 function catalogFilterValue(source,item){
+if(source==='creatures')return item.family||'';
 if(source==='guide_jeu_base_game')return item.name||item.title||'';
 if(source==='biomes_base_game'||source==='royaumes_chateau_base_game')return '';
 if(source==='fruits_base_game')return item.fruitType||'';
@@ -967,6 +1030,7 @@ return item.category||'';
 }
 
 function catalogFilterLabel(source){
+if(source==='creatures')return 'Famille';
 if(source==='guide_jeu_base_game')return 'Section';
 if(source==='flowers_base_game')return 'Biome';
 if(source==='herbs_spices_base_game')return 'Catégorie';
@@ -994,6 +1058,28 @@ return [item.name,item.category,item.description,item.location,item.method,...cr
 .filter(Boolean).join(' ').toLocaleLowerCase('fr');
 }
 
+function matchesCreatureSchedule(item,day,time){
+const schedules=item.horaires||{};
+const entries=day==='all'?Object.entries(schedules):[[day,schedules[day]]];
+if(!time)return entries.some(([,hours])=>!!hours);
+const minute=value=>{const [hour,minutes]=value.split(':').map(Number);return hour*60+minutes;};
+const target=minute(time);
+return entries.some(([,hours])=>{
+if(hours==='Toute la journée')return true;
+const match=String(hours||'').match(/^(\d{2}:\d{2})-(\d{2}:\d{2})$/);
+return !!match&&target>=minute(match[1])&&target<minute(match[2]);
+});
+}
+
+function renderCreatureCardsGrouped(items,emptyMessage){
+if(!items.length)return `<p class="muted catalog-empty">${escapeHTML(emptyMessage)}</p>`;
+const families=catalogMetadata.creatures?.families||[];
+return families.map(family=>{
+const members=items.filter(item=>item.familyId===family.id);
+return members.length?`<section class="creature-family"><h3>${escapeHTML(family.name)} <small>${escapeHTML(family.biome||'')}</small></h3>${renderEntityCards(members,'creatures')}</section>`:'';
+}).join('');
+}
+
 function flattenSearchValues(value){
 if(value===null||value===undefined)return [];
 if(Array.isArray(value))return value.flatMap(flattenSearchValues);
@@ -1008,11 +1094,12 @@ return renderEntityCards(records,null)+(!visibleRealms.length?'<p class="muted c
 }
 
 function renderDataCatalog(){
+if(creatureMidnightTimer){clearTimeout(creatureMidnightTimer);creatureMidnightTimer=null;}
 catalogDetailReturnHandler=null;
 const params=new URLSearchParams(window.location.search);
 const source=params.get('source')||document.body.dataset.catalogSource||'';
 const filter=params.get('filter')||'';
-const title=params.get('title')||'Catalogue';
+const title=params.get('title')||(source==='creatures'?'Créatures':'Catalogue');
 const titleHost=document.getElementById('catalog-page-title');
 const description=document.getElementById('catalog-page-description');
 const host=document.getElementById('catalog-items');
@@ -1040,13 +1127,15 @@ const matcher=SUBCATEGORY_MATCHERS[filter];
 const base=all.filter(item=>matchesCatalogSubcategory(source,filter,item,matcher));
 const types=[...new Set(base.map(item=>catalogFilterValue(source,item)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
 if(catalogPageFilters.type!=='all'&&!types.includes(catalogPageFilters.type))catalogPageFilters.type='all';
-const hasProgressFilter=source==='biomes_base_game'||source==='royaumes_chateau_base_game';
+const hasProgressFilter=source==='biomes_base_game'||source==='royaumes_chateau_base_game'||source==='creatures';
 if(!hasProgressFilter)catalogPageFilters.status='all';
 const query=catalogPageFilters.search.trim().toLocaleLowerCase('fr');
 const visible=base.filter(item=>{
 const text=catalogSearchText(source,item);
 return (!query||text.includes(query))&&
 (catalogPageFilters.type==='all'||catalogFilterValue(source,item)===catalogPageFilters.type)&&
+(source!=='creatures'||(catalogPageFilters.biome==='all'||item.biome===catalogPageFilters.biome))&&
+(source!=='creatures'||matchesCreatureSchedule(item,catalogPageFilters.day||'all',catalogPageFilters.time||''))&&
 (!hasProgressFilter||catalogPageFilters.status==='all'||(catalogPageFilters.status==='unlocked'?isEntityChecked(source,item):!isEntityChecked(source,item)));
 });
 const emptyMessage=all.length===0
@@ -1060,10 +1149,11 @@ host.innerHTML=`
 </div>
 <div class="character-filters ${catalogPageFilters.show?'':'is-collapsed'}" id="data-catalog-filters">
 ${types.length?`<label>${catalogFilterLabel(source)}<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>`:''}
-${hasProgressFilter?`<label>Progression<select id="data-catalog-status"><option value="all">Tous</option><option value="unlocked">Débloqué</option><option value="locked">Non débloqué</option></select></label>`:''}
+${source==='creatures'?`<label>Biome<select id="creature-biome"><option value="all">Tous</option>${[...new Set(base.map(item=>item.biome))].sort((a,b)=>a.localeCompare(b,'fr')).map(value=>`<option value="${escapeHTML(value)}">${escapeHTML(value)}</option>`).join('')}</select></label><label>Jour<select id="creature-day"><option value="all">Tous</option>${(catalogMetadata.creatures?.days||[]).map(day=>`<option value="${escapeHTML(day)}">${escapeHTML(day[0].toLocaleUpperCase('fr')+day.slice(1))}</option>`).join('')}</select></label><label>Heure<input id="creature-time" type="time" value="${escapeHTML(catalogPageFilters.time||'')}"></label>`:''}
+${hasProgressFilter?`<label>${source==='creatures'?'Compagnon':'Progression'}<select id="data-catalog-status"><option value="all">Tous</option><option value="unlocked">Débloqué</option><option value="locked">Non débloqué</option></select></label>`:''}
 </div>
 <p class="character-count">${visible.length} élément(s) affiché(s) sur ${base.length}</p>
-${source==='crops_base_game'?renderCropCards(visible):source==='royaumes_chateau_base_game'?renderRealmCatalogCards(visible):renderEntityCards(visible,source,emptyMessage)}`;
+${source==='crops_base_game'?renderCropCards(visible):source==='royaumes_chateau_base_game'?renderRealmCatalogCards(visible):source==='creatures'?renderCreatureCardsGrouped(visible,emptyMessage):renderEntityCards(visible,source,emptyMessage)}`;
 
 const search=host.querySelector('#data-catalog-search');
 search.oninput=()=>{catalogPageFilters.search=search.value;renderDataCatalog();const next=host.querySelector('#data-catalog-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
@@ -1072,6 +1162,10 @@ const type=host.querySelector('#data-catalog-type');
 if(type){type.value=catalogPageFilters.type;type.onchange=()=>{catalogPageFilters.type=type.value;renderDataCatalog();};}
 const status=host.querySelector('#data-catalog-status');
 if(status){status.value=catalogPageFilters.status;status.onchange=()=>{catalogPageFilters.status=status.value;renderDataCatalog();};}
+for(const [id,key] of [['creature-biome','biome'],['creature-day','day'],['creature-time','time']]){
+const control=host.querySelector('#'+id);
+if(control){control.value=catalogPageFilters[key]||'all';control.onchange=()=>{catalogPageFilters[key]=control.value;renderDataCatalog();};}
+}
 if(source==='crops_base_game')wireCropCards(host,base);
 else if(source==='royaumes_chateau_base_game')wireEntityCards(host,[...(sourceItems('dream_castle').map(item=>({source:'dream_castle',item}))),...base.map(item=>({source,item}))]);
 else wireEntityCards(host,base.map(item=>({source,item})));

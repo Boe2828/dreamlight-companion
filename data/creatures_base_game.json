@@ -1,0 +1,705 @@
+{
+  "schema_version": "1.0",
+  "jeu": "Disney Dreamlight Valley",
+  "perimetre": "Jeu de base uniquement — aucun contenu d’extension, événement ou boutique premium",
+  "derniere_verification": "2026-11-29",
+  "jours_ordre": [
+    "dimanche",
+    "lundi",
+    "mardi",
+    "mercredi",
+    "jeudi",
+    "vendredi",
+    "samedi"
+  ],
+  "familles": [
+    {
+      "id": "ecureuils",
+      "nom": "Écureuils",
+      "biome": "Esplanade",
+      "aliment_favori": "Cacahuètes",
+      "aliments_apprecies": "Fruits cueillis sur les arbres et buissons",
+      "methode": "Approche directe : les écureuils ne demandent pas de technique particulière.",
+      "activite_compagnon": "Cueillette",
+      "items": [
+        {
+          "id": "classic_squirrel",
+          "nom": "Écureuil classique",
+          "nom_source": "Classic Squirrel",
+          "aliment_favori": "Cacahuètes",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "black_squirrel",
+          "nom": "Écureuil noir",
+          "nom_source": "Black Squirrel",
+          "aliment_favori": "Cacahuètes",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "gray_squirrel",
+          "nom": "Écureuil gris",
+          "nom_source": "Gray Squirrel",
+          "aliment_favori": "Cacahuètes",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "red_squirrel",
+          "nom": "Écureuil roux",
+          "nom_source": "Red Squirrel",
+          "aliment_favori": "Cacahuètes",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "white_squirrel",
+          "nom": "Écureuil blanc",
+          "nom_source": "White Squirrel",
+          "aliment_favori": "Cacahuètes",
+          "horaires": {
+            "dimanche": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    },
+    {
+      "id": "lapins",
+      "nom": "Lapins",
+      "biome": "Prairie tranquille",
+      "aliment_favori": "Carotte",
+      "aliments_apprecies": "Céréales, épices et herbes, légumes, et fruits cultivés à partir de graines (selon les règles du jeu)",
+      "methode": "Course-poursuite : suivre le lapin lorsqu’il s’enfuit, jusqu’à ce qu’il s’arrête et accepte d’être approché.",
+      "activite_compagnon": "Jardinage",
+      "items": [
+        {
+          "id": "black_rabbit",
+          "nom": "Lapin noir",
+          "nom_source": "Black Rabbit",
+          "aliment_favori": "Carotte",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "brown_rabbit",
+          "nom": "Lapin brun",
+          "nom_source": "Brown Rabbit",
+          "aliment_favori": "Carotte",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "calico_rabbit",
+          "nom": "Lapin calico",
+          "nom_source": "Calico Rabbit",
+          "aliment_favori": "Carotte",
+          "horaires": {
+            "jeudi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "classic_rabbit",
+          "nom": "Lapin classique",
+          "nom_source": "Classic Rabbit",
+          "aliment_favori": "Carotte",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "white_rabbit",
+          "nom": "Lapin blanc",
+          "nom_source": "White Rabbit",
+          "aliment_favori": "Carotte",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    },
+    {
+      "id": "tortues_marines",
+      "nom": "Tortues marines",
+      "biome": "Plage enchantée",
+      "aliment_favori": "Algue",
+      "aliments_apprecies": "Fruits de mer",
+      "methode": "Patience : approcher la tortue et attendre qu’elle sorte sa tête de sa carapace.",
+      "activite_compagnon": "Pêche",
+      "items": [
+        {
+          "id": "black_sea_turtle",
+          "nom": "Tortue marine noire",
+          "nom_source": "Black Sea Turtle",
+          "aliment_favori": "Algue",
+          "horaires": {
+            "lundi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "brown_sea_turtle",
+          "nom": "Tortue marine brune",
+          "nom_source": "Brown Sea Turtle",
+          "aliment_favori": "Algue",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "classic_sea_turtle",
+          "nom": "Tortue marine classique",
+          "nom_source": "Classic Sea Turtle",
+          "aliment_favori": "Algue",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "purple_sea_turtle",
+          "nom": "Tortue marine violette",
+          "nom_source": "Purple Sea Turtle",
+          "aliment_favori": "Algue",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "white_sea_turtle",
+          "nom": "Tortue marine blanche",
+          "nom_source": "White Sea Turtle",
+          "aliment_favori": "Algue",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    },
+    {
+      "id": "ratons_laveurs",
+      "nom": "Ratons laveurs",
+      "biome": "Forêt du courage",
+      "aliment_favori": "Myrtille",
+      "aliments_apprecies": "Groseille, framboise et fraise",
+      "methode": "Feu rouge, feu vert : avancer lorsqu’il est accroupi/détendu et s’immobiliser lorsqu’il se redresse et devient vigilant.",
+      "activite_compagnon": "Minage",
+      "items": [
+        {
+          "id": "black_raccoon",
+          "nom": "Raton laveur noir",
+          "nom_source": "Black Raccoon",
+          "aliment_favori": "Myrtille",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "blue_raccoon",
+          "nom": "Raton laveur bleu",
+          "nom_source": "Blue Raccoon",
+          "aliment_favori": "Myrtille",
+          "horaires": {
+            "mercredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "classic_raccoon",
+          "nom": "Raton laveur classique",
+          "nom_source": "Classic Raccoon",
+          "aliment_favori": "Myrtille",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "red_raccoon",
+          "nom": "Raton laveur rouge",
+          "nom_source": "Red Raccoon",
+          "aliment_favori": "Myrtille",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "white_raccoon",
+          "nom": "Raton laveur blanc",
+          "nom_source": "White Raccoon",
+          "aliment_favori": "Myrtille",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    },
+    {
+      "id": "renards",
+      "nom": "Renards",
+      "biome": "Hauteurs glacées",
+      "aliment_favori": "Esturgeon blanc",
+      "aliments_apprecies": "Poissons et fruits de mer provenant des Hauteurs glacées",
+      "methode": "Course-poursuite : poursuivre le renard jusqu’à ce qu’il s’arrête.",
+      "activite_compagnon": "Pêche",
+      "items": [
+        {
+          "id": "black_fox",
+          "nom": "Renard noir",
+          "nom_source": "Black Fox",
+          "aliment_favori": "Esturgeon blanc",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "blue_fox",
+          "nom": "Renard bleu",
+          "nom_source": "Blue Fox",
+          "aliment_favori": "Esturgeon blanc",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "classic_fox",
+          "nom": "Renard classique",
+          "nom_source": "Classic Fox",
+          "aliment_favori": "Esturgeon blanc",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "red_fox",
+          "nom": "Renard roux",
+          "nom_source": "Red Fox",
+          "aliment_favori": "Esturgeon blanc",
+          "horaires": {
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "white_fox",
+          "nom": "Renard blanc",
+          "nom_source": "White Fox",
+          "aliment_favori": "Esturgeon blanc",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    },
+    {
+      "id": "crocodiles",
+      "nom": "Crocodiles",
+      "biome": "Bayou de la confiance",
+      "aliment_favori": "Homard",
+      "aliments_apprecies": "Poissons et fruits de mer provenant du Bayou de la confiance",
+      "methode": "Feu rouge, feu vert : avancer lorsque la tête est baissée et s’arrêter lorsqu’elle se relève. Répéter jusqu’à ce que le crocodile s’allonge.",
+      "activite_compagnon": "Pêche",
+      "items": [
+        {
+          "id": "blue_crocodile",
+          "nom": "Crocodile bleu",
+          "nom_source": "Blue Crocodile",
+          "aliment_favori": "Homard",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "classic_crocodile",
+          "nom": "Crocodile classique",
+          "nom_source": "Classic Crocodile",
+          "aliment_favori": "Homard",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "golden_crocodile",
+          "nom": "Crocodile doré",
+          "nom_source": "Golden Crocodile",
+          "aliment_favori": "Homard",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "pink_crocodile",
+          "nom": "Crocodile rose",
+          "nom_source": "Pink Crocodile",
+          "aliment_favori": "Homard",
+          "horaires": {
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "red_crocodile",
+          "nom": "Crocodile rouge",
+          "nom_source": "Red Crocodile",
+          "aliment_favori": "Homard",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "white_crocodile",
+          "nom": "Crocodile blanc",
+          "nom_source": "White Crocodile",
+          "aliment_favori": "Homard",
+          "horaires": {
+            "dimanche": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    },
+    {
+      "id": "oiseaux_soleil",
+      "nom": "Oiseaux-soleil",
+      "biome": "Plateau ensoleillé",
+      "aliment_favori": "Fleurs selon la couleur",
+      "aliments_apprecies": "Toutes les autres fleurs",
+      "methode": "Approche directe : approcher l’oiseau-soleil sans technique particulière.",
+      "activite_compagnon": "Ramassage de fleurs",
+      "items": [
+        {
+          "id": "emerald_sunbird",
+          "nom": "Oiseau-soleil émeraude",
+          "nom_source": "Emerald Sunbird",
+          "aliment_favori": "Fleurs vertes ou jaunes",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "golden_sunbird",
+          "nom": "Oiseau-soleil doré",
+          "nom_source": "Golden Sunbird",
+          "aliment_favori": "Fleurs orange ou jaunes",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "orchid_sunbird",
+          "nom": "Oiseau-soleil orchidée",
+          "nom_source": "Orchid Sunbird",
+          "aliment_favori": "Fleurs roses ou violettes",
+          "horaires": {
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "red_sunbird",
+          "nom": "Oiseau-soleil rouge",
+          "nom_source": "Red Sunbird",
+          "aliment_favori": "Fleurs bleues ou rouges",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "turquoise_sunbird",
+          "nom": "Oiseau-soleil turquoise",
+          "nom_source": "Turquoise Sunbird",
+          "aliment_favori": "Fleurs vertes ou roses",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    },
+    {
+      "id": "corbeaux",
+      "nom": "Corbeaux",
+      "biome": "Terres oubliées",
+      "aliment_favori": "Repas 5 étoiles",
+      "aliments_apprecies": "Repas 3 ou 4 étoiles",
+      "methode": "Patience : attendre que le corbeau ait terminé de tourner au-dessus du personnage et se pose avant de l’approcher.",
+      "activite_compagnon": "Creusage",
+      "items": [
+        {
+          "id": "blue_raven",
+          "nom": "Corbeau bleu",
+          "nom_source": "Blue Raven",
+          "aliment_favori": "Repas 5 étoiles",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "mardi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "brown_raven",
+          "nom": "Corbeau brun",
+          "nom_source": "Brown Raven",
+          "aliment_favori": "Repas 5 étoiles",
+          "horaires": {
+            "mardi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "classic_raven",
+          "nom": "Corbeau classique",
+          "nom_source": "Classic Raven",
+          "aliment_favori": "Repas 5 étoiles",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "lundi": "Toute la journée",
+            "jeudi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "red_raven",
+          "nom": "Corbeau rouge",
+          "nom_source": "Red Raven",
+          "aliment_favori": "Repas 5 étoiles",
+          "horaires": {
+            "dimanche": "00:00-12:00",
+            "lundi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "vendredi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        },
+        {
+          "id": "white_raven",
+          "nom": "Corbeau blanc",
+          "nom_source": "White Raven",
+          "aliment_favori": "Repas 5 étoiles",
+          "horaires": {
+            "dimanche": "12:00-24:00",
+            "mardi": "Toute la journée",
+            "mercredi": "Toute la journée",
+            "samedi": "Toute la journée"
+          },
+          "debloque_comme_compagnon": false,
+          "progression_deblocage": null,
+          "niveau_compagnon": null
+        }
+      ]
+    }
+  ],
+  "regles_generales": {
+    "progression_deblocage": "Une seule alimentation réussie avec un aliment apprécié ou favori par créature et par jour compte pour la progression de déblocage. Le compteur quotidien se réinitialise à minuit, heure locale de la partie.",
+    "nombre_repas_necessaires": "Variable selon l’espèce et la variante. Ne pas afficher de nombre fixe tant qu’il n’est pas vérifié individuellement.",
+    "niveau_compagnon": "Champ neutre et facultatif. Ne pas supposer un plafond ni afficher une progression 3/5 par défaut.",
+    "horaires": "Les horaires sont ceux de disponibilité dans le biome. « Toute la journée » signifie disponibilité toute la journée du jour indiqué. Les plages 00:00-12:00 et 12:00-24:00 sont à interpréter selon l’heure locale de la partie."
+  },
+  "notes_integration": [
+    "Les 8 familles et leurs 41 variantes correspondent aux créatures sauvages du jeu de base.",
+    "Les créatures des extensions A Rift in Time, The Storybook Vale, Wishblossom Ranch et des contenus additionnels ne doivent pas être ajoutées.",
+    "Le statut débloqué et les champs de progression sont des données utilisateur à sauvegarder séparément des données statiques du catalogue.",
+    "Les horaires des variantes doivent être présentés en français, avec les jours absents interprétés comme indisponibles."
+  ]
+}
