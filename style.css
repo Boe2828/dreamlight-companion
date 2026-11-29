@@ -650,6 +650,213 @@ footer {
   }
 }
 
+/* Pages intérieures : même identité, davantage de place pour les catalogues. */
+body:not(.home-page):not(.category-directory):not(.character-directory) > .hero {
+  display: none;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) > .page-shell {
+  width: min(100% - 24px, 900px);
+  margin: max(env(safe-area-inset-top), 8px) auto 28px;
+  gap: 8px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .page-navigation {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  top: max(env(safe-area-inset-top), 5px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .page-navigation .page-back {
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  font-size: 11px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .panel.catalog-view {
+  padding: clamp(8px, 2.2vw, 15px);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .section-heading {
+  margin-bottom: 7px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .section-heading h2,
+body:not(.home-page):not(.category-directory):not(.character-directory) .subcategory-section h2 {
+  font-size: clamp(20px, 4.8vw, 26px);
+  line-height: 1.15;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .page-shell > :is(.muted, #catalog-description, #chest-page-description) {
+  margin: 0 2px 6px;
+  font-size: 11px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .subcategory-section {
+  padding: 2px 0;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .subcategory-section > .section-heading {
+  margin: 0 2px 8px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .subcategory-grid,
+body:not(.home-page):not(.category-directory):not(.character-directory) .catalog-card-grid,
+body:not(.home-page):not(.category-directory):not(.character-directory) .recipe-grid {
+  gap: 8px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .subcategory-card {
+  min-height: 88px;
+  padding: 11px;
+  gap: 8px;
+  border-radius: var(--radius-card);
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .exploration-card {
+  min-height: 82px;
+  padding: 11px 13px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .catalog-items {
+  gap: 8px;
+  margin-top: 8px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .character-toolbar {
+  gap: 7px;
+  margin: 0 0 6px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .character-search {
+  min-height: 40px;
+  padding: 6px 10px;
+  gap: 7px;
+  border-radius: var(--radius-control);
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .character-search input {
+  min-width: 0;
+  font-size: 13px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .character-filter-toggle {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .character-filters {
+  gap: 8px;
+  margin: 0 0 7px;
+  padding: 10px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .character-count {
+  margin: 3px 2px 6px;
+  font-size: 10px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .catalog-card,
+body:not(.home-page):not(.category-directory):not(.character-directory) .recipe-card {
+  min-height: 88px;
+  padding: 10px;
+  gap: 6px;
+  border-radius: var(--radius-card);
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .catalog-detail-section {
+  min-width: 0;
+  margin-top: 7px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) :is(.catalog-detail, .exploration-detail, .creature-detail) > .catalog-detail-section {
+  grid-column: 1 / -1;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .catalog-detail-section h4 {
+  margin-bottom: 3px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) :is(.crop-detail, .catalog-detail, .exploration-detail, .creature-detail) {
+  gap: 5px 12px;
+  padding: clamp(10px, 2.5vw, 16px);
+  border-radius: var(--radius-card);
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .crop-fact {
+  padding: 5px 2px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .crop-detail-note {
+  margin-top: 5px;
+  padding-top: 4px;
+}
+
+body:not(.home-page):not(.category-directory):not(.character-directory) .creature-detail .catalog-detail-section {
+  margin-top: 7px;
+}
+
+.detail-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 760px);
+  margin: 8px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.detail-pager button {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--terracotta);
+  font: inherit;
+  cursor: pointer;
+}
+
+.detail-pager button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  body:not(.home-page):not(.category-directory):not(.character-directory) .page-shell {
+    width: min(100% - 18px, 900px);
+    margin-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  body:not(.home-page):not(.category-directory):not(.character-directory) .exploration-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.home-page):not(.category-directory):not(.character-directory) .exploration-card {
+    min-height: 70px;
+  }
+}
+
 /* =========================================
    MES OBJECTIFS
    ========================================= */

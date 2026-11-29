@@ -102,6 +102,7 @@ let creatureMidnightTimer=null;
 let chestView={currentId:null,createOpen:false,catalogOpen:false,search:'',family:'tous',catalogSearch:'',catalogFamily:'tous',catalogFavorites:false,selectedCatalogItems:[],catalogQuantities:{},catalogTrackingModes:{},searchInitialized:false};
 
 let characterListScrollY=0;
+let chestListScrollY=0;
 
 function getPageScrollY(){
 return Math.max(
@@ -111,17 +112,17 @@ document.body.scrollTop || 0
 );
 }
 
-function restorePageScrollY(){
+function restorePageScrollY(scrollY=characterListScrollY){
 const html=document.documentElement;
 const previousBehavior=html.style.scrollBehavior;
 
 html.style.scrollBehavior='auto';
 
 requestAnimationFrame(()=>{
-window.scrollTo(0,characterListScrollY);
+window.scrollTo(0,scrollY);
 
 requestAnimationFrame(()=>{
-window.scrollTo(0,characterListScrollY);
+window.scrollTo(0,scrollY);
 html.style.scrollBehavior=previousBehavior;
 });
 });
@@ -586,18 +587,30 @@ return Array.isArray(catalogData[source])?catalogData[source]:[];
 function returnFromCatalogDetail(){
 if(creatureMidnightTimer){clearTimeout(creatureMidnightTimer);creatureMidnightTimer=null;}
 const returnHandler=catalogDetailReturnHandler;
+const listScrollY=catalogDetailNavigation?.scrollY;
 catalogDetailReturnHandler=null;
 catalogDetailNavigation=null;
-if(returnHandler){returnHandler();return;}
-if(document.body.dataset.initialCategory==='favorites')renderFavoritesCatalog();
+if(returnHandler)returnHandler();
+else if(document.body.dataset.initialCategory==='favorites')renderFavoritesCatalog();
 else renderDataCatalog();
+if(Number.isFinite(listScrollY))restorePageScrollY(listScrollY);
 }
 
 function setCatalogListReturn(items,current,returnHandler){
 const entries=(items||[]).map(entry=>entry?.item?entry:{source:current?.source||'',item:entry}).filter(entry=>entry.item);
 const index=current?entries.findIndex(entry=>entityKey(entry.source,entry.item)===entityKey(current.source,current.item)):0;
-catalogDetailNavigation=entries.length?{entries,index:Math.max(0,index)}:null;
+catalogDetailNavigation=entries.length?{entries,index:Math.max(0,index),scrollY:getPageScrollY()}:null;
 catalogDetailReturnHandler=returnHandler||(()=>document.body.dataset.initialCategory==='favorites'?renderFavoritesCatalog():renderDataCatalog());
+}
+
+function renderDetailPager(){
+const navigation=catalogDetailNavigation;
+if(!navigation||navigation.entries.length<2)return '';
+return `<nav class="detail-pager" aria-label="Navigation entre les fiches"><button type="button" data-detail-move="-1" ${navigation.index<=0?'disabled':''}>‹ Précédente</button><span>${navigation.index+1} / ${navigation.entries.length}</span><button type="button" data-detail-move="1" ${navigation.index>=navigation.entries.length-1?'disabled':''}>Suivante ›</button></nav>`;
+}
+
+function wireDetailPager(host){
+host.querySelectorAll('[data-detail-move]').forEach(button=>button.onclick=()=>navigateCatalogDetail(Number(button.dataset.detailMove)));
 }
 
 function navigateCatalogDetail(direction){
@@ -608,9 +621,24 @@ if(nextIndex<0||nextIndex>=navigation.entries.length)return false;
 const record=navigation.entries[nextIndex];
 if(!record?.item)return false;
 navigation.index=nextIndex;
-if(record.source==='characters')openCharacter(record.item.id);
-else renderCatalogDetail(record.source,record.item);
+if(record.source==='characters'){
+const savedNavigation=catalogDetailNavigation,savedReturnHandler=catalogDetailReturnHandler;
+openCharacter(record.item.id);
+catalogDetailNavigation=savedNavigation;catalogDetailReturnHandler=savedReturnHandler;
+}else renderCatalogDetail(record.source,record.item);
+restorePageScrollY(0);
 return true;
+}
+
+function returnToChestList(){
+chestView.currentId=null;chestView.catalogOpen=false;chestView.selectedCatalogItems=[];renderChestsHome();restorePageScrollY(chestListScrollY);
+}
+
+function returnFromActiveDetail(){
+if(currentCharacterId){returnToCharacterList();return true;}
+if(chestView.currentId){returnToChestList();return true;}
+if(catalogDetailNavigation){returnFromCatalogDetail();return true;}
+return false;
 }
 
 function openNestedCatalogDetail(source,item,returnToParent){
@@ -760,6 +788,8 @@ ${cropFact('Énergie',item.energy)}
  ${seedSource?`<p class="crop-detail-note"><strong>Lieu d’achat :</strong> ${escapeHTML(seedSource)}</p>`:''}
 ${item.notes?`<p class="crop-detail-note">${escapeHTML(item.notes)}</p>`:''}
 </article>`;
+host.insertAdjacentHTML('beforeend',renderDetailPager());
+wireDetailPager(host);
 host.querySelector('#crop-detail-back').onclick=returnFromCatalogDetail;
 host.querySelector('#crop-detail-discovered').onchange=event=>{
 toggleEntityCheck('crops_base_game',item,event.target.checked);
@@ -814,6 +844,8 @@ ${detailSection('Lieu et nourriture',[['Biome',item.biome],['Nourriture favorite
 ${detailSection('Approche et compagnon',[['Méthode d’approche',item.approachMethod],['Activité du compagnon',item.companionActivity]])}
 <section class="catalog-detail-section creature-personal-progress"><h4>Ma progression</h4><p>Nourritures réussies enregistrées : <strong>${Number(progress.successfulFeedCount)||0}</strong></p><p class="crop-detail-note">${escapeHTML(catalogMetadata.creatures?.rules?.nombre_repas_necessaires||'Le nombre de nourritures nécessaires varie selon la créature; aucun seuil fixe n’est renseigné.')}</p><button class="small-button" id="creature-feed" type="button" ${fedToday?'disabled':''}>${fedToday?'Nourrissage du jour déjà enregistré':'Enregistrer un nourrissage réussi du jour'}</button><label class="creature-level-label">Niveau du compagnon (facultatif)<input id="creature-level" type="number" min="1" step="1" inputmode="numeric" placeholder="Non renseigné" value="${escapeHTML(progress.level??'')}"></label></section>
 </article>`;
+host.insertAdjacentHTML('beforeend',renderDetailPager());
+wireDetailPager(host);
 host.querySelector('#character-back').onclick=returnFromCatalogDetail;
 host.querySelector('#creature-favorite').onclick=()=>{toggleFavorite('creatures',item);renderCreatureDetail(item);};
 host.querySelector('#creature-unlocked').onchange=e=>{toggleEntityCheck('creatures',item,e.target.checked);renderCreatureDetail(item);};
@@ -900,6 +932,8 @@ ${detailSection('Fabrication',[['Quantité produite par fabrication',item.produc
 ${item.effet?`<p class="crop-detail-note"><strong>Effet :</strong> ${escapeHTML(item.effet)}</p>`:''}${item.note?`<p class="crop-detail-note">${escapeHTML(item.note)}</p>`:''}${verification}
 <section class="catalog-detail-section crafting-calculator"><h4>Calculateur de fabrication</h4><label>Quantité souhaitée<input id="crafting-target" type="number" min="1" step="1" inputmode="numeric" value="${Math.max(1,Math.floor(Number(state.craftTargets[item.id])||1))}"></label><div id="crafting-calculation" aria-live="polite"></div></section>
 </article>`;
+host.insertAdjacentHTML('beforeend',renderDetailPager());
+wireDetailPager(host);
 host.querySelector('#character-back').onclick=returnFromCatalogDetail;
 host.querySelector('#crafting-detail-favorite').onclick=()=>{toggleFavorite('crafting_base_game',item);renderCraftingDetail(item);};
 host.querySelector('#crafting-detail-discovered').onchange=e=>{toggleEntityCheck('crafting_base_game',item,e.target.checked);renderCraftingDetail(item);};
@@ -968,6 +1002,8 @@ ${detailSection('Où le trouver ?',where)}${detailSection('Informations',informa
 ${item.availabilityNote?`<p class="crop-detail-note"><strong>Disponibilité :</strong> ${escapeHTML(item.availabilityNote)}</p>`:''}
 ${item.notes?`<p class="crop-detail-note"><strong>${source==='special_items_base_game'?'Utilité / notes':'Notes'} :</strong> ${escapeHTML(item.notes)}</p>`:''}
 </article>`;
+host.insertAdjacentHTML('beforeend',renderDetailPager());
+wireDetailPager(host);
 
 host.querySelector('#catalog-detail-back').onclick=returnFromCatalogDetail;
 host.querySelector('#catalog-detail-favorite').onclick=()=>{toggleFavorite(source,item);renderCatalogDetail(source,item);};
@@ -986,6 +1022,8 @@ if(!host||!item)return;
 const favorite=isFavorite('recipes',item),ingredients=Array.isArray(item.ingredients)?item.ingredients:[];
 const favoriteButton=`<button class="favorite-toggle ${favorite?'is-favorite':''}" id="recipe-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button>`;
 host.innerHTML=`<button class="character-back crop-detail-back" id="recipe-detail-back" type="button">← Retour aux recettes</button><article class="crop-detail catalog-detail recipe-detail">${renderDetailHeader(item.name||'Recette sans nom',item.image||null,item.category||'Recette',favoriteButton)}<label class="detail-discovered"><input id="recipe-detail-discovered" type="checkbox" ${isEntityChecked('recipes',item)?'checked':''}><span>Recette connue</span></label><dl class="crop-facts">${detailFact('Étoiles',item.stars===null||item.stars===undefined?'À compléter':`${item.stars} / 5`)}${detailFact('Prix de vente',item.price===null||item.price===undefined?'À compléter':item.price,'Pièces étoiles')}${detailFact('Énergie restaurée',item.energy===null||item.energy===undefined?'À compléter':item.energy)}</dl><section class="catalog-detail-section"><h4>Ingrédients</h4>${ingredients.length?`<ul class="exploration-detail-list">${ingredients.map(value=>`<li>${escapeHTML(Number(value.quantity)||1)} × ${escapeHTML(value.name||'Ingrédient à compléter')}</li>`).join('')}</ul>`:'<p class="muted">Ingrédients à compléter.</p>'}${item.dataStatus?`<p class="crop-detail-note">${escapeHTML(item.dataStatus)}</p>`:''}</section></article>`;
+host.insertAdjacentHTML('beforeend',renderDetailPager());
+wireDetailPager(host);
 host.querySelector('#recipe-detail-back').onclick=returnFromCatalogDetail;
 host.querySelector('#recipe-detail-favorite').onclick=()=>{toggleFavorite('recipes',item);renderRecipeDetail(item);};
 host.querySelector('#recipe-detail-discovered').onchange=event=>{toggleEntityCheck('recipes',item,event.target.checked);renderRecipeDetail(item);};
@@ -1037,6 +1075,8 @@ return `<section class="catalog-detail-section"><h4>Ressources principales</h4><
 }
 
 function bindExplorationDetail(host,source,item){
+host.insertAdjacentHTML('beforeend',renderDetailPager());
+wireDetailPager(host);
 host.querySelector('#exploration-detail-back').onclick=returnFromCatalogDetail;
 host.querySelector('#exploration-detail-favorite').onclick=()=>{toggleFavorite(source,item);renderExplorationDetail(source,item);};
 const discovered=host.querySelector('#exploration-detail-discovered');
@@ -1441,7 +1481,7 @@ host.innerHTML=`<div class="chest-actions"><button class="small-button" id="ches
 const search=host.querySelector('#chest-search');search.oninput=()=>{chestView.search=search.value;renderChestsHome();const next=host.querySelector('#chest-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
 const family=host.querySelector('#chest-family-filter');family.value=chestView.family;family.onchange=()=>{chestView.family=family.value;state.chestPreferences.defaultFilter=family.value;saveState();renderChestsHome();};
 host.querySelector('#chest-add-toggle').onclick=()=>{chestView.createOpen=!chestView.createOpen;renderChestsHome();};
-host.querySelectorAll('[data-chest-open]').forEach(button=>button.onclick=()=>{chestView.selectedCatalogItems=[];chestView.currentId=button.dataset.chestOpen;renderChests();});
+host.querySelectorAll('[data-chest-open]').forEach(button=>button.onclick=()=>{chestListScrollY=getPageScrollY();chestView.selectedCatalogItems=[];chestView.currentId=button.dataset.chestOpen;renderChests();});
 const createForm=host.querySelector('#chest-create-form');
 if(createForm){createForm.onsubmit=event=>{event.preventDefault();const data=new FormData(createForm),chest=createChestRecord(data.get('name'),data.get('location'),data.get('notes'),data.get('icon'),data.get('managementMode'));if(!chest)return;chestView.currentId=chest.id;chestView.createOpen=false;renderChests();};host.querySelector('#chest-create-cancel').onclick=()=>{chestView.createOpen=false;renderChestsHome();};}
 }
@@ -1451,7 +1491,7 @@ const host=document.getElementById('chests-content');
 if(!host)return;
 const contents=(chest.items||[]).map(stored=>({stored,item:resolveStoredChestItem(stored)}));
  host.innerHTML=`<button class="character-back" id="character-back" type="button">← Retour à mes coffres</button><section class="chest-detail"><header class="chest-detail-header"><div><p class="eyebrow">MON COFFRE</p><h3><span aria-hidden="true">${escapeHTML(chest.icon||'📦')}</span> ${escapeHTML(chest.name)}</h3></div><button class="small-button" id="chest-delete" type="button">Supprimer</button></header><form class="chest-edit-form" id="chest-edit-form"><label>Nom<input name="name" maxlength="60" required value="${escapeHTML(chest.name)}"></label><label>Icône<select name="icon">${CHEST_ICONS.map(icon=>`<option value="${icon}" ${icon===(chest.icon||'📦')?'selected':''}>${icon}</option>`).join('')}</select></label><label>Mode de gestion<select name="managementMode"><option value="quantity" ${chest.managementMode==='quantity'?'selected':''}>Gestion des quantités</option><option value="presence" ${chest.managementMode==='presence'?'selected':''}>Présence uniquement</option><option value="both" ${chest.managementMode==='both'?'selected':''}>Présence ou quantité par objet</option></select></label><label>Emplacement<input name="location" maxlength="100" value="${escapeHTML(chest.location||'')}"></label><label>Notes<textarea name="notes" rows="2">${escapeHTML(chest.notes||'')}</textarea></label><button class="small-button" type="submit">Enregistrer les détails</button></form><div class="chest-actions"><button class="small-button" type="button" id="chest-add-item">＋ Ajouter un objet</button></div>${chestView.catalogOpen?renderChestCatalogPicker(chest):''}<section class="chest-contents"><h4>Contenu <span>${contents.length} objet(s)</span></h4>${contents.length?`<div class="chest-item-list">${contents.map(({stored,item})=>renderChestItemRow(chest,stored,item)).join('')}</div>`:'<p class="muted">Ce coffre est vide.</p>'}</section></section>`;
-host.querySelector('#character-back').onclick=()=>{chestView.currentId=null;chestView.catalogOpen=false;chestView.selectedCatalogItems=[];renderChestsHome();};
+host.querySelector('#character-back').onclick=returnToChestList;
 host.querySelector('#chest-delete').onclick=()=>{if(!confirm(`Supprimer le coffre « ${chest.name} » et son contenu ?`))return;state.chests=state.chests.filter(entry=>entry.id!==chest.id);saveState();chestView.currentId=null;renderChestsHome();};
 host.querySelector('#chest-edit-form').onsubmit=event=>{event.preventDefault();const data=new FormData(event.currentTarget);if(!updateChestDetails(chest,data.get('name'),data.get('location'),data.get('notes'),data.get('icon'),data.get('managementMode')))return;renderChestDetail(chest);};
 host.querySelector('#chest-add-item').onclick=()=>{chestView.catalogOpen=!chestView.catalogOpen;if(!chestView.catalogOpen)chestView.selectedCatalogItems=[];renderChestDetail(chest);};
@@ -2040,9 +2080,12 @@ function openCharacter(id){
 const ch=(catalogData.characters||[]).find(x=>x.id===id);
 if(!ch)return;
 
+const existingNavigation=currentCharacterId===id?catalogDetailNavigation:null;
+const existingReturnHandler=currentCharacterId===id?catalogDetailReturnHandler:null;
 currentCharacterId=id;
 const characterEntries=filteredCharacters().map(item=>({source:'characters',item}));
-setCatalogListReturn(characterEntries,{source:'characters',item:ch},returnToCharacterList);
+if(existingNavigation){catalogDetailNavigation=existingNavigation;catalogDetailReturnHandler=existingReturnHandler;}
+else setCatalogListReturn(characterEntries,{source:'characters',item:ch},returnToCharacterList);
 
 const p=progress(ch);
 const host=document.getElementById('catalog-items');
@@ -2110,6 +2153,8 @@ class="${!p.assigned_role?'selected':''}">
 
 </div>
 `;
+host.insertAdjacentHTML('beforeend',renderDetailPager());
+wireDetailPager(host);
 
 host.querySelector('#character-back').onclick=returnToCharacterList;
 
@@ -2169,36 +2214,7 @@ renderCategories(e.target.value);
 });
 }
 
-// Retour par glissement horizontal commencé au bord gauche.
-let pointerStart=null;
-
-document.addEventListener('pointerdown',e=>{
-if(e.pointerType!=='touch'||e.clientX>40||
-e.target.closest('input,textarea,select,button,a,[contenteditable="true"]')){
-pointerStart=null;
-return;
-}
-
-pointerStart={x:e.clientX,y:e.clientY};
-});
-
-document.addEventListener('pointerup',e=>{
-if(e.pointerType!=='touch'||!pointerStart)return;
-
-const dx=e.clientX-pointerStart.x;
-const dy=e.clientY-pointerStart.y;
-pointerStart=null;
-
-if(dx>85&&Math.abs(dx)>Math.abs(dy)*1.4){
-if(currentCharacterId){
-returnToCharacterList();
-}
-}
-});
-
-document.addEventListener('pointercancel',()=>{
-pointerStart=null;
-},{passive:true});
+// Le gestionnaire de gestes est centralisé dans pages/navigation.js.
 
 function renderGoals(){
 const host=document.getElementById('goals-list');
@@ -2495,6 +2511,7 @@ else if(initialCategory)openCategory(initialCategory);
 });
 
 window.DreamlightCompanionDetailNavigation={
-isActive:()=>Boolean(catalogDetailNavigation),
-move:direction=>navigateCatalogDetail(direction)
+isActive:()=>Boolean(catalogDetailNavigation||currentCharacterId||chestView.currentId),
+move:direction=>navigateCatalogDetail(direction),
+back:()=>returnFromActiveDetail()
 };
