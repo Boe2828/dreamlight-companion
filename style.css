@@ -1549,6 +1549,24 @@ footer {
   .creature-detail-image, .creature-image-placeholder { min-height: 145px; }
 }
 
+/* Artisanat : calculateur et stocks manuels, sans modifier les autres catalogues. */
+.crafting-detail .crafting-calculator { display: grid; gap: .75rem; }
+.crafting-calculator > label { display: grid; gap: .4rem; max-width: 280px; }
+.crafting-calculator input, .crafting-stock-grid input { width: 100%; }
+.crafting-calculation ul, .crafting-ingredient-list { display: grid; gap: .5rem; padding-left: 1.3rem; }
+.crafting-calculation li { display: grid; grid-template-columns: minmax(100px, 1fr) auto; gap: .25rem .75rem; }
+.crafting-calculation li small { grid-column: 1 / -1; color: var(--muted, #786f82); }
+.crafting-stock-panel { margin: 1rem 0; padding: .85rem 1rem; border: 1px solid rgba(112, 84, 139, .18); border-radius: 14px; background: rgba(255,255,255,.6); }
+.crafting-stock-panel > summary { cursor: pointer; font-weight: 700; }
+.crafting-stock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; max-height: 50vh; overflow: auto; padding: .75rem .15rem; }
+.crafting-stock-grid label { display: grid; gap: .25rem; font-size: .9rem; }
+.craftable-filter { display: inline-flex !important; align-items: center; gap: .5rem !important; }
+.craftable-filter input { width: auto; }
+.crafting-unresolved { color: var(--muted, #786f82); }
+@media (max-width: 600px) {
+  .crafting-stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (min-width: 600px) {
   .catalog-access #explore-categories {
     min-height: 60px;

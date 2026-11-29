@@ -1,0 +1,1635 @@
+{
+  "schema_version": "1.2",
+  "jeu": "Disney Dreamlight Valley",
+  "perimetre": "Jeu de base uniquement. Recettes de l'extension A Rift in Time, The Storybook Vale, Wishblossom Ranch, contenus premium, événements limités et recettes saisonnières explicitement exclues.",
+  "langue": "fr",
+  "date_revision": "2026-11-29",
+  "sous_categories": [
+    {
+      "id": "materiaux_raffines",
+      "nom": "Matériaux raffinés"
+    },
+    {
+      "id": "objets_fonctionnels",
+      "nom": "Objets fonctionnels"
+    },
+    {
+      "id": "potions_enchantements",
+      "nom": "Enchantements et améliorations"
+    },
+    {
+      "id": "meubles_decorations",
+      "nom": "Meubles et décorations"
+    },
+    {
+      "id": "clotures_paves",
+      "nom": "Clôtures et pavés"
+    },
+    {
+      "id": "autres_creations",
+      "nom": "Autres créations"
+    }
+  ],
+  "objets": [
+    {
+      "id": "brique",
+      "nom": "Brique",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Argile",
+          "quantite": 5
+        },
+        {
+          "nom": "Minerai de charbon",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "fiole_vide",
+      "nom": "Fiole vide",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Verre",
+          "quantite": 3
+        }
+      ]
+    },
+    {
+      "id": "tissu",
+      "nom": "Tissu",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Coton",
+          "quantite": 5
+        }
+      ]
+    },
+    {
+      "id": "fibre",
+      "nom": "Fibre",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 5,
+      "ingredients": [
+        {
+          "nom": "Algue",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "verre",
+      "nom": "Verre",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Sable",
+          "quantite": 5
+        },
+        {
+          "nom": "Minerai de charbon",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "lingot_or",
+      "nom": "Lingot d'or",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Pépite d'or",
+          "quantite": 5
+        },
+        {
+          "nom": "Minerai de charbon",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "lingot_fer",
+      "nom": "Lingot de fer",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Minerai de fer",
+          "quantite": 5
+        },
+        {
+          "nom": "Minerai de charbon",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "eclat_nocturne",
+      "nom": "Éclat nocturne",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Onyx",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "corde",
+      "nom": "Corde",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Fibre",
+          "quantite": 8
+        }
+      ]
+    },
+    {
+      "id": "algue",
+      "nom": "Algue",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 5,
+      "ingredients": [
+        {
+          "nom": "Algue rouge",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "terre",
+      "nom": "Terre",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 5,
+      "ingredients": [
+        {
+          "nom": "Terre enrichie",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "pieces_bricolage",
+      "nom": "Pièces de bricolage",
+      "categorie": "materiaux_raffines",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "id": "dreamlight",
+      "nom": "Dreamlight",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 250,
+      "ingredients": [
+        {
+          "nom": "Éclat de rêve",
+          "quantite": 10
+        }
+      ],
+      "effet": "Conversion de 10 éclats de rêve en 250 Dreamlight."
+    },
+    {
+      "id": "appat_peche_miraculeux",
+      "nom": "Appât de pêche miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 10
+        },
+        {
+          "nom": "Algue rouge",
+          "quantite": 5
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        }
+      ],
+      "effet": "Améliore les prochaines prises éligibles."
+    },
+    {
+      "id": "appat_peche_encore_plus_miraculeux",
+      "nom": "Encore plus d'appât de pêche miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 20
+        },
+        {
+          "nom": "Algue rouge",
+          "quantite": 10
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 1000
+        }
+      ],
+      "effet": "Version améliorée de l'appât de pêche."
+    },
+    {
+      "id": "elixir_croissance_miraculeux",
+      "nom": "Élixir de croissance miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 10
+        },
+        {
+          "nom": "Terre enrichie",
+          "quantite": 10
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        }
+      ],
+      "effet": "Accélère instantanément les 10 prochaines cultures arrosées."
+    },
+    {
+      "id": "elixir_croissance_encore_plus_miraculeux",
+      "nom": "Encore plus d'élixir de croissance miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 20
+        },
+        {
+          "nom": "Terre enrichie",
+          "quantite": 20
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 1000
+        }
+      ],
+      "effet": "Version améliorée : 25 cultures arrosées."
+    },
+    {
+      "id": "polissage_pioche_miraculeux",
+      "nom": "Polissage de pioche miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 10
+        },
+        {
+          "nom": "Onyx",
+          "quantite": 5
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        }
+      ],
+      "effet": "Améliore les 10 prochaines utilisations éligibles de la pioche."
+    },
+    {
+      "id": "polissage_pioche_encore_plus_miraculeux",
+      "nom": "Encore plus de polissage de pioche miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 20
+        },
+        {
+          "nom": "Onyx",
+          "quantite": 10
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 1000
+        }
+      ],
+      "effet": "Version améliorée : 25 utilisations éligibles."
+    },
+    {
+      "id": "vernis_pelle_miraculeux",
+      "nom": "Vernis de pelle miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 10
+        },
+        {
+          "nom": "Bois sec",
+          "quantite": 10
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        }
+      ],
+      "effet": "Améliore les 10 prochaines utilisations éligibles de la pelle."
+    },
+    {
+      "id": "vernis_pelle_encore_plus_miraculeux",
+      "nom": "Encore plus de vernis de pelle miraculeux",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Cristal de Vitalys",
+          "quantite": 20
+        },
+        {
+          "nom": "Bois sec",
+          "quantite": 20
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 1000
+        }
+      ],
+      "effet": "Version améliorée : 25 utilisations éligibles."
+    },
+    {
+      "id": "eclats_nocturnes_purifies",
+      "nom": "Éclats nocturnes purifiés",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Éclat nocturne",
+          "quantite": 5
+        },
+        {
+          "nom": "Éclat de rêve",
+          "quantite": 1
+        }
+      ],
+      "effet": "Objet de quête et d'artisanat."
+    },
+    {
+      "id": "manuel_excavation",
+      "nom": "Manuel d'entraînement à l'excavation",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        },
+        {
+          "nom": "Galets",
+          "quantite": 10
+        },
+        {
+          "nom": "Sable",
+          "quantite": 10
+        },
+        {
+          "nom": "Terre",
+          "quantite": 15
+        }
+      ],
+      "effet": "Permet de changer le rôle attribué à un personnage.",
+      "note": "Recette du jeu de base."
+    },
+    {
+      "id": "manuel_peche",
+      "nom": "Manuel d'entraînement à la pêche",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        },
+        {
+          "nom": "Espadon",
+          "quantite": 1
+        },
+        {
+          "nom": "Brème",
+          "quantite": 2
+        },
+        {
+          "nom": "Hareng",
+          "quantite": 3
+        }
+      ],
+      "effet": "Permet de changer le rôle attribué à un personnage.",
+      "note": "Recette du jeu de base."
+    },
+    {
+      "id": "manuel_cueillette",
+      "nom": "Manuel d'entraînement à la cueillette",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        },
+        {
+          "nom": "Banane",
+          "quantite": 15
+        },
+        {
+          "nom": "Myrtille",
+          "quantite": 6
+        },
+        {
+          "nom": "Basilic",
+          "quantite": 3
+        }
+      ],
+      "effet": "Permet de changer le rôle attribué à un personnage.",
+      "note": "Recette du jeu de base."
+    },
+    {
+      "id": "manuel_jardinage",
+      "nom": "Manuel d'entraînement au jardinage",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        },
+        {
+          "nom": "Maïs",
+          "quantite": 8
+        },
+        {
+          "nom": "Tomate",
+          "quantite": 12
+        },
+        {
+          "nom": "Carotte",
+          "quantite": 4
+        }
+      ],
+      "effet": "Permet de changer le rôle attribué à un personnage.",
+      "note": "Recette du jeu de base."
+    },
+    {
+      "id": "manuel_mining",
+      "nom": "Manuel d'entraînement à l'extraction minière",
+      "categorie": "potions_enchantements",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Dreamlight",
+          "quantite": 500
+        },
+        {
+          "nom": "Topaze",
+          "quantite": 1
+        },
+        {
+          "nom": "Aigue-marine",
+          "quantite": 1
+        },
+        {
+          "nom": "Péridot",
+          "quantite": 1
+        }
+      ],
+      "effet": "Permet de changer le rôle attribué à un personnage.",
+      "note": "Recette du jeu de base."
+    },
+    {
+      "id": "chemin_brique",
+      "nom": "Chemin de briques",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "id": "chemin_brique_bordure",
+      "nom": "Chemin de briques avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "id": "chemin_asphalte",
+      "nom": "Asphalte",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Sable",
+          "quantite": 1
+        },
+        {
+          "nom": "Galets",
+          "quantite": 1
+        },
+        {
+          "nom": "Minerai de charbon",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_asphalte_bordure",
+      "nom": "Asphalte avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Sable",
+          "quantite": 1
+        },
+        {
+          "nom": "Galets",
+          "quantite": 1
+        },
+        {
+          "nom": "Minerai de charbon",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_pierre_naturelle",
+      "nom": "Chemin de pierre naturelle",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Galets",
+          "quantite": 1
+        },
+        {
+          "nom": "Sable",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_pierre_naturelle_bordure",
+      "nom": "Chemin de pierre naturelle avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Galets",
+          "quantite": 1
+        },
+        {
+          "nom": "Sable",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_gravier",
+      "nom": "Chemin de gravier meuble",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Terre",
+          "quantite": 1
+        },
+        {
+          "nom": "Galets",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_gravier_bordure",
+      "nom": "Chemin de gravier meuble avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Terre",
+          "quantite": 1
+        },
+        {
+          "nom": "Galets",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_terre_battue",
+      "nom": "Chemin de terre cuite",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Terre",
+          "quantite": 1
+        },
+        {
+          "nom": "Argile",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_terre_battue_bordure",
+      "nom": "Chemin de terre cuite avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Terre",
+          "quantite": 1
+        },
+        {
+          "nom": "Argile",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_boue",
+      "nom": "Chemin boueux",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Terre",
+          "quantite": 1
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_boue_bordure",
+      "nom": "Chemin boueux avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Terre",
+          "quantite": 1
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_feuillage",
+      "nom": "Chemin couvert de feuilles",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Bois dur",
+          "quantite": 1
+        },
+        {
+          "nom": "Terre",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_feuillage_bordure",
+      "nom": "Chemin couvert de feuilles avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Bois dur",
+          "quantite": 1
+        },
+        {
+          "nom": "Terre",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_briques_dorees",
+      "nom": "Chemin de briques dorées",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Lingot d'or",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_briques_dorees_bordure",
+      "nom": "Chemin de briques dorées avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Lingot d'or",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_or_opale",
+      "nom": "Chemin or et opale",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Lingot d'or",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_or_opale_bordure",
+      "nom": "Chemin or et opale avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Lingot d'or",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_gemme_opale",
+      "nom": "Chemin de gemmes et opales",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Aigue-marine",
+          "quantite": 1
+        },
+        {
+          "nom": "Tourmaline",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_gemme_opale_bordure",
+      "nom": "Chemin de gemmes et opales avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Aigue-marine",
+          "quantite": 1
+        },
+        {
+          "nom": "Tourmaline",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_brique_sinistre",
+      "nom": "Chemin de briques sinistre",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Terre",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_brique_sinistre_bordure",
+      "nom": "Chemin de briques sinistre avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Terre",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_brique_neige",
+      "nom": "Chemin de briques enneigées",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Boule de neige",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "chemin_brique_neige_bordure",
+      "nom": "Chemin de briques enneigées avec bordure",
+      "categorie": "clotures_paves",
+      "quantite_produite": 4,
+      "ingredients": [
+        {
+          "nom": "Pierre",
+          "quantite": 1
+        },
+        {
+          "nom": "Boule de neige",
+          "quantite": 1
+        }
+      ]
+    },
+    {
+      "id": "cloture_grillage",
+      "nom": "Clôture grillagée",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "id": "cloture_grillage_sombre",
+      "nom": "Clôture grillagée sombre",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "id": "cloture_bois_sombre",
+      "nom": "Clôture en bois sombre",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Bois sombre",
+          "quantite": 5
+        }
+      ]
+    },
+    {
+      "id": "cloture_bois_pale",
+      "nom": "Clôture en bois clair",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 3
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "id": "cloture_savane",
+      "nom": "Clôture en bois de savane",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Bois dur",
+          "quantite": 5
+        }
+      ]
+    },
+    {
+      "id": "cloture_brique_fer",
+      "nom": "Clôture en brique et piquets de fer",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 2
+        },
+        {
+          "nom": "Brique",
+          "quantite": 3
+        }
+      ]
+    },
+    {
+      "id": "cloture_piquets_fer",
+      "nom": "Clôture à piquets métalliques",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Brique",
+          "quantite": 2
+        },
+        {
+          "nom": "Lingot de fer",
+          "quantite": 3
+        }
+      ]
+    },
+    {
+      "id": "cloture_bambou_verte",
+      "nom": "Clôture en bambou vert",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 5
+        },
+        {
+          "nom": "Fibre",
+          "quantite": 5
+        }
+      ]
+    },
+    {
+      "id": "cloture_bambou_blanche",
+      "nom": "Clôture en bambou blanc",
+      "categorie": "clotures_paves",
+      "quantite_produite": 3,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 5
+        }
+      ]
+    },
+    {
+      "id": "petit_coffre",
+      "nom": "Petit coffre",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 25
+        },
+        {
+          "nom": "Pierre",
+          "quantite": 25
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "coffre_moyen",
+      "nom": "Coffre moyen",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois dur",
+          "quantite": 25
+        },
+        {
+          "nom": "Lingot de fer",
+          "quantite": 5
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 1000
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "grand_coffre",
+      "nom": "Grand coffre",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois sombre",
+          "quantite": 25
+        },
+        {
+          "nom": "Lingot d’or",
+          "quantite": 5
+        },
+        {
+          "nom": "Dreamlight",
+          "quantite": 5000
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "station_artisanat_bois",
+      "nom": "Station d’artisanat en bois",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 10
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 10
+        },
+        {
+          "nom": "Topaze",
+          "quantite": 1
+        },
+        {
+          "nom": "Penstémon tombant rouge",
+          "quantite": 3
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "station_artisanat_fer",
+      "nom": "Station d’artisanat en fer",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 10
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 10
+        },
+        {
+          "nom": "Topaze",
+          "quantite": 1
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "feu_camp",
+      "nom": "Feu de camp",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 10
+        },
+        {
+          "nom": "Bois sec",
+          "quantite": 7
+        },
+        {
+          "nom": "Minerai de charbon",
+          "quantite": 3
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "cuisiniere_noire",
+      "nom": "Cuisinière noire à plaques",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 10
+        },
+        {
+          "nom": "Verre",
+          "quantite": 3
+        },
+        {
+          "nom": "Lys de passion noir",
+          "quantite": 1
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "cuisiniere_noire_gaz",
+      "nom": "Cuisinière noire à gaz",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 12
+        },
+        {
+          "nom": "Verre",
+          "quantite": 2
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "cuisiniere_grise",
+      "nom": "Cuisinière grise à plaques",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 10
+        },
+        {
+          "nom": "Verre",
+          "quantite": 3
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "cuisiniere_grise_gaz",
+      "nom": "Cuisinière grise à gaz",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 12
+        },
+        {
+          "nom": "Verre",
+          "quantite": 2
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "cuisiniere_blanc",
+      "nom": "Cuisinière blanche à plaques",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 10
+        },
+        {
+          "nom": "Verre",
+          "quantite": 3
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "cuisiniere_blanc_gaz",
+      "nom": "Cuisinière blanche à gaz",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 12
+        },
+        {
+          "nom": "Verre",
+          "quantite": 2
+        },
+        {
+          "nom": "Lys de passion noir",
+          "quantite": 1
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "boite_aux_lettres_grise",
+      "nom": "Boîte aux lettres grise",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 2
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 10
+        },
+        {
+          "nom": "Fleur clochette blanche",
+          "quantite": 1
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "boite_aux_lettres_rouge",
+      "nom": "Boîte aux lettres rouge",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Lingot de fer",
+          "quantite": 2
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 10
+        },
+        {
+          "nom": "Bromélia rouge",
+          "quantite": 1
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "radio_portable_noire",
+      "nom": "Radio portable rétro noire",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 5
+        },
+        {
+          "nom": "Lingot de fer",
+          "quantite": 2
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "radio_portable_bleue",
+      "nom": "Radio portable rétro bleue",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 5
+        },
+        {
+          "nom": "Lingot de fer",
+          "quantite": 1
+        },
+        {
+          "nom": "Lys étoilé bleu",
+          "quantite": 1
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "radio_portable_marron",
+      "nom": "Radio portable rétro marron",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 10
+        },
+        {
+          "nom": "Lingot de fer",
+          "quantite": 1
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "cuiseur_lent",
+      "nom": "Mijoteuse",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Dreamlight",
+          "quantite": 2500
+        },
+        {
+          "nom": "Lingot de fer",
+          "quantite": 6
+        },
+        {
+          "nom": "Pièces de bricolage",
+          "quantite": 2
+        },
+        {
+          "nom": "Bois dur",
+          "quantite": 20
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "panneau_personnalisable",
+      "nom": "Panneau personnalisable",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 10
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "panneau_indicateur_gauche",
+      "nom": "Panneau indicateur gauche",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 10
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "panneau_indicateur_droite",
+      "nom": "Panneau indicateur droite",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 10
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "mangeoire_compagnon",
+      "nom": "Mangeoire pour compagnon",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Argile",
+          "quantite": 5
+        },
+        {
+          "nom": "Blé",
+          "quantite": 5
+        },
+        {
+          "nom": "Clochette rouge",
+          "quantite": 2
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "gamelle_compagnon",
+      "nom": "Gamelle pour compagnon",
+      "categorie": "objets_fonctionnels",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Argile",
+          "quantite": 5
+        },
+        {
+          "nom": "Blé",
+          "quantite": 5
+        },
+        {
+          "nom": "Clochette rouge",
+          "quantite": 2
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "mannequin_blanc_debout",
+      "nom": "Mannequin blanc debout",
+      "categorie": "meubles_decorations",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois sec",
+          "quantite": 15
+        },
+        {
+          "nom": "Fibre",
+          "quantite": 15
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "mannequin_noir_main_hanche",
+      "nom": "Mannequin noir main sur la hanche",
+      "categorie": "meubles_decorations",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois sec",
+          "quantite": 15
+        },
+        {
+          "nom": "Fibre",
+          "quantite": 15
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "mannequin_blanc_hesitant",
+      "nom": "Mannequin blanc hésitant",
+      "categorie": "meubles_decorations",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois tendre",
+          "quantite": 15
+        },
+        {
+          "nom": "Fibre",
+          "quantite": 15
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "mannequin_noir_detendu",
+      "nom": "Mannequin noir détendu",
+      "categorie": "meubles_decorations",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois dur",
+          "quantite": 15
+        },
+        {
+          "nom": "Fibre",
+          "quantite": 15
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    },
+    {
+      "id": "mannequin_blanc_detendu",
+      "nom": "Mannequin blanc détendu",
+      "categorie": "meubles_decorations",
+      "quantite_produite": 1,
+      "ingredients": [
+        {
+          "nom": "Bois dur",
+          "quantite": 15
+        },
+        {
+          "nom": "Fibre",
+          "quantite": 15
+        }
+      ],
+      "origine": "jeu_de_base",
+      "verification": "recette_relevee_sur_le_wiki_communautaire; a_confirmer_en_jeu"
+    }
+  ],
+  "fonctionnalites": {
+    "calculateur_fabrication": {
+      "description": "Choisir une recette et une quantité cible ; calculer le nombre de fabrications nécessaires et les ingrédients totaux.",
+      "formule": "ceil(quantite_voulue / quantite_produite) × ingrédients_par_fabrication"
+    },
+    "suivi_decouverte": {
+      "description": "Marquer une recette comme découverte / non découverte."
+    },
+    "favoris": {
+      "description": "Ajouter ou retirer une recette des favoris."
+    },
+    "filtres_materiaux": {
+      "description": "Filtrer les recettes par matériau utilisé."
+    },
+    "filtre_fabricable_avec_stock": {
+      "description": "Afficher les recettes réalisables selon le stock saisi."
+    },
+    "stock": {
+      "description": "Stock manuel temporaire pour calculer les manques ; prévoir une liaison ultérieure avec Mes coffres quand cette catégorie existera."
+    },
+    "navigation": {
+      "description": "Catalogue compact par sous-catégorie, fiches détaillées et retour simple à la liste."
+    }
+  },
+  "regles": [
+    "Jeu de base uniquement ; aucune recette issue des extensions ne doit apparaître.",
+    "Les noms affichés dans l’application doivent être en français ; les identifiants techniques restent stables.",
+    "Les ensembles de vêtements ne sont pas inclus. Les mannequins fonctionnels de présentation peuvent être inclus.",
+    "Les objets de quête et casse-têtes ne relèvent pas de cette catégorie.",
+    "Ne pas dupliquer les ressources déjà présentes dans Ressources & cultures ; réutiliser leurs identifiants si disponibles.",
+    "Ne pas connecter le calculateur à Mes coffres avant que cette catégorie soit développée ; conserver un stock manuel compatible avec une liaison future.",
+    "Séparer les données statiques des recettes et la progression personnelle (découverte, favoris, stock).",
+    "Les recettes marquées à confirmer doivent être facilement corrigeables ; ne pas inventer de quantités manquantes."
+  ],
+  "sources": [
+    {
+      "nom": "Dreamlight Valley Wiki — Crafting",
+      "url": "https://dreamlightvalleywiki.com/Crafting",
+      "usage": "Recettes des matériaux, enchantements, clôtures, pavés et objets fonctionnels ; exclure les entrées explicitement liées aux extensions."
+    },
+    {
+      "nom": "DLV Guide — Recipes",
+      "url": "https://dlvguide.com/items/recipes",
+      "usage": "Contrôle croisé de l’existence des entrées et du périmètre des recettes."
+    },
+    {
+      "nom": "My Dreamlight Valley — Artisanat",
+      "url": "https://www.mydreamlightvalley.com/fr/crafting/",
+      "usage": "Référence française pour les libellés et la structure du catalogue."
+    }
+  ],
+  "notes_perimetre": "Catalogue pratique enrichi : les matériaux raffinés, enchantements, clôtures/pavés et objets fonctionnels utiles sont renseignés. La sous-catégorie Meubles et décorations contient ici les mannequins de présentation ; le mobilier décoratif courant reste à compléter par lots pour éviter une liste énorme et des recettes mal vérifiées. Autres créations est réservée aux recettes isolées qui ne rentrent pas ailleurs."
+}

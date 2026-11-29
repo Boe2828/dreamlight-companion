@@ -2,7 +2,7 @@ const CATEGORIES = [
 {id:'characters',name:'Personnages',icon:'👑',file:'characters.json',page:'personnages.html',description:'Tes personnages, leur amitié et leur rôle.'},
 {id:'recipes',name:'Recettes',icon:'🍲',file:'recipes.json',page:'recettes.html',description:'Toutes les recettes du jeu, leurs ingrédients et leurs valeurs.'},
 {id:'resources',name:'Ressources & cultures',icon:'💎',file:'resources.json',page:'ressources.html',description:'Toutes les ressources, les récoltes et les cultures.'},
-{id:'crafting',name:'Artisanat',icon:'🛠️',file:'crafting.json',page:'artisanat.html',description:'Les objets à fabriquer et les matériaux nécessaires.'},
+{id:'crafting',name:'Artisanat',icon:'🛠️',file:'artisanat_base_game.json',page:'artisanat.html',description:'Les objets à fabriquer et les matériaux nécessaires.'},
 {id:'exploration',name:'Exploration',icon:'🌳',file:'biomes.json',page:'exploration.html',description:'Les biomes, le château et les royaumes.'},
 {id:'creatures',name:'Créatures',icon:'🐿️',file:'creatures.json',page:'creatures.html',description:'Les animaux, leur nourriture et les compagnons.'},
 {id:'chests',name:'Mes coffres',icon:'📦',file:'chests.json',page:'coffres.html',description:'Organise tes coffres et suis tes réserves.'},
@@ -12,6 +12,7 @@ const CATEGORIES = [
 const STORAGE_KEY='dreamlight-companion-v1';
 
 const DETAIL_CATALOG_FILES={
+crafting_base_game:'artisanat_base_game.json',
 creatures_base_game:'creatures_base_game.json',
 crops_base_game:'crops_base_game.json',fruits_base_game:'fruits_base_game.json',
 flowers_base_game:'flowers_base_game.json',herbs_spices_base_game:'herbs_spices_base_game.json',
@@ -27,6 +28,7 @@ const EXPLORATION_RESOURCE_SOURCES=[
 'fruits_base_game','flowers_base_game','herbs_spices_base_game','fish_seafood_base_game',
 'gems_minerals_base_game','materials_base_game','special_items_base_game'
 ];
+const CRAFTING_RESOURCE_SOURCES=['crops_base_game',...EXPLORATION_RESOURCE_SOURCES];
 
 const ROLES=[
 {id:'jardinage',label:'Jardinage',image:'assets/roles/jardinage.png'},
@@ -63,6 +65,8 @@ taskChecks:{},
 taskDate:new Date().toLocaleDateString('fr-CA'),
 characterProgress:{},
 creatureProgress:{},
+craftStock:{},
+craftTargets:{},
 goals:[]
 };
 
@@ -87,7 +91,7 @@ status:'all',
 show:false
 };
 
-let catalogPageFilters={search:'',type:'all',status:'all',biome:'all',day:'all',time:'',show:false};
+let catalogPageFilters={search:'',type:'all',status:'all',biome:'all',day:'all',time:'',ingredient:'all',craftableOnly:false,show:false};
 let favoritesFilters={search:'',category:'all',show:false};
 let creatureMidnightTimer=null;
 
@@ -148,6 +152,8 @@ if(!loaded.taskChecks||typeof loaded.taskChecks!=='object')loaded.taskChecks={};
 if(!Array.isArray(loaded.favorites))loaded.favorites=[];
 if(!loaded.checks||typeof loaded.checks!=='object')loaded.checks={};
 if(!loaded.creatureProgress||typeof loaded.creatureProgress!=='object')loaded.creatureProgress={};
+if(!loaded.craftStock||typeof loaded.craftStock!=='object')loaded.craftStock={};
+if(!loaded.craftTargets||typeof loaded.craftTargets!=='object')loaded.craftTargets={};
 
 return loaded;
 }catch{
@@ -318,7 +324,7 @@ current_home_biome:''
 function sourceForCategory(category){
 return ({
 characters:'characters',recipes:'recipes',resources:'resources',
-crafting:'crafting',exploration:'biomes',creatures:'creatures'
+crafting:'crafting_base_game',exploration:'biomes',creatures:'creatures'
 })[category]||category;
 }
 
@@ -419,7 +425,10 @@ try{
 const r=await fetch('data/'+c.file+'?v=20261127-2',{cache:'no-store'});
 if(!r.ok)throw Error();
 const d=await r.json();
-catalogData[c.id]=Array.isArray(d)?d:(Array.isArray(d.items)?d.items:[]);
+if(c.id==='crafting'&&Array.isArray(d.objets)){
+const labels=Object.fromEntries((d.sous_categories||[]).map(category=>[category.id,category.nom]));
+catalogData[c.id]=d.objets.map(item=>({...item,name:item.nom,category:labels[item.categorie]||item.categorie}));
+}else catalogData[c.id]=Array.isArray(d)?d:(Array.isArray(d.items)?d.items:[]);
 }catch{
 catalogData[c.id]=[];
 }
@@ -437,6 +446,7 @@ if(isFavoritesPage)requestedSources=[...Object.keys(DETAIL_CATALOG_FILES),...Obj
 else if(document.body.dataset.initialCategory==='creatures')requestedSources=['creatures_base_game'];
 else if(DETAIL_CATALOG_FILES[requestedSource]||EXPLORATION_CATALOG_FILES[requestedSource])requestedSources=[requestedSource];
 if(!isFavoritesPage&&requestedSource==='biomes_base_game')requestedSources.push(...EXPLORATION_RESOURCE_SOURCES);
+if(!isFavoritesPage&&requestedSource==='crafting_base_game')requestedSources.push(...CRAFTING_RESOURCE_SOURCES);
 requestedSources=[...new Set(requestedSources)];
 requestedSources.forEach(id=>extendedFiles.push([id,DETAIL_CATALOG_FILES[id]||EXPLORATION_CATALOG_FILES[id]]));
 await Promise.all(extendedFiles.map(async([id,file])=>{
@@ -444,8 +454,9 @@ try{
 const response=await fetch('data/'+file+'?v=20261128-1',{cache:'no-store'});
 if(!response.ok)throw Error();
 const data=await response.json();
-catalogData[id]=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
+catalogData[id]=id==='crafting_base_game'?(Array.isArray(data.objets)?data.objets:[]):Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
 if(DETAIL_CATALOG_FILES[id])catalogMetadata[id]={currency:data.currency||null,scope:data.scope||null,category:data.category||null};
+if(id==='crafting_base_game')catalogMetadata[id]={scope:data.perimetre||'',subcategories:data.sous_categories||[],rules:data.regles||[],partial:true};
 if(id==='creatures_base_game'){
 const families=Array.isArray(data.familles)?data.familles:[];
 catalogMetadata.creatures={scope:data.perimetre||'',days:Array.isArray(data.jours_ordre)?data.jours_ordre:[],families:families.map(family=>({id:family.id,name:family.nom,biome:family.biome})),rules:data.regles_generales||{}};
@@ -462,10 +473,38 @@ catalogMetadata[id]={scope:data.scope||null,image:data.image||null,game:data.gam
 }
 }catch{catalogData[id]=[];}
 }));
+if(catalogData.crafting_base_game?.length)prepareCraftingCatalog();
 }
 
 renderCategories();
 updateProgress();
+}
+
+function normalizeCraftingName(value){
+return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]/g,'');
+}
+
+function prepareCraftingCatalog(){
+const sourceItemsRaw=sourceItems('crafting_base_game');
+const labels=Object.fromEntries((catalogMetadata.crafting_base_game?.subcategories||[]).map(category=>[category.id,category.nom]));
+const index=new Map();
+for(const source of CRAFTING_RESOURCE_SOURCES){
+for(const resource of sourceItems(source)){
+if(resource.name&&!index.has(normalizeCraftingName(resource.name)))index.set(normalizeCraftingName(resource.name),{source,id:resource.id,name:resource.name});
+}
+}
+for(const recipe of sourceItemsRaw){
+if(recipe.nom&&!index.has(normalizeCraftingName(recipe.nom)))index.set(normalizeCraftingName(recipe.nom),{source:'crafting_base_game',id:recipe.id,name:recipe.nom});
+}
+catalogData.crafting_base_game=sourceItemsRaw.map(recipe=>{
+const ingredients=(Array.isArray(recipe.ingredients)?recipe.ingredients:[]).map(ingredient=>{
+const material=index.get(normalizeCraftingName(ingredient.nom));
+const stockKey=material?`${material.source}:${material.id}`:`unmatched:${normalizeCraftingName(ingredient.nom)}`;
+return {...ingredient,name:ingredient.nom,quantity:ingredient.quantite,materialRef:material?{source:material.source,id:material.id}:null,stockKey};
+});
+const description=`Produit ${recipe.quantite_produite} par fabrication · ${ingredients.map(ingredient=>`${ingredient.quantity} × ${ingredient.name}`).join(' · ')}`;
+return {...recipe,name:recipe.nom,category:labels[recipe.categorie]||recipe.categorie,craftCategoryId:recipe.categorie,producedQuantity:recipe.quantite_produite,ingredients,description};
+});
 }
 
 function openCategory(id){
@@ -508,12 +547,13 @@ const SOURCE_LABELS={
 characters:'Personnages',recipes:'Recettes',resources:'Ressources & cultures',
 crops:'Ressources & cultures',crops_base_game:'Ressources & cultures',fruits_base_game:'Ressources & cultures',flowers_base_game:'Ressources & cultures',herbs_spices_base_game:'Ressources & cultures',
 fish_seafood_base_game:'Ressources & cultures',gems_minerals_base_game:'Ressources & cultures',materials_base_game:'Ressources & cultures',special_items_base_game:'Ressources & cultures',
-crafting:'Artisanat',biomes:'Exploration',realms:'Exploration',
+crafting:'Artisanat',crafting_base_game:'Artisanat',biomes:'Exploration',realms:'Exploration',
 biomes_base_game:'Exploration',royaumes_chateau_base_game:'Exploration',dream_castle:'Exploration',guide_jeu_base_game:'Exploration',
 creatures:'Créatures'
 };
 
 const DETAIL_CATALOG_SOURCES=new Set([
+'crafting_base_game',
 'creatures',
 'crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game',
 'fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game',
@@ -540,7 +580,7 @@ catalogDetailReturnHandler=()=>document.body.dataset.initialCategory==='favorite
 }
 
 function checkedLabel(source){
-if(source==='crafting')return 'Plan de fabrication obtenu';
+if(source==='crafting'||source==='crafting_base_game')return 'Plan de fabrication obtenu';
 if(source==='recipes')return 'Recette connue';
 if(source==='creatures')return 'Compagnon débloqué';
 if(source==='biomes_base_game')return 'Biome débloqué';
@@ -742,7 +782,55 @@ const now=new Date(),midnight=new Date(now.getFullYear(),now.getMonth(),now.getD
 creatureMidnightTimer=setTimeout(()=>{creatureMidnightTimer=null;if(document.getElementById('character-back'))renderCreatureDetail(item);},midnight-now);
 }
 
+function craftingStockRows(){
+const rows=new Map();
+for(const recipe of sourceItems('crafting_base_game'))for(const ingredient of recipe.ingredients||[]){
+if(!rows.has(ingredient.stockKey))rows.set(ingredient.stockKey,{key:ingredient.stockKey,name:ingredient.materialRef?.name||ingredient.name,reference:ingredient.materialRef});
+}
+return [...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+}
+
+function craftingCanMakeBatch(item){
+return (item.ingredients||[]).every(ingredient=>(Number(state.craftStock[ingredient.stockKey])||0)>=Number(ingredient.quantity||0));
+}
+
+function renderCraftingCalculator(item){
+const target=Math.max(1,Math.floor(Number(state.craftTargets[item.id])||1));
+const produced=Math.max(1,Number(item.producedQuantity)||1);
+const batches=Math.ceil(target/produced);
+const rows=(item.ingredients||[]).map(ingredient=>{
+const needed=Number(ingredient.quantity||0)*batches;
+const stock=Number(state.craftStock[ingredient.stockKey])||0;
+return `<li><span>${escapeHTML(ingredient.name)}</span><strong>${needed}</strong><small>Stock : ${stock} · ${stock>=needed?'suffisant':'manque '+(needed-stock)}</small></li>`;
+}).join('');
+const output=document.getElementById('crafting-calculation');
+if(output)output.innerHTML=`<p>${batches} fabrication(s) nécessaires · ${batches*produced} objet(s) produits</p><ul>${rows}</ul>`;
+}
+
+function renderCraftingDetail(item){
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const favorite=isFavorite('crafting_base_game',item),image=item.image?`<img class="crop-detail-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">`:'<div class="crop-image-placeholder" role="img" aria-label="Image en attente"><span>Image à ajouter</span></div>';
+const ingredients=(item.ingredients||[]).map(ingredient=>`<li><strong>${Number(ingredient.quantity)||0} ×</strong> ${escapeHTML(ingredient.name)}${ingredient.materialRef?'':` <small class="crafting-unresolved">Référence absente des catalogues actuels</small>`}</li>`).join('');
+const verification=item.verification?.includes('a_confirmer_en_jeu')?'<p class="crop-detail-note"><strong>À confirmer en jeu.</strong> La recette est indiquée comme relevée sur un wiki communautaire.</p>':item.verification?`<p class="crop-detail-note"><strong>Vérification :</strong> ${escapeHTML(item.verification.replaceAll('_',' '))}</p>`:'<p class="crop-detail-note">Le fichier ne précise pas le statut de vérification de cette recette.</p>';
+host.innerHTML=`<button class="character-back crop-detail-back" id="character-back" type="button">← Retour au catalogue</button><article class="crop-detail catalog-detail crafting-detail">
+<div class="crop-detail-heading"><h3>${escapeHTML(item.name)}</h3><button class="favorite-toggle ${favorite?'is-favorite':''}" id="crafting-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+${image}<p class="crop-detail-category">${escapeHTML(item.category||'Artisanat')}</p>
+<label class="detail-discovered"><input id="crafting-detail-discovered" type="checkbox" ${isEntityChecked('crafting_base_game',item)?'checked':''}><span>Plan de fabrication obtenu</span></label>
+${detailSection('Fabrication',[['Quantité produite par fabrication',item.producedQuantity]])}
+<section class="catalog-detail-section"><h4>Ingrédients par fabrication</h4><ul class="crafting-ingredient-list">${ingredients}</ul></section>
+${item.effet?`<p class="crop-detail-note"><strong>Effet :</strong> ${escapeHTML(item.effet)}</p>`:''}${item.note?`<p class="crop-detail-note">${escapeHTML(item.note)}</p>`:''}${verification}
+<section class="catalog-detail-section crafting-calculator"><h4>Calculateur de fabrication</h4><label>Quantité souhaitée<input id="crafting-target" type="number" min="1" step="1" inputmode="numeric" value="${Math.max(1,Math.floor(Number(state.craftTargets[item.id])||1))}"></label><div id="crafting-calculation" aria-live="polite"></div></section>
+</article>`;
+host.querySelector('#character-back').onclick=returnFromCatalogDetail;
+host.querySelector('#crafting-detail-favorite').onclick=()=>{toggleFavorite('crafting_base_game',item);renderCraftingDetail(item);};
+host.querySelector('#crafting-detail-discovered').onchange=e=>{toggleEntityCheck('crafting_base_game',item,e.target.checked);renderCraftingDetail(item);};
+host.querySelector('#crafting-target').oninput=e=>{state.craftTargets[item.id]=Math.max(1,Math.floor(Number(e.target.value)||1));saveState();renderCraftingCalculator(item);};
+renderCraftingCalculator(item);
+}
+
 function renderCatalogDetail(source,item){
+if(source==='crafting_base_game')return renderCraftingDetail(item);
 if(source==='creatures')return renderCreatureDetail(item);
 if(source==='crops_base_game')return renderCropDetail(item);
 if(['biomes_base_game','royaumes_chateau_base_game','dream_castle','guide_jeu_base_game'].includes(source))return renderExplorationDetail(source,item);
@@ -1017,7 +1105,10 @@ clotures_paves:item=>item.category==='Chemins et clôtures',
 autres_creations:item=>false
 };
 
+const CRAFTING_FILTER_CATEGORIES={materiaux_rafines:'materiaux_raffines',objets_fonctionnels:'objets_fonctionnels',enchantements:'potions_enchantements',potions_enchantements:'potions_enchantements',meubles:'meubles_decorations',meubles_decorations:'meubles_decorations',clotures_paves:'clotures_paves',autres_creations:'autres_creations'};
+
 function catalogFilterValue(source,item){
+if(source==='crafting_base_game')return '';
 if(source==='creatures')return item.family||'';
 if(source==='guide_jeu_base_game')return item.name||item.title||'';
 if(source==='biomes_base_game'||source==='royaumes_chateau_base_game')return '';
@@ -1038,6 +1129,7 @@ return 'Type';
 }
 
 function matchesCatalogSubcategory(source,filter,item,matcher){
+if(source==='crafting_base_game')return !filter||item.craftCategoryId===CRAFTING_FILTER_CATEGORIES[filter];
 if(['biomes_base_game','royaumes_chateau_base_game','guide_jeu_base_game'].includes(source))return true;
 if(source==='fruits_base_game'&&filter==='fruits')return true;
 if(source==='flowers_base_game'&&filter==='fleurs')return true;
@@ -1093,6 +1185,10 @@ const records=[...(castle?[{source:'dream_castle',item:castle}]:[]),...visibleRe
 return renderEntityCards(records,null)+(!visibleRealms.length?'<p class="muted catalog-empty">Aucun royaume ne correspond à cette recherche ou à ce filtre.</p>':'');
 }
 
+function renderCraftStockPanel(){
+return `<details class="crafting-stock-panel"><summary>Stock manuel des matériaux</summary><p class="muted">Ce stock est enregistré sur cet appareil et n’est pas encore relié à Mes coffres.</p><div class="crafting-stock-grid">${craftingStockRows().map(row=>`<label>${escapeHTML(row.name)}<input type="number" min="0" step="1" inputmode="numeric" data-craft-stock="${escapeHTML(row.key)}" value="${Number(state.craftStock[row.key])||0}"></label>`).join('')}</div></details>`;
+}
+
 function renderDataCatalog(){
 if(creatureMidnightTimer){clearTimeout(creatureMidnightTimer);creatureMidnightTimer=null;}
 catalogDetailReturnHandler=null;
@@ -1114,7 +1210,7 @@ materiaux_rafines:'Le JSON classe ces entrées sous « Matériaux »; leur corre
 autres_creations:'Aucune catégorie distincte « Autres créations » n’existe dans les données locales.'
 };
 description.textContent=(DETAIL_CATALOG_SOURCES.has(source)||source==='guide_jeu_base_game')
-?(catalogMetadata[source]?.scope||'')
+?(source==='crafting_base_game'?`${catalogMetadata[source]?.scope||''} Catalogue de travail non exhaustif. Les recettes dont le fichier demande une confirmation en jeu sont signalées sur leur fiche.`:(catalogMetadata[source]?.scope||''))
 :(notes[filter]||'');
 }
 const back=document.querySelector('.page-back');
@@ -1125,22 +1221,25 @@ if(back&&parent)back.textContent=`← Retour à ${params.get('parentTitle')||'la
 const all=sourceItems(source);
 const matcher=SUBCATEGORY_MATCHERS[filter];
 const base=all.filter(item=>matchesCatalogSubcategory(source,filter,item,matcher));
+const craftIngredients=source==='crafting_base_game'?[...new Map(base.flatMap(item=>item.ingredients||[]).map(ingredient=>[ingredient.stockKey,{key:ingredient.stockKey,name:ingredient.materialRef?.name||ingredient.name}])).values()].sort((a,b)=>a.name.localeCompare(b.name,'fr')):[];
 const types=[...new Set(base.map(item=>catalogFilterValue(source,item)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
 if(catalogPageFilters.type!=='all'&&!types.includes(catalogPageFilters.type))catalogPageFilters.type='all';
-const hasProgressFilter=source==='biomes_base_game'||source==='royaumes_chateau_base_game'||source==='creatures';
+const hasProgressFilter=source==='biomes_base_game'||source==='royaumes_chateau_base_game'||source==='creatures'||source==='crafting_base_game';
 if(!hasProgressFilter)catalogPageFilters.status='all';
 const query=catalogPageFilters.search.trim().toLocaleLowerCase('fr');
 const visible=base.filter(item=>{
 const text=catalogSearchText(source,item);
 return (!query||text.includes(query))&&
 (catalogPageFilters.type==='all'||catalogFilterValue(source,item)===catalogPageFilters.type)&&
+(source!=='crafting_base_game'||catalogPageFilters.ingredient==='all'||(item.ingredients||[]).some(ingredient=>ingredient.stockKey===catalogPageFilters.ingredient))&&
+(source!=='crafting_base_game'||!catalogPageFilters.craftableOnly||craftingCanMakeBatch(item))&&
 (source!=='creatures'||(catalogPageFilters.biome==='all'||item.biome===catalogPageFilters.biome))&&
 (source!=='creatures'||matchesCreatureSchedule(item,catalogPageFilters.day||'all',catalogPageFilters.time||''))&&
 (!hasProgressFilter||catalogPageFilters.status==='all'||(catalogPageFilters.status==='unlocked'?isEntityChecked(source,item):!isEntityChecked(source,item)));
 });
 const emptyMessage=all.length===0
 ?'Aucune donnée de catalogue disponible pour le moment.'
-:'Aucun élément enregistré dans cette sous-catégorie.';
+:source==='crafting_base_game'&&base.length===0?'Aucune recette fournie dans cette sous-catégorie pour le moment; elle reste à compléter.':'Aucun élément ne correspond à la recherche ou aux filtres.';
 
 host.innerHTML=`
 <div class="character-toolbar">
@@ -1149,9 +1248,11 @@ host.innerHTML=`
 </div>
 <div class="character-filters ${catalogPageFilters.show?'':'is-collapsed'}" id="data-catalog-filters">
 ${types.length?`<label>${catalogFilterLabel(source)}<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>`:''}
+${source==='crafting_base_game'?`<label>Matériau utilisé<select id="crafting-ingredient-filter"><option value="all">Tous</option>${craftIngredients.map(ingredient=>`<option value="${escapeHTML(ingredient.key)}">${escapeHTML(ingredient.name)}</option>`).join('')}</select></label><label class="craftable-filter"><input id="crafting-craftable-filter" type="checkbox" ${catalogPageFilters.craftableOnly?'checked':''}>Réalisables avec le stock</label>`:''}
 ${source==='creatures'?`<label>Biome<select id="creature-biome"><option value="all">Tous</option>${[...new Set(base.map(item=>item.biome))].sort((a,b)=>a.localeCompare(b,'fr')).map(value=>`<option value="${escapeHTML(value)}">${escapeHTML(value)}</option>`).join('')}</select></label><label>Jour<select id="creature-day"><option value="all">Tous</option>${(catalogMetadata.creatures?.days||[]).map(day=>`<option value="${escapeHTML(day)}">${escapeHTML(day[0].toLocaleUpperCase('fr')+day.slice(1))}</option>`).join('')}</select></label><label>Heure<input id="creature-time" type="time" value="${escapeHTML(catalogPageFilters.time||'')}"></label>`:''}
 ${hasProgressFilter?`<label>${source==='creatures'?'Compagnon':'Progression'}<select id="data-catalog-status"><option value="all">Tous</option><option value="unlocked">Débloqué</option><option value="locked">Non débloqué</option></select></label>`:''}
 </div>
+${source==='crafting_base_game'?renderCraftStockPanel():''}
 <p class="character-count">${visible.length} élément(s) affiché(s) sur ${base.length}</p>
 ${source==='crops_base_game'?renderCropCards(visible):source==='royaumes_chateau_base_game'?renderRealmCatalogCards(visible):source==='creatures'?renderCreatureCardsGrouped(visible,emptyMessage):renderEntityCards(visible,source,emptyMessage)}`;
 
@@ -1162,6 +1263,11 @@ const type=host.querySelector('#data-catalog-type');
 if(type){type.value=catalogPageFilters.type;type.onchange=()=>{catalogPageFilters.type=type.value;renderDataCatalog();};}
 const status=host.querySelector('#data-catalog-status');
 if(status){status.value=catalogPageFilters.status;status.onchange=()=>{catalogPageFilters.status=status.value;renderDataCatalog();};}
+const ingredientFilter=host.querySelector('#crafting-ingredient-filter');
+if(ingredientFilter){ingredientFilter.value=catalogPageFilters.ingredient||'all';ingredientFilter.onchange=()=>{catalogPageFilters.ingredient=ingredientFilter.value;renderDataCatalog();};}
+const craftableFilter=host.querySelector('#crafting-craftable-filter');
+if(craftableFilter)craftableFilter.onchange=()=>{catalogPageFilters.craftableOnly=craftableFilter.checked;renderDataCatalog();};
+host.querySelectorAll('[data-craft-stock]').forEach(input=>{input.onchange=()=>{const key=input.dataset.craftStock,panelWasOpen=host.querySelector('.crafting-stock-panel')?.open;state.craftStock[key]=Math.max(0,Math.floor(Number(input.value)||0));saveState();renderDataCatalog();const panel=host.querySelector('.crafting-stock-panel');if(panel&&panelWasOpen)panel.open=true;host.querySelector(`[data-craft-stock="${key}"]`)?.focus();};});
 for(const [id,key] of [['creature-biome','biome'],['creature-day','day'],['creature-time','time']]){
 const control=host.querySelector('#'+id);
 if(control){control.value=catalogPageFilters[key]||'all';control.onchange=()=>{catalogPageFilters[key]=control.value;renderDataCatalog();};}
