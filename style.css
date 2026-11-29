@@ -1860,3 +1860,96 @@ body.category-directory > footer {
   margin: auto auto 12px;
   padding-top: 14px;
 }
+
+/* Présentation compacte réservée à la page Personnages. */
+body.character-directory > .hero {
+  display: none;
+}
+
+body.character-directory > .page-shell {
+  position: relative;
+  width: min(100% - 24px, 760px);
+  gap: 8px;
+  margin: 12px auto 28px;
+}
+
+body.character-directory .page-navigation {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+body.character-directory .page-navigation .page-back {
+  min-height: 29px;
+  padding: 2px 5px;
+  font-size: 11px;
+}
+
+body.character-directory #catalog-view {
+  padding: 13px;
+}
+
+body.character-directory #catalog-view > .section-heading {
+  margin: 0 0 5px;
+  padding-top: 33px;
+}
+
+body.character-directory #catalog-view > .section-heading .eyebrow {
+  margin-bottom: 4px;
+  font-size: 9px;
+}
+
+body.character-directory #catalog-title {
+  font-size: 21px;
+  line-height: 1.15;
+}
+
+body.character-directory #catalog-description {
+  margin: 3px 0 0;
+  font-size: 11px;
+}
+
+body.character-directory .catalog-items {
+  gap: 0;
+  margin-top: 7px;
+}
+
+body.character-directory .character-toolbar {
+  gap: 7px;
+  margin: 0 0 5px;
+}
+
+body.character-directory .character-search {
+  min-height: 39px;
+  padding: 7px 10px;
+  gap: 7px;
+}
+
+body.character-directory .character-search input {
+  font-size: 13px;
+}
+
+body.character-directory .character-filter-toggle {
+  min-height: 39px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+body.character-directory .character-count {
+  margin: 4px 2px 7px;
+  font-size: 10px;
+}
+
+body.character-directory .character-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+body.character-directory > footer {
+  width: min(100% - 24px, 760px);
+}
