@@ -1,0 +1,540 @@
+{
+  "category": "Exploration",
+  "subcategory": "Biomes de la Vallée",
+  "scope": "Jeu de base uniquement",
+  "lastResearch": "2026-11-29",
+  "items": [
+    {
+      "id": "esplanade",
+      "name": "Esplanade",
+      "unlockCostDreamlight": 0,
+      "unlockCondition": "Accessible dès le début de l'aventure.",
+      "description": "Le cœur central de la Vallée, où commence l'aventure et d'où l'on accède au Château des rêves.",
+      "connections": [
+        "Prairie tranquille",
+        "Forêt du courage",
+        "Plateau ensoleillé"
+      ],
+      "critters": [
+        "Écureuils"
+      ],
+      "foraging": {
+        "herbs": [
+          "Origan"
+        ],
+        "fruits": [
+          "Pomme",
+          "Framboise"
+        ],
+        "flowers": [
+          "Penstemon tombant bleu",
+          "Penstemon tombant violet",
+          "Penstemon tombant rouge",
+          "Penstemon tombant blanc et rose",
+          "Pissenlit"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Grenat",
+          "Topaze"
+        ],
+        "other": [
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois tendre"
+      ],
+      "fishing": [],
+      "keyMaterials": [
+        "Terre",
+        "Bois tendre"
+      ],
+      "pointsOfInterest": [
+        "Château des rêves",
+        "Maison du joueur (maison de départ)",
+        "Magasin de Picsou",
+        "Puits de souhaits de l'Esplanade"
+      ],
+      "notes": [
+        "Il n'y a pas d'étal de Dingo dans ce biome.",
+        "L'entrée du Château des rêves se trouve dans l'Esplanade."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    },
+    {
+      "id": "prairie_tranquille",
+      "name": "Prairie tranquille",
+      "unlockCostDreamlight": 0,
+      "unlockCondition": "Accessible dès le début ; explorée pendant la quête Les outils royaux.",
+      "description": "Une vaste prairie située sous l'Esplanade. C'est l'une des premières zones d'exploration et le lieu où l'on rencontre Dingo.",
+      "connections": [
+        "Esplanade",
+        "Plage enchantée",
+        "Bayou de la Confiance"
+      ],
+      "critters": [
+        "Lapins"
+      ],
+      "foraging": {
+        "herbs": [
+          "Basilic"
+        ],
+        "fruits": [
+          "Banane",
+          "Framboise"
+        ],
+        "flowers": [
+          "Penstemon montant vert",
+          "Penstemon montant blanc"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Grenat",
+          "Péridot"
+        ],
+        "other": [
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois tendre"
+      ],
+      "fishing": [
+        "Truite arc-en-ciel",
+        "Brème",
+        "Poisson-chat"
+      ],
+      "keyMaterials": [
+        "Bois tendre",
+        "Terre"
+      ],
+      "pointsOfInterest": [
+        "Étal de Dingo",
+        "Pilier de l'Amitié",
+        "Puits de souhaits de la Prairie tranquille"
+      ],
+      "notes": [
+        "La canne à pêche est récupérée dans cette zone pendant la quête Les outils royaux."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    },
+    {
+      "id": "plage_enchantee",
+      "name": "Plage enchantée",
+      "unlockCostDreamlight": 1000,
+      "unlockCondition": "Dépenser 1 000 Dreamlight pour retirer les épines nocturnes bloquant l'accès.",
+      "description": "Un biome côtier avec une plage, des bassins et des zones de pêche. Plusieurs ressources marines s'y trouvent.",
+      "connections": [
+        "Prairie tranquille",
+        "Bayou de la Confiance",
+        "Forêt du courage"
+      ],
+      "critters": [
+        "Tortues de mer"
+      ],
+      "foraging": {
+        "herbs": [],
+        "fruits": [
+          "Banane",
+          "Noix de coco"
+        ],
+        "flowers": [
+          "Hortensia bleu",
+          "Hortensia rose",
+          "Hortensia violet",
+          "Hortensia blanc",
+          "Asclépiade orange"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Aigue-marine",
+          "Péridot"
+        ],
+        "other": [
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois tendre (selon les arbres présents)"
+      ],
+      "fishing": [
+        "Crevette",
+        "Hareng",
+        "Maquereau",
+        "Poisson-épée",
+        "Poisson-globe",
+        "Poisson-lune",
+        "Dorade"
+      ],
+      "keyMaterials": [
+        "Sable",
+        "Palourde",
+        "Huître",
+        "Coquille Saint-Jacques"
+      ],
+      "pointsOfInterest": [
+        "Étal de Dingo",
+        "Puits de souhaits de la Plage enchantée",
+        "Grotte mystique"
+      ],
+      "notes": [
+        "Les palourdes, huîtres et coquilles Saint-Jacques se ramassent sur le sable ; elles ne nécessitent pas la canne à pêche.",
+        "La plage est utile pour placer certaines maisons de villageois sur l'eau."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    },
+    {
+      "id": "foret_du_courage",
+      "name": "Forêt du courage",
+      "unlockCostDreamlight": 2000,
+      "unlockCondition": "Dépenser 2 000 Dreamlight pour retirer les épines nocturnes bloquant l'accès.",
+      "description": "Une forêt dense au nord-est de la Vallée, reliée à l'Esplanade et à la Plage enchantée.",
+      "connections": [
+        "Esplanade",
+        "Plage enchantée",
+        "Hauteurs glacées"
+      ],
+      "critters": [
+        "Raton laveurs"
+      ],
+      "foraging": {
+        "herbs": [
+          "Ail"
+        ],
+        "fruits": [
+          "Myrtille",
+          "Citron"
+        ],
+        "flowers": [
+          "Lys étoilé bleu",
+          "Lys étoilé orange",
+          "Lys étoilé rouge",
+          "Lys étoilé blanc"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Aigue-marine",
+          "Émeraude"
+        ],
+        "other": [
+          "Minerai de fer",
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois tendre",
+        "Bois dur"
+      ],
+      "fishing": [
+        "Perche",
+        "Truite arc-en-ciel",
+        "Hareng",
+        "Carpe"
+      ],
+      "keyMaterials": [
+        "Bois dur",
+        "Minerai de fer"
+      ],
+      "pointsOfInterest": [
+        "Étal de Dingo",
+        "Puits de souhaits de la Forêt du courage",
+        "Maison d'Anna et Kristoff (après progression)"
+      ],
+      "notes": [
+        "Les souches d'arbres bloquantes nécessitent une amélioration de la pelle pour être retirées."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    },
+    {
+      "id": "bayou_de_la_confiance",
+      "name": "Bayou de la Confiance",
+      "unlockCostDreamlight": 3000,
+      "unlockCondition": "Dépenser 3 000 Dreamlight pour retirer les épines nocturnes bloquant l'accès.",
+      "description": "Un biome marécageux au sud-ouest de la Vallée, traversé par des cours d'eau et des passerelles.",
+      "connections": [
+        "Prairie tranquille",
+        "Plage enchantée",
+        "Plateau ensoleillé"
+      ],
+      "critters": [
+        "Crocodiles"
+      ],
+      "foraging": {
+        "herbs": [
+          "Champignon"
+        ],
+        "fruits": [
+          "Citron"
+        ],
+        "flowers": [
+          "Asclépiade bleue",
+          "Asclépiade orange",
+          "Asclépiade orange et rouge",
+          "Asclépiade violette et blanche"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Citrine",
+          "Émeraude"
+        ],
+        "other": [
+          "Minerai de fer",
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois tendre",
+        "Bois dur"
+      ],
+      "fishing": [
+        "Calmar",
+        "Homard",
+        "Thon",
+        "Hareng",
+        "Dorade"
+      ],
+      "keyMaterials": [
+        "Argile",
+        "Champignon"
+      ],
+      "pointsOfInterest": [
+        "Étal de Dingo",
+        "Puits de souhaits du Bayou de la Confiance",
+        "Maison de Mère Gothel (arbre géant)"
+      ],
+      "notes": [
+        "L'argile est une ressource importante pour plusieurs quêtes et fabrications.",
+        "Les gros champignons qui bloquent certains passages nécessitent une amélioration de l'arrosoir."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    },
+    {
+      "id": "plateau_ensoleille",
+      "name": "Plateau ensoleille",
+      "unlockCostDreamlight": 5000,
+      "unlockCondition": "Dépenser 5 000 Dreamlight pour retirer les épines nocturnes bloquant l'accès.",
+      "description": "Une vaste savane ensoleillée à l'ouest de la Vallée, avec des zones rocheuses et l'entrée des Mines de Vitalys.",
+      "connections": [
+        "Esplanade",
+        "Bayou de la Confiance",
+        "Terres oubliées"
+      ],
+      "critters": [
+        "Oiseaux du soleil"
+      ],
+      "foraging": {
+        "herbs": [
+          "Vanille"
+        ],
+        "fruits": [
+          "Fève de cacao"
+        ],
+        "flowers": [
+          "Héliotrope orange",
+          "Héliotrope rouge",
+          "Héliotrope jaune",
+          "Héliotrope violet"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Citrine",
+          "Tourmaline"
+        ],
+        "other": [
+          "Minerai de fer",
+          "Minerai d'or",
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois dur",
+        "Bois sec"
+      ],
+      "fishing": [
+        "Perche",
+        "Tilapia",
+        "Dorade",
+        "Walleye"
+      ],
+      "keyMaterials": [
+        "Coton",
+        "Terre fertile",
+        "Os (après amélioration de la pelle)"
+      ],
+      "pointsOfInterest": [
+        "Étal de Dingo",
+        "Puits de souhaits du Plateau ensoleillé",
+        "Mines de Vitalys"
+      ],
+      "notes": [
+        "Les Mines de Vitalys se trouvent dans ce biome et constituent un lieu distinct pour certaines ressources.",
+        "Les ossements qui bloquent certains passages nécessitent une amélioration de la pelle."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    },
+    {
+      "id": "hauteurs_glacees",
+      "name": "Hauteurs glacées",
+      "unlockCostDreamlight": 7000,
+      "unlockCondition": "Dépenser 7 000 Dreamlight pour retirer les épines nocturnes bloquant l'accès.",
+      "description": "Un biome enneigé au nord de la Forêt du courage, avec des rivières gelées et des zones de glace.",
+      "connections": [
+        "Forêt du courage",
+        "Terres oubliées"
+      ],
+      "critters": [
+        "Renards"
+      ],
+      "foraging": {
+        "herbs": [
+          "Menthe"
+        ],
+        "fruits": [
+          "Groseille"
+        ],
+        "flowers": [
+          "Lys de la passion noir",
+          "Lys de la passion bleu",
+          "Lys de la passion vert",
+          "Lys de la passion rouge",
+          "Lys de la passion blanc"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Améthyste",
+          "Tourmaline"
+        ],
+        "other": [
+          "Minerai de fer",
+          "Minerai d'or",
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois dur",
+        "Bois sec"
+      ],
+      "fishing": [
+        "Crabe",
+        "Esturgeon blanc",
+        "Saumon",
+        "Tilapia"
+      ],
+      "keyMaterials": [
+        "Boule de neige"
+      ],
+      "pointsOfInterest": [
+        "Étal de Dingo",
+        "Puits de souhaits des Hauteurs glacées"
+      ],
+      "notes": [
+        "Les blocs de glace qui bloquent certains passages nécessitent une amélioration de la pioche."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    },
+    {
+      "id": "terres_oubliees",
+      "name": "Terres oubliées",
+      "unlockCostDreamlight": 10000,
+      "unlockCondition": "Dépenser 10 000 Dreamlight pour retirer les épines nocturnes bloquant l'accès.",
+      "description": "Le biome le plus sombre de la Vallée, situé au nord-ouest du Plateau ensoleillé.",
+      "connections": [
+        "Plateau ensoleillé",
+        "Hauteurs glacées"
+      ],
+      "critters": [
+        "Corbeaux"
+      ],
+      "foraging": {
+        "herbs": [
+          "Gingembre"
+        ],
+        "fruits": [
+          "Groseille"
+        ],
+        "flowers": [
+          "Capucine orange",
+          "Capucine rouge",
+          "Capucine jaune",
+          "Capucine violette"
+        ]
+      },
+      "mining": {
+        "gems": [
+          "Diamant",
+          "Tourmaline"
+        ],
+        "other": [
+          "Cristal",
+          "Minerai de fer",
+          "Minerai d'or",
+          "Pierre",
+          "Charbon",
+          "Onyx (possible)"
+        ]
+      },
+      "wood": [
+        "Bois sec",
+        "Bois sombre"
+      ],
+      "fishing": [
+        "Lotte",
+        "Sole",
+        "Thon",
+        "Calmar",
+        "Dorade"
+      ],
+      "keyMaterials": [
+        "Cristal",
+        "Bois sombre"
+      ],
+      "pointsOfInterest": [
+        "Étal de Dingo",
+        "Puits de souhaits des Terres oubliées"
+      ],
+      "notes": [
+        "Le bois sombre est propre à ce biome.",
+        "L'accès initial peut nécessiter une amélioration de l'arrosoir pour retirer les gros champignons de feu."
+      ],
+      "image": null,
+      "scope": "base_game",
+      "resourceListsAreExhaustive": false
+    }
+  ]
+}

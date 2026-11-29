@@ -1,0 +1,396 @@
+{
+  "category": "Exploration",
+  "subcategory": "Château des rêves et royaumes",
+  "scope": "Jeu de base uniquement",
+  "dreamCastle": {
+    "name": "Château des rêves",
+    "unlockCostDreamlight": 1000,
+    "unlockQuest": "Le Château des rêves",
+    "description": "Le château situé sur l'Esplanade, qui donne accès aux royaumes derrière ses portes.",
+    "image": null
+  },
+  "realmDoorCosts": [
+    {
+      "doorOrder": 1,
+      "dreamlight": 0
+    },
+    {
+      "doorOrder": 2,
+      "dreamlight": 1500
+    },
+    {
+      "doorOrder": 3,
+      "dreamlight": 1500
+    },
+    {
+      "doorOrder": 4,
+      "dreamlight": 2500
+    },
+    {
+      "doorOrder": 5,
+      "dreamlight": 3500
+    },
+    {
+      "doorOrder": 6,
+      "dreamlight": 4500
+    },
+    {
+      "doorOrder": 7,
+      "dreamlight": 5500
+    },
+    {
+      "doorOrder": 8,
+      "dreamlight": 7000
+    },
+    {
+      "doorOrder": 9,
+      "dreamlight": 8500
+    },
+    {
+      "doorOrder": "10+",
+      "dreamlight": 10000
+    }
+  ],
+  "costNote": "Le coût dépend de l'ordre d'ouverture des portes, pas du royaume choisi. Les trois premiers choix sont les royaumes de WALL-E, Vaiana et Rémy : le premier est gratuit, les deux suivants coûtent 1 500 Dreamlight. Ensuite, appliquer le tableau des coûts progressifs.",
+  "items": [
+    {
+      "id": "wall_e",
+      "name": "WALL-E",
+      "originalName": "WALL-E",
+      "characters": [
+        "WALL-E"
+      ],
+      "mainQuests": [
+        "Le petit robot timide"
+      ],
+      "description": "Un monde désertique et encombré où l'on aide WALL-E à remettre son environnement en état.",
+      "notableFeature": "Jardin de WALL-E",
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "ratatouille",
+      "name": "Ratatouille",
+      "originalName": "Remy",
+      "characters": [
+        "Rémy"
+      ],
+      "mainQuests": [
+        "Une nuit importante au restaurant"
+      ],
+      "description": "La cuisine de Gusteau, où l'on apprend les bases de la cuisine avec Rémy.",
+      "notableFeature": "Chez Rémy",
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "moana",
+      "name": "Vaiana",
+      "originalName": "Moana",
+      "characters": [
+        "Vaiana",
+        "Maui"
+      ],
+      "mainQuests": [
+        "Après la tempête",
+        "Le grand Maui",
+        "Jusqu'où tu iras",
+        "Un festin digne d'un demi-dieu"
+      ],
+      "description": "Une île tropicale où l'on aide Vaiana et Maui et où l'on peut débloquer le bateau de pêche.",
+      "notableFeature": "Bateau de Vaiana",
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "frozen",
+      "name": "La Reine des neiges",
+      "originalName": "Frozen",
+      "characters": [
+        "Anna",
+        "Elsa"
+      ],
+      "mainQuests": [
+        "Les esprits de la nature",
+        "À la poursuite du vent",
+        "Accueillir Anna",
+        "Accueillir Elsa"
+      ],
+      "description": "Une forêt enchantée plongée dans un hiver surnaturel.",
+      "notableFeature": "Aucun bâtiment productif principal",
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "toy_story",
+      "name": "Toy Story",
+      "originalName": "Toy Story",
+      "characters": [
+        "Buzz l'Éclair",
+        "Woody"
+      ],
+      "mainQuests": [
+        "Une mission secrète dans l'espace inexploré",
+        "Tu es mon adjoint préféré"
+      ],
+      "description": "La chambre de Bonnie, immense à l'échelle du joueur, remplie de jouets et d'objets du quotidien.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "lion_king",
+      "name": "Le Roi Lion",
+      "originalName": "The Lion King",
+      "characters": [
+        "Nala",
+        "Simba",
+        "Pumbaa",
+        "Timon"
+      ],
+      "mainQuests": [
+        "Les yeux dans la nuit",
+        "Des étoiles pour nous guider",
+        "Retrouver de vieux amis",
+        "Détends-toi !",
+        "Où est Pumbaa ?"
+      ],
+      "description": "Une oasis de savane où l'on aide les habitants à restaurer l'équilibre.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "beauty_beast",
+      "name": "La Belle et la Bête",
+      "originalName": "Beauty and the Beast",
+      "characters": [
+        "Belle",
+        "La Bête",
+        "Lumière",
+        "Big Ben"
+      ],
+      "mainQuests": [
+        "Dans l'aile ouest !",
+        "Un prince déguisé",
+        "Le château hanté de la Bête",
+        "Un mystère grandissant",
+        "Belle, livre et bougie",
+        "Un guide pour mieux entretenir le château"
+      ],
+      "description": "Le château de la Bête, avec sa bibliothèque, ses salles et son jardin.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "monsters_inc",
+      "name": "Monstres et Cie",
+      "originalName": "Monsters, Inc.",
+      "characters": [
+        "Bob Razowski",
+        "Sulli"
+      ],
+      "mainQuests": [
+        "Échapper aux griffes",
+        "Œil pour œil"
+      ],
+      "description": "Le plateau de Monstres et Cie, avec ses portes et ses installations de travail.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "mulan",
+      "name": "Mulan",
+      "originalName": "Mulan",
+      "characters": [
+        "Mulan",
+        "Mushu"
+      ],
+      "mainQuests": [
+        "Une nouvelle recrue",
+        "L'armée des dragons",
+        "L'entraînement d'un défenseur",
+        "Course d'orientation",
+        "Pêcher avec précision",
+        "Briser des briques",
+        "Trésors d'entraînement",
+        "Dégager la route",
+        "Protéger le camp"
+      ],
+      "description": "Un camp d'entraînement inspiré de la Chine impériale, avec des épreuves et des tâches à accomplir.",
+      "notableFeature": "Étal de thé de Mulan",
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "aladdin",
+      "name": "Aladdin",
+      "originalName": "Aladdin",
+      "characters": [
+        "Aladdin",
+        "Jasmine"
+      ],
+      "mainQuests": [
+        "L'ancienne révélation",
+        "Braver la tempête",
+        "Le singe fait des siennes",
+        "Percer les mystères",
+        "La magie des vœux",
+        "Tapis, tapis !"
+      ],
+      "description": "Un quartier d'Agrabah autour du palais du Sultan.",
+      "notableFeature": "Étal de gemmes d'Aladdin",
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "alice_wonderland",
+      "name": "Alice au pays des merveilles",
+      "originalName": "Alice in Wonderland",
+      "characters": [
+        "Alice",
+        "Chat du Cheshire"
+      ],
+      "mainQuests": [
+        "Merveilles du Pays des merveilles",
+        "Le labyrinthe de la Reine",
+        "Problèmes minuscules",
+        "Quitter le Pays des merveilles"
+      ],
+      "description": "Un monde fantaisiste où les perspectives et les chemins sont déroutants.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "inside_out",
+      "name": "Vice-Versa",
+      "originalName": "Inside Out",
+      "characters": [
+        "Joie",
+        "Tristesse"
+      ],
+      "mainQuests": [
+        "Sauvetage émotionnel",
+        "Tout en bleu",
+        "Rêve éveillé",
+        "Se lever et briller !"
+      ],
+      "description": "Le Quartier Cérébral, inspiré du monde intérieur des émotions.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "lady_tramp",
+      "name": "La Belle et le Clochard",
+      "originalName": "Lady and the Tramp",
+      "characters": [
+        "Lady",
+        "Clochard"
+      ],
+      "mainQuests": [
+        "Une cour canine",
+        "L'évasion",
+        "Boulettes de viande",
+        "Créatures et compassion"
+      ],
+      "description": "Un univers inspiré du film La Belle et le Clochard.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    },
+    {
+      "id": "hercules",
+      "name": "Hercule",
+      "originalName": "Hercules",
+      "characters": [
+        "Hercule",
+        "Phil"
+      ],
+      "mainQuests": [
+        "Travailler la nuit comme un héros",
+        "Cours accéléré",
+        "Foudroyé",
+        "Un vrai désordre divin"
+      ],
+      "description": "Un royaume inspiré de la mythologie grecque et des épreuves héroïques.",
+      "notableFeature": null,
+      "unlockCost": {
+        "type": "dynamic_by_order",
+        "firstThreeRule": "Parmi les trois royaumes initiaux (WALL-E, Vaiana, Rémy), le premier choisi est gratuit ; les deux autres coûtent 1 500 Dreamlight chacun.",
+        "costTableRef": "realm_door_costs"
+      },
+      "image": null,
+      "scope": "base_game"
+    }
+  ],
+  "sourceNote": "Noms de quêtes en français fournis à titre indicatif ; vérifier l'intitulé exact en jeu lors de la validation localisée."
+}

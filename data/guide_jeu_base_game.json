@@ -1,0 +1,244 @@
+{
+  "game": "Disney Dreamlight Valley",
+  "scope": "Jeu de base uniquement",
+  "language": "fr-FR",
+  "image": null,
+  "sections": [
+    {
+      "id": "dreamlight",
+      "name": "Dreamlight et missions",
+      "summary": "La Dreamlight est la ressource magique utilisée pour débloquer les biomes et les royaumes.",
+      "entries": [
+        {
+          "title": "Obtenir de la Dreamlight",
+          "details": [
+            "Consulter le menu Dreamlight et accomplir les missions proposées.",
+            "Les missions Dreamlight sont renouvelées au fil de leur accomplissement : une nouvelle mission apparaît lorsqu'une mission est terminée.",
+            "Les tâches et objectifs accomplis dans la Vallée contribuent à gagner de la Dreamlight."
+          ]
+        },
+        {
+          "title": "Dépenser la Dreamlight",
+          "details": [
+            "Débloquer les biomes de la Vallée.",
+            "Débloquer les portes des royaumes dans le Château des rêves.",
+            "Certaines recettes d'artisanat peuvent également demander de la Dreamlight comme ingrédient."
+          ]
+        },
+        {
+          "title": "Conseil",
+          "details": [
+            "Les missions Dreamlight peuvent être consultées dans le menu dédié. Suivre une mission permet de garder son objectif visible pendant l'exploration."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temps",
+      "name": "Temps et réinitialisations",
+      "summary": "Après les premières étapes du jeu, l'horloge de la Vallée suit l'heure locale de la console ou de l'appareil.",
+      "entries": [
+        {
+          "title": "Cycle jour et nuit",
+          "details": [
+            "La luminosité de la Vallée évolue selon l'heure locale réelle.",
+            "Les personnages suivent leurs propres horaires et ne sont pas nécessairement présents au même endroit toute la journée."
+          ]
+        },
+        {
+          "title": "Réinitialisations quotidiennes",
+          "details": [
+            "Plusieurs éléments se renouvellent quotidiennement, notamment certaines missions, discussions quotidiennes, objets favoris du jour, épines nocturnes et fleurs desséchées.",
+            "Les heures exactes de réinitialisation peuvent différer selon l'activité et les mises à jour. Le guide ne doit pas afficher une heure universelle non vérifiée."
+          ]
+        },
+        {
+          "title": "À retenir",
+          "details": [
+            "Les cultures, ressources et boutiques ne se renouvellent pas toutes au même rythme.",
+            "Revenir à différents moments de la journée peut permettre de retrouver des personnages ou des éléments renouvelés."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energie",
+      "name": "Énergie et déplacements",
+      "summary": "L'énergie est nécessaire pour effectuer les principales activités avec les outils.",
+      "entries": [
+        {
+          "title": "Récupérer de l'énergie",
+          "details": [
+            "Manger un plat cuisiné permet de récupérer de l'énergie.",
+            "Entrer dans sa maison permet également de remplir la barre d'énergie."
+          ]
+        },
+        {
+          "title": "Énergie bonus",
+          "details": [
+            "Manger au-delà de la barre bleue remplit une réserve jaune.",
+            "La réserve jaune permet de planer rapidement dans la Vallée.",
+            "Les plats cuisinés peuvent apporter davantage d'énergie que les ingrédients consommés seuls."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outils",
+      "name": "Outils royaux",
+      "summary": "Les quatre outils royaux de base permettent de récolter, pêcher, creuser et miner.",
+      "entries": [
+        {
+          "title": "Pioche royale",
+          "details": [
+            "Casser les rochers et les veines minières.",
+            "Obtenir des minerais, gemmes et autres ressources associées aux rochers."
+          ]
+        },
+        {
+          "title": "Pelle royale",
+          "details": [
+            "Creuser le sol pour récupérer des ressources.",
+            "Creuser des trous pour planter les graines.",
+            "Retirer certains obstacles nécessitant la pelle."
+          ]
+        },
+        {
+          "title": "Arrosoir royal",
+          "details": [
+            "Arroser les cultures plantées.",
+            "Arroser les fleurs desséchées.",
+            "Retirer certains obstacles végétaux après amélioration de l'outil."
+          ]
+        },
+        {
+          "title": "Canne à pêche royale",
+          "details": [
+            "Pêcher dans les étendues d'eau et les cercles de pêche.",
+            "Aucun appât n'est nécessaire pour utiliser la canne de base."
+          ]
+        },
+        {
+          "title": "Améliorations",
+          "details": [
+            "Certaines quêtes de personnages permettent d'améliorer les outils.",
+            "Les améliorations débloquent le retrait de nouveaux types d'obstacles.",
+            "Les outils supplémentaires provenant des extensions ne font pas partie de ce guide."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amitie",
+      "name": "Amitié et rôles",
+      "summary": "Les interactions et activités partagées augmentent le niveau d'amitié avec les personnages.",
+      "entries": [
+        {
+          "title": "Faire progresser l'amitié",
+          "details": [
+            "Discuter chaque jour avec un personnage.",
+            "Offrir des cadeaux, en particulier ses objets favoris du jour.",
+            "Accomplir des quêtes liées au personnage.",
+            "L'inviter à nous accompagner et réaliser des activités en sa compagnie.",
+            "Servir les commandes des personnages au restaurant lorsqu'ils en font."
+          ]
+        },
+        {
+          "title": "Rôles de compagnon",
+          "details": [
+            "À partir du niveau d'amitié requis, un personnage peut se voir attribuer un rôle d'activité, par exemple jardinage, pêche, minage, cueillette ou creusage.",
+            "Lorsqu'un personnage accompagne le joueur, son rôle peut offrir des ressources bonus pendant l'activité correspondante.",
+            "Le rôle attribué peut être consulté dans la fiche du personnage."
+          ]
+        },
+        {
+          "title": "Niveau 10",
+          "details": [
+            "Le niveau d'amitié maximal standard est le niveau 10.",
+            "Un personnage au niveau 10 peut notamment devenir une destination de déplacement rapide depuis la carte, lorsque cette fonction est disponible."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quetes",
+      "name": "Quêtes et progression",
+      "summary": "Les quêtes principales font avancer l'histoire et les quêtes d'amitié développent les relations avec les personnages.",
+      "entries": [
+        {
+          "title": "Types de quêtes",
+          "details": [
+            "Les quêtes principales font progresser l'histoire de la Vallée.",
+            "Les quêtes d'amitié sont liées à un personnage et se débloquent en faisant progresser son amitié.",
+            "Certaines quêtes demandent de débloquer un biome, un royaume, un personnage ou une amélioration d'outil."
+          ]
+        },
+        {
+          "title": "Suivre une quête",
+          "details": [
+            "Les quêtes disponibles sont consultables dans le menu des quêtes.",
+            "Sélectionner une quête permet d'afficher ses objectifs à l'écran.",
+            "Les objectifs peuvent parfois dépendre d'un horaire, d'un personnage ou d'un lieu précis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deplacement",
+      "name": "Carte et déplacement rapide",
+      "summary": "La carte permet de se repérer et d'utiliser les puits de téléportation débloqués.",
+      "entries": [
+        {
+          "title": "Puits de téléportation",
+          "details": [
+            "Un puits doit être réparé ou débloqué avant de pouvoir servir au déplacement rapide.",
+            "Sélectionner un puits accessible sur la carte permet de s'y téléporter."
+          ]
+        },
+        {
+          "title": "Voyager entre les lieux",
+          "details": [
+            "Le menu de déplacement rapide de la carte permet de rejoindre les lieux et royaumes déjà débloqués.",
+            "Les personnages ayant atteint le niveau d'amitié 10 peuvent également apparaître comme destinations de déplacement rapide selon la version du jeu."
+          ]
+        },
+        {
+          "title": "Carte",
+          "details": [
+            "La carte aide à localiser les bâtiments, puits, entrées de royaumes et certains points d'intérêt.",
+            "Les icônes visibles peuvent dépendre des filtres d'affichage de la carte."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obstacles",
+      "name": "Épines nocturnes et obstacles",
+      "summary": "Les obstacles bloquent parfois l'accès à certaines zones et peuvent fournir des ressources lorsqu'ils sont retirés.",
+      "entries": [
+        {
+          "title": "Épines nocturnes",
+          "details": [
+            "Les épines nocturnes peuvent être retirées pour dégager les chemins.",
+            "Leur retrait peut fournir des ressources et contribuer à certaines missions Dreamlight.",
+            "De nouvelles épines réapparaissent régulièrement dans la Vallée."
+          ]
+        },
+        {
+          "title": "Autres obstacles",
+          "details": [
+            "Certains obstacles demandent un outil amélioré grâce à une quête.",
+            "Le type d'outil requis dépend de l'obstacle.",
+            "Les obstacles retirés peuvent laisser des matériaux ou ressources à récupérer."
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Contenu limité aux mécaniques du jeu de base.",
+    "Ne pas ajouter les systèmes propres aux extensions : Brume, Sablier royal, Fragments, magie des contes, Filet royal, etc.",
+    "Les horaires exacts de réinitialisation et les détails susceptibles de changer avec les mises à jour doivent rester formulés avec prudence.",
+    "Aucune image n'est fournie : image vaut null."
+  ]
+}

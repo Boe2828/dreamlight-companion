@@ -11,6 +11,22 @@ const CATEGORIES = [
 
 const STORAGE_KEY='dreamlight-companion-v1';
 
+const DETAIL_CATALOG_FILES={
+crops_base_game:'crops_base_game.json',fruits_base_game:'fruits_base_game.json',
+flowers_base_game:'flowers_base_game.json',herbs_spices_base_game:'herbs_spices_base_game.json',
+fish_seafood_base_game:'fish_seafood_base_game.json',gems_minerals_base_game:'gems_minerals_base_game.json',
+materials_base_game:'materials_base_game.json',special_items_base_game:'special_items_base_game.json'
+};
+const EXPLORATION_CATALOG_FILES={
+biomes_base_game:'biomes_vallee_base_game.json',
+royaumes_chateau_base_game:'royaumes_chateau_base_game.json',
+guide_jeu_base_game:'guide_jeu_base_game.json'
+};
+const EXPLORATION_RESOURCE_SOURCES=[
+'fruits_base_game','flowers_base_game','herbs_spices_base_game','fish_seafood_base_game',
+'gems_minerals_base_game','materials_base_game','special_items_base_game'
+];
+
 const ROLES=[
 {id:'jardinage',label:'Jardinage',image:'assets/roles/jardinage.png'},
 {id:'minage',label:'Extraction',image:'assets/roles/extraction.png'},
@@ -51,6 +67,7 @@ goals:[]
 let state=loadState(),
 catalogData={},
 catalogMetadata={},
+catalogDetailReturnHandler=null,
 filters={
 search:'',
 friendship:'all',
@@ -68,7 +85,7 @@ status:'all',
 show:false
 };
 
-let catalogPageFilters={search:'',type:'all',show:false};
+let catalogPageFilters={search:'',type:'all',status:'all',show:false};
 let favoritesFilters={search:'',category:'all',show:false};
 
 let characterListScrollY=0;
@@ -409,23 +426,29 @@ const extendedFiles=[
 ['realms','realms.json']
 ];
 const requestedSource=new URLSearchParams(window.location.search).get('source');
-const detailCatalogFiles={
-crops_base_game:'crops_base_game.json',fruits_base_game:'fruits_base_game.json',
-flowers_base_game:'flowers_base_game.json',herbs_spices_base_game:'herbs_spices_base_game.json',
-fish_seafood_base_game:'fish_seafood_base_game.json',gems_minerals_base_game:'gems_minerals_base_game.json',
-materials_base_game:'materials_base_game.json',special_items_base_game:'special_items_base_game.json'
-};
-const requestedDetailSources=document.body.dataset.initialCategory==='favorites'
-?Object.keys(detailCatalogFiles)
-:(detailCatalogFiles[requestedSource]?[requestedSource]:[]);
-requestedDetailSources.forEach(id=>extendedFiles.push([id,detailCatalogFiles[id]]));
+const isFavoritesPage=document.body.dataset.initialCategory==='favorites';
+let requestedSources=[];
+if(isFavoritesPage)requestedSources=[...Object.keys(DETAIL_CATALOG_FILES),...Object.keys(EXPLORATION_CATALOG_FILES)];
+else if(DETAIL_CATALOG_FILES[requestedSource]||EXPLORATION_CATALOG_FILES[requestedSource])requestedSources=[requestedSource];
+if(!isFavoritesPage&&requestedSource==='biomes_base_game')requestedSources.push(...EXPLORATION_RESOURCE_SOURCES);
+requestedSources=[...new Set(requestedSources)];
+requestedSources.forEach(id=>extendedFiles.push([id,DETAIL_CATALOG_FILES[id]||EXPLORATION_CATALOG_FILES[id]]));
 await Promise.all(extendedFiles.map(async([id,file])=>{
 try{
 const response=await fetch('data/'+file+'?v=20261128-1',{cache:'no-store'});
 if(!response.ok)throw Error();
 const data=await response.json();
 catalogData[id]=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]);
-if(detailCatalogFiles[id])catalogMetadata[id]={currency:data.currency||null,scope:data.scope||null,category:data.category||null};
+if(DETAIL_CATALOG_FILES[id])catalogMetadata[id]={currency:data.currency||null,scope:data.scope||null,category:data.category||null};
+if(id==='biomes_base_game')catalogMetadata[id]={scope:data.scope||null,resourceListsAreExhaustive:data.resourceListsAreExhaustive};
+if(id==='royaumes_chateau_base_game'){
+catalogMetadata[id]={scope:data.scope||null,dreamCastle:data.dreamCastle||null,realmDoorCosts:data.realmDoorCosts||[],costNote:data.costNote||null};
+catalogData.dream_castle=data.dreamCastle?[{...data.dreamCastle,id:'dream_castle'}]:[];
+}
+if(id==='guide_jeu_base_game'){
+catalogData[id]=Array.isArray(data.sections)?data.sections:[];
+catalogMetadata[id]={scope:data.scope||null,image:data.image||null,game:data.game||null,language:data.language||null};
+}
 }catch{catalogData[id]=[];}
 }));
 }
@@ -474,23 +497,41 @@ const SOURCE_LABELS={
 characters:'Personnages',recipes:'Recettes',resources:'Ressources & cultures',
 crops:'Ressources & cultures',crops_base_game:'Ressources & cultures',fruits_base_game:'Ressources & cultures',flowers_base_game:'Ressources & cultures',herbs_spices_base_game:'Ressources & cultures',
 fish_seafood_base_game:'Ressources & cultures',gems_minerals_base_game:'Ressources & cultures',materials_base_game:'Ressources & cultures',special_items_base_game:'Ressources & cultures',
-crafting:'Artisanat',biomes:'Exploration',
-realms:'Exploration',creatures:'Créatures'
+crafting:'Artisanat',biomes:'Exploration',realms:'Exploration',
+biomes_base_game:'Exploration',royaumes_chateau_base_game:'Exploration',dream_castle:'Exploration',guide_jeu_base_game:'Exploration',
+creatures:'Créatures'
 };
 
 const DETAIL_CATALOG_SOURCES=new Set([
 'crops_base_game','fruits_base_game','flowers_base_game','herbs_spices_base_game',
-'fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game'
+'fish_seafood_base_game','gems_minerals_base_game','materials_base_game','special_items_base_game',
+'biomes_base_game','royaumes_chateau_base_game'
 ]);
+const PROGRESS_CATALOG_SOURCES=new Set([...DETAIL_CATALOG_SOURCES,'biomes','realms']);
+const OPENABLE_CATALOG_SOURCES=new Set([...DETAIL_CATALOG_SOURCES,'dream_castle','guide_jeu_base_game']);
 
 function sourceItems(source){
 return Array.isArray(catalogData[source])?catalogData[source]:[];
+}
+
+function returnFromCatalogDetail(){
+const returnHandler=catalogDetailReturnHandler;
+catalogDetailReturnHandler=null;
+if(returnHandler){returnHandler();return;}
+if(document.body.dataset.initialCategory==='favorites')renderFavoritesCatalog();
+else renderDataCatalog();
+}
+
+function setCatalogListReturn(){
+catalogDetailReturnHandler=()=>document.body.dataset.initialCategory==='favorites'?renderFavoritesCatalog():renderDataCatalog();
 }
 
 function checkedLabel(source){
 if(source==='crafting')return 'Plan de fabrication obtenu';
 if(source==='recipes')return 'Recette connue';
 if(source==='creatures')return 'Créature découverte';
+if(source==='biomes_base_game')return 'Biome débloqué';
+if(source==='royaumes_chateau_base_game')return 'Royaume débloqué';
 if(DETAIL_CATALOG_SOURCES.has(source))return 'Découvert';
 if(source==='biomes'||source==='realms')return 'Lieu débloqué';
 return 'Élément découvert';
@@ -506,24 +547,25 @@ const checked=isEntityChecked(itemSource,item);
 const detailDescription=DETAIL_CATALOG_SOURCES.has(itemSource)
 ?(item.type||item.fruitType||item.biome||(Array.isArray(item.biomes)?item.biomes.join(' · '):'')||item.obtainingMethod||'')
 :'';
-const description=item.description||item.category||detailDescription||item.location||item.method||'';
+const description=item.description||item.category||detailDescription||(itemSource==='guide_jeu_base_game'?item.summary:'')||item.location||item.method||'';
+const title=item.name||item.title||'Élément sans nom';
 return `<article class="catalog-card">
 <div class="catalog-card-top">
-<span class="catalog-card-icon">${escapeHTML(item.icon||'✦')}</span>
+<span class="catalog-card-icon">${escapeHTML(item.icon||(itemSource==='dream_castle'?'🏰':'✦'))}</span>
 <button class="favorite-toggle ${favorite?'is-favorite':''}" type="button"
 data-favorite-source="${escapeHTML(itemSource)}" data-favorite-id="${escapeHTML(item.id)}"
 data-favorite-key="${escapeHTML(entityKey(itemSource,item))}"
 aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button>
 </div>
 <small class="favorite-source-label">${escapeHTML(SOURCE_LABELS[itemSource]||itemSource)}</small>
-${DETAIL_CATALOG_SOURCES.has(itemSource)
-?`<button type="button" class="catalog-detail-open" data-catalog-detail-source="${escapeHTML(itemSource)}" data-catalog-detail-id="${escapeHTML(item.id)}"><strong>${escapeHTML(item.name||'Élément sans nom')}</strong></button>`
-:`<strong>${escapeHTML(item.name||'Élément sans nom')}</strong>`}
+${OPENABLE_CATALOG_SOURCES.has(itemSource)
+?`<button type="button" class="catalog-detail-open" data-catalog-detail-source="${escapeHTML(itemSource)}" data-catalog-detail-id="${escapeHTML(item.id)}"><strong>${escapeHTML(title)}</strong></button>`
+:`<strong>${escapeHTML(title)}</strong>`}
 ${description?`<small>${escapeHTML(description)}</small>`:''}
-<label class="catalog-progress-check"><input type="checkbox"
+${PROGRESS_CATALOG_SOURCES.has(itemSource)?`<label class="catalog-progress-check"><input type="checkbox"
 data-entity-check-source="${escapeHTML(itemSource)}" data-entity-check-id="${escapeHTML(item.id)}"
 data-entity-check-key="${escapeHTML(entityKey(itemSource,item))}"
-${checked?'checked':''}><span>${escapeHTML(checkedLabel(itemSource))}</span></label>
+${checked?'checked':''}><span>${escapeHTML(checkedLabel(itemSource))}</span></label>`:''}
 </article>`;
 }).join('')}</div>`;
 }
@@ -532,7 +574,7 @@ function wireEntityCards(host,items){
 host.querySelectorAll('[data-catalog-detail-source]').forEach(button=>{
 button.onclick=()=>{
 const record=items.find(entry=>entry.source===button.dataset.catalogDetailSource&&entry.item.id===button.dataset.catalogDetailId);
-if(record)renderCatalogDetail(record.source,record.item);
+if(record){setCatalogListReturn();renderCatalogDetail(record.source,record.item);}
 };
 });
 host.querySelectorAll('[data-favorite-source]').forEach(button=>{
@@ -609,7 +651,7 @@ ${cropFact('Énergie',item.energy)}
 </dl>
 ${item.notes?`<p class="crop-detail-note">${escapeHTML(item.notes)}</p>`:''}
 </article>`;
-host.querySelector('#crop-detail-back').onclick=()=>document.body.dataset.initialCategory==='favorites'?renderFavoritesCatalog():renderDataCatalog();
+host.querySelector('#crop-detail-back').onclick=returnFromCatalogDetail;
 host.querySelector('#crop-detail-discovered').onchange=event=>{
 toggleEntityCheck('crops_base_game',item,event.target.checked);
 renderCropDetail(item);
@@ -641,6 +683,7 @@ return facts?`<section class="catalog-detail-section"><h4>${escapeHTML(title)}</
 
 function renderCatalogDetail(source,item){
 if(source==='crops_base_game')return renderCropDetail(item);
+if(['biomes_base_game','royaumes_chateau_base_game','dream_castle','guide_jeu_base_game'].includes(source))return renderExplorationDetail(source,item);
 const host=document.getElementById('catalog-items');
 if(!host||!item)return;
 const meta=catalogMetadata[source]||{};
@@ -668,12 +711,14 @@ information=[['Couleur des cercles de pêche',item.rippleColor],['Conditions par
 }else if(source==='gems_minerals_base_game'){
 where=[['Biomes d’extraction',item.biomes]];
 information=[['Prix de vente',item.sellPrice,currency]];
-if(item.shinyVariant){
-const variant=sourceItems(source).find(entry=>entry.name===item.shinyVariant);
+const variantName=item.shinyVariant||sourceItems(source).find(entry=>entry.shinyVariant===item.name)?.name||'';
+if(variantName){
+const variant=sourceItems(source).find(entry=>entry.name===variantName);
 const variantControl=variant
-?`<button class="catalog-variant-link" type="button" data-detail-variant="${escapeHTML(variant.id)}">${escapeHTML(item.shinyVariant)}</button>`
-:escapeHTML(item.shinyVariant);
-extra=`<section class="catalog-detail-section"><h4>Variante</h4><p class="crop-detail-note">Variante brillante : ${variantControl}</p>${detailFact('Prix de vente de la variante brillante',item.shinySellPrice,currency)?`<dl class="crop-facts">${detailFact('Prix de vente de la variante brillante',item.shinySellPrice,currency)}</dl>`:''}</section>`;
+?`<button class="catalog-variant-link" type="button" data-detail-variant="${escapeHTML(variant.id)}">${escapeHTML(variantName)}</button>`
+:escapeHTML(variantName);
+const relationLabel=item.type==='Gemme brillante'?'Gemme normale':'Gemme brillante';
+extra=`<section class="catalog-detail-section"><h4>Variante</h4><p class="crop-detail-note">${relationLabel} : ${variantControl}</p>${item.shinySellPrice!==null&&item.shinySellPrice!==undefined?`<dl class="crop-facts">${detailFact('Prix de vente de la gemme brillante',item.shinySellPrice,currency)}</dl>`:''}</section>`;
 }
 }else if(source==='materials_base_game'){
 where=[['Biomes / lieux d’obtention',item.biomes],['Méthode d’obtention',item.obtainingMethod]];
@@ -695,7 +740,7 @@ ${item.availabilityNote?`<p class="crop-detail-note"><strong>Disponibilité :</s
 ${item.notes?`<p class="crop-detail-note"><strong>${source==='special_items_base_game'?'Utilité / notes':'Notes'} :</strong> ${escapeHTML(item.notes)}</p>`:''}
 </article>`;
 
-host.querySelector('#catalog-detail-back').onclick=()=>document.body.dataset.initialCategory==='favorites'?renderFavoritesCatalog():renderDataCatalog();
+host.querySelector('#catalog-detail-back').onclick=returnFromCatalogDetail;
 host.querySelector('#catalog-detail-favorite').onclick=()=>{toggleFavorite(source,item);renderCatalogDetail(source,item);};
 host.querySelector('#catalog-detail-discovered').onchange=event=>{toggleEntityCheck(source,item,event.target.checked);renderCatalogDetail(source,item);};
 host.querySelectorAll('[data-detail-variant]').forEach(button=>{
@@ -703,9 +748,177 @@ button.onclick=()=>{const variant=sourceItems(source).find(entry=>entry.id===but
 });
 }
 
+function explorationImage(item){
+return item.image
+?`<img class="crop-detail-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name||item.title||'')}">`
+:'<div class="crop-image-placeholder" role="img" aria-label="Image en attente"><span>Image à ajouter</span></div>';
+}
+
+function explorationListSection(title,values){
+const entries=(values||[]).filter(value=>value!==null&&value!==undefined&&value!=='');
+return entries.length?`<section class="catalog-detail-section"><h4>${escapeHTML(title)}</h4><ul class="exploration-detail-list">${entries.map(value=>`<li>${escapeHTML(value)}</li>`).join('')}</ul></section>`:'';
+}
+
+function normalizeResourceReference(value){
+return String(value||'').replace(/\s*\([^)]*\)\s*/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]/g,'');
+}
+
+function findBiomeResource(name,preferredSource){
+const expected=normalizeResourceReference(name);
+const sources=preferredSource
+?[preferredSource,...EXPLORATION_RESOURCE_SOURCES.filter(source=>source!==preferredSource)]
+:EXPLORATION_RESOURCE_SOURCES;
+for(const source of sources){
+const item=sourceItems(source).find(entry=>normalizeResourceReference(entry.name)===expected);
+if(item)return {source,item};
+}
+return null;
+}
+
+function renderBiomeResourceGroup(title,values,preferredSource){
+if(!Array.isArray(values)||!values.length)return '';
+return `<div class="exploration-resource-group"><h5>${escapeHTML(title)}</h5><ul class="exploration-detail-list">${values.map(name=>{
+const match=findBiomeResource(name,preferredSource);
+return `<li>${match?`<button type="button" class="catalog-variant-link" data-exploration-resource-source="${escapeHTML(match.source)}" data-exploration-resource-id="${escapeHTML(match.item.id)}">${escapeHTML(name)}</button>`:escapeHTML(name)}</li>`;
+}).join('')}</ul></div>`;
+}
+
+function renderBiomeResources(item){
+const foraging=item.foraging||{},mining=item.mining||{};
+const groups=[
+renderBiomeResourceGroup('Herbes et épices',foraging.herbs,'herbs_spices_base_game'),
+renderBiomeResourceGroup('Fruits',foraging.fruits,'fruits_base_game'),
+renderBiomeResourceGroup('Fleurs',foraging.flowers,'flowers_base_game'),
+renderBiomeResourceGroup('Gemmes et minéraux',mining.gems,'gems_minerals_base_game'),
+renderBiomeResourceGroup('Autres ressources minières',mining.other,'materials_base_game'),
+renderBiomeResourceGroup('Bois',item.wood,'materials_base_game'),
+renderBiomeResourceGroup('Poissons et fruits de mer',item.fishing,'fish_seafood_base_game'),
+renderBiomeResourceGroup('Matériaux principaux',item.keyMaterials,'materials_base_game')
+].filter(Boolean).join('');
+if(!groups)return '';
+return `<section class="catalog-detail-section"><h4>Ressources principales</h4><p class="muted">Listes indicatives, non exhaustives.</p><div class="exploration-resource-groups">${groups}</div></section>`;
+}
+
+function bindExplorationDetail(host,source,item){
+host.querySelector('#exploration-detail-back').onclick=returnFromCatalogDetail;
+host.querySelector('#exploration-detail-favorite').onclick=()=>{toggleFavorite(source,item);renderExplorationDetail(source,item);};
+const discovered=host.querySelector('#exploration-detail-discovered');
+if(discovered)discovered.onchange=event=>{toggleEntityCheck(source,item,event.target.checked);renderExplorationDetail(source,item);};
+host.querySelectorAll('[data-exploration-resource-source]').forEach(button=>{
+button.onclick=()=>{
+const targetSource=button.dataset.explorationResourceSource;
+const target=sourceItems(targetSource).find(entry=>entry.id===button.dataset.explorationResourceId);
+if(!target)return;
+catalogDetailReturnHandler=()=>renderExplorationDetail(source,item);
+renderCatalogDetail(targetSource,target);
+};
+});
+host.querySelectorAll('[data-exploration-biome-id]').forEach(button=>{
+button.onclick=()=>{
+const target=sourceItems('biomes_base_game').find(entry=>entry.id===button.dataset.explorationBiomeId);
+if(!target)return;
+catalogDetailReturnHandler=()=>renderExplorationDetail(source,item);
+renderExplorationDetail('biomes_base_game',target);
+};
+});
+host.querySelectorAll('[data-exploration-realm-id]').forEach(button=>{
+button.onclick=()=>{
+const target=sourceItems('royaumes_chateau_base_game').find(entry=>entry.id===button.dataset.explorationRealmId);
+if(!target)return;
+catalogDetailReturnHandler=()=>renderExplorationDetail(source,item);
+renderExplorationDetail('royaumes_chateau_base_game',target);
+};
+});
+}
+
+function renderBiomeDetail(item){
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const image=explorationImage(item),favorite=isFavorite('biomes_base_game',item);
+const neighbors=(item.connections||[]).filter(Boolean).map(name=>{
+const target=sourceItems('biomes_base_game').find(entry=>normalizeResourceReference(entry.name)===normalizeResourceReference(name));
+return `<li>${target?`<button type="button" class="catalog-variant-link" data-exploration-biome-id="${escapeHTML(target.id)}">${escapeHTML(name)}</button>`:escapeHTML(name)}</li>`;
+}).join('');
+host.innerHTML=`<button class="character-back crop-detail-back" id="exploration-detail-back" type="button">← Retour aux biomes</button>
+<article class="crop-detail exploration-detail"><div class="crop-detail-heading"><h3>${escapeHTML(item.name)}</h3>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" id="exploration-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+${image}<p class="crop-detail-category">Biomes</p>
+<label class="detail-discovered"><input id="exploration-detail-discovered" type="checkbox" ${isEntityChecked('biomes_base_game',item)?'checked':''}><span>Biome débloqué</span></label>
+<p class="exploration-detail-summary">${escapeHTML(item.description||'')}</p>
+<section class="catalog-detail-section"><h4>Déblocage</h4><dl class="crop-facts">${detailFact('Coût actuel',item.unlockCostDreamlight,'Dreamlight')}${detailFact('Condition',item.unlockCondition)}</dl></section>
+${neighbors?`<section class="catalog-detail-section"><h4>Biomes voisins</h4><ul class="exploration-detail-list">${neighbors}</ul></section>`:''}
+${explorationListSection('Créatures présentes',item.critters)}
+${renderBiomeResources(item)}
+${explorationListSection('Lieux et points d’intérêt',item.pointsOfInterest)}
+${explorationListSection('Particularités',item.notes)}
+</article>`;
+bindExplorationDetail(host,'biomes_base_game',item);
+}
+
+function renderDoorCostTable(costs){
+if(!Array.isArray(costs)||!costs.length)return '';
+return `<section class="catalog-detail-section"><h4>Barème selon l’ordre d’ouverture</h4><dl class="crop-facts">${costs.map(entry=>detailFact(`Porte ${entry.doorOrder}`,entry.dreamlight,'Dreamlight')).join('')}</dl></section>`;
+}
+
+function renderRealmDetail(item){
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const meta=catalogMetadata.royaumes_chateau_base_game||{},favorite=isFavorite('royaumes_chateau_base_game',item);
+const costRule=item.unlockCost?.firstThreeRule||meta.costNote;
+host.innerHTML=`<button class="character-back crop-detail-back" id="exploration-detail-back" type="button">← Retour aux royaumes</button>
+<article class="crop-detail exploration-detail"><div class="crop-detail-heading"><h3>${escapeHTML(item.name)}</h3>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" id="exploration-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+${explorationImage(item)}<p class="crop-detail-category">Château des rêves & royaumes</p>
+<label class="detail-discovered"><input id="exploration-detail-discovered" type="checkbox" ${isEntityChecked('royaumes_chateau_base_game',item)?'checked':''}><span>Royaume débloqué</span></label>
+<p class="exploration-detail-summary">${escapeHTML(item.description||'')}</p>
+${detailSection('Personnages associés',[['Personnages',item.characters]])}
+${explorationListSection('Quêtes principales',item.mainQuests)}
+${item.notableFeature?`<section class="catalog-detail-section"><h4>Particularité</h4><p class="exploration-detail-summary">${escapeHTML(item.notableFeature)}</p></section>`:''}
+<section class="catalog-detail-section"><h4>Coût selon l’ordre d’ouverture</h4>${costRule?`<p class="exploration-detail-summary">${escapeHTML(costRule)}</p>`:''}</section>
+${renderDoorCostTable(meta.realmDoorCosts)}
+</article>`;
+bindExplorationDetail(host,'royaumes_chateau_base_game',item);
+}
+
+function renderDreamCastleDetail(item){
+const host=document.getElementById('catalog-items');
+if(!host||!item)return;
+const meta=catalogMetadata.royaumes_chateau_base_game||{},favorite=isFavorite('dream_castle',item);
+const realms=sourceItems('royaumes_chateau_base_game');
+host.innerHTML=`<button class="character-back crop-detail-back" id="exploration-detail-back" type="button">← Retour au Château des rêves & royaumes</button>
+<article class="crop-detail exploration-detail"><div class="crop-detail-heading"><h3>${escapeHTML(item.name)}</h3>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" id="exploration-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+${explorationImage(item)}<p class="crop-detail-category">Château des rêves</p>
+<p class="exploration-detail-summary">${escapeHTML(item.description||'')}</p>
+${detailSection('Informations',[['Emplacement','Esplanade'],['Coût de déblocage',item.unlockCostDreamlight,'Dreamlight'],['Quête associée',item.unlockQuest]])}
+<section class="catalog-detail-section"><h4>Royaumes accessibles</h4><ul class="exploration-detail-list">${realms.map(realm=>`<li><button type="button" class="catalog-variant-link" data-exploration-realm-id="${escapeHTML(realm.id)}">${escapeHTML(realm.name)}</button></li>`).join('')}</ul></section>
+</article>`;
+bindExplorationDetail(host,'dream_castle',item);
+}
+
+function renderGuideDetail(section){
+const host=document.getElementById('catalog-items');
+if(!host||!section)return;
+const meta=catalogMetadata.guide_jeu_base_game||{},favorite=isFavorite('guide_jeu_base_game',section);
+const entries=(section.entries||[]).map(entry=>`<section class="catalog-detail-section"><h4>${escapeHTML(entry.title||'')}</h4>${Array.isArray(entry.details)&&entry.details.length?`<ul class="exploration-detail-list">${entry.details.map(detail=>`<li>${escapeHTML(detail)}</li>`).join('')}</ul>`:''}</section>`).join('');
+host.innerHTML=`<button class="character-back crop-detail-back" id="exploration-detail-back" type="button">← Retour au guide</button>
+<article class="crop-detail exploration-detail"><div class="crop-detail-heading"><h3>${escapeHTML(section.name||'')}</h3>
+<button class="favorite-toggle ${favorite?'is-favorite':''}" id="exploration-detail-favorite" type="button" aria-label="${favorite?'Retirer des':'Ajouter aux'} favoris">${favorite?'★':'☆'}</button></div>
+${explorationImage({name:section.name,image:meta.image})}<p class="crop-detail-category">Guide des règles générales</p>
+<p class="exploration-detail-summary">${escapeHTML(section.summary||'')}</p>${entries}</article>`;
+bindExplorationDetail(host,'guide_jeu_base_game',section);
+}
+
+function renderExplorationDetail(source,item){
+if(source==='biomes_base_game')return renderBiomeDetail(item);
+if(source==='royaumes_chateau_base_game')return renderRealmDetail(item);
+if(source==='dream_castle')return renderDreamCastleDetail(item);
+if(source==='guide_jeu_base_game')return renderGuideDetail(item);
+}
+
 function wireCropCards(host,items){
 host.querySelectorAll('[data-crop-open]').forEach(button=>{
-button.onclick=()=>renderCropDetail(items.find(item=>item.id===button.dataset.cropOpen));
+button.onclick=()=>{setCatalogListReturn();renderCropDetail(items.find(item=>item.id===button.dataset.cropOpen));};
 });
 host.querySelectorAll('[data-crop-favorite]').forEach(button=>{
 button.onclick=()=>{
@@ -743,6 +956,8 @@ autres_creations:item=>false
 };
 
 function catalogFilterValue(source,item){
+if(source==='guide_jeu_base_game')return item.name||item.title||'';
+if(source==='biomes_base_game'||source==='royaumes_chateau_base_game')return '';
 if(source==='fruits_base_game')return item.fruitType||'';
 if(source==='flowers_base_game')return item.biome||'';
 if(source==='herbs_spices_base_game')return item.category||'';
@@ -752,12 +967,14 @@ return item.category||'';
 }
 
 function catalogFilterLabel(source){
+if(source==='guide_jeu_base_game')return 'Section';
 if(source==='flowers_base_game')return 'Biome';
 if(source==='herbs_spices_base_game')return 'Catégorie';
 return 'Type';
 }
 
 function matchesCatalogSubcategory(source,filter,item,matcher){
+if(['biomes_base_game','royaumes_chateau_base_game','guide_jeu_base_game'].includes(source))return true;
 if(source==='fruits_base_game'&&filter==='fruits')return true;
 if(source==='flowers_base_game'&&filter==='fleurs')return true;
 if(source==='herbs_spices_base_game'&&filter==='herbes_epices')return true;
@@ -769,10 +986,7 @@ return matcher?matcher(item):true;
 }
 
 function catalogSearchText(source,item){
-if(DETAIL_CATALOG_SOURCES.has(source))return Object.values(item)
-.flatMap(value=>Array.isArray(value)?value:Object.values(value&&typeof value==='object'?value:{}))
-.concat(Object.values(item).filter(value=>value===null||typeof value!=='object'))
-.filter(Boolean).join(' ').toLocaleLowerCase('fr');
+if(DETAIL_CATALOG_SOURCES.has(source)||source==='guide_jeu_base_game')return flattenSearchValues(item).filter(Boolean).join(' ').toLocaleLowerCase('fr');
 const cropFields=source==='crops_base_game'
 ?[item.seedSource,item.nativeBiome,item.seedPrice,item.growTimeMinutes,item.waterings,item.baseYield,item.sellPricePerUnit,item.energy]
 :[];
@@ -780,7 +994,21 @@ return [item.name,item.category,item.description,item.location,item.method,...cr
 .filter(Boolean).join(' ').toLocaleLowerCase('fr');
 }
 
+function flattenSearchValues(value){
+if(value===null||value===undefined)return [];
+if(Array.isArray(value))return value.flatMap(flattenSearchValues);
+if(typeof value==='object')return Object.values(value).flatMap(flattenSearchValues);
+return [String(value)];
+}
+
+function renderRealmCatalogCards(visibleRealms){
+const castle=sourceItems('dream_castle')[0];
+const records=[...(castle?[{source:'dream_castle',item:castle}]:[]),...visibleRealms.map(item=>({source:'royaumes_chateau_base_game',item}))];
+return renderEntityCards(records,null)+(!visibleRealms.length?'<p class="muted catalog-empty">Aucun royaume ne correspond à cette recherche ou à ce filtre.</p>':'');
+}
+
 function renderDataCatalog(){
+catalogDetailReturnHandler=null;
 const params=new URLSearchParams(window.location.search);
 const source=params.get('source')||document.body.dataset.catalogSource||'';
 const filter=params.get('filter')||'';
@@ -798,7 +1026,7 @@ objets_speciaux:'Aucune catégorie distincte « Objets spéciaux » n’existe d
 materiaux_rafines:'Le JSON classe ces entrées sous « Matériaux »; leur correspondance avec « Matériaux raffinés » reste à vérifier.',
 autres_creations:'Aucune catégorie distincte « Autres créations » n’existe dans les données locales.'
 };
-description.textContent=DETAIL_CATALOG_SOURCES.has(source)
+description.textContent=(DETAIL_CATALOG_SOURCES.has(source)||source==='guide_jeu_base_game')
 ?(catalogMetadata[source]?.scope||'')
 :(notes[filter]||'');
 }
@@ -812,11 +1040,14 @@ const matcher=SUBCATEGORY_MATCHERS[filter];
 const base=all.filter(item=>matchesCatalogSubcategory(source,filter,item,matcher));
 const types=[...new Set(base.map(item=>catalogFilterValue(source,item)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
 if(catalogPageFilters.type!=='all'&&!types.includes(catalogPageFilters.type))catalogPageFilters.type='all';
+const hasProgressFilter=source==='biomes_base_game'||source==='royaumes_chateau_base_game';
+if(!hasProgressFilter)catalogPageFilters.status='all';
 const query=catalogPageFilters.search.trim().toLocaleLowerCase('fr');
 const visible=base.filter(item=>{
 const text=catalogSearchText(source,item);
 return (!query||text.includes(query))&&
-(catalogPageFilters.type==='all'||catalogFilterValue(source,item)===catalogPageFilters.type);
+(catalogPageFilters.type==='all'||catalogFilterValue(source,item)===catalogPageFilters.type)&&
+(!hasProgressFilter||catalogPageFilters.status==='all'||(catalogPageFilters.status==='unlocked'?isEntityChecked(source,item):!isEntityChecked(source,item)));
 });
 const emptyMessage=all.length===0
 ?'Aucune donnée de catalogue disponible pour le moment.'
@@ -828,18 +1059,21 @@ host.innerHTML=`
 <button class="character-filter-toggle" id="data-catalog-filter-toggle" type="button">⚙ Filtres</button>
 </div>
 <div class="character-filters ${catalogPageFilters.show?'':'is-collapsed'}" id="data-catalog-filters">
-<label>${catalogFilterLabel(source)}<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>
+${types.length?`<label>${catalogFilterLabel(source)}<select id="data-catalog-type"><option value="all">Tous</option>${types.map(type=>`<option value="${escapeHTML(type)}">${escapeHTML(type)}</option>`).join('')}</select></label>`:''}
+${hasProgressFilter?`<label>Progression<select id="data-catalog-status"><option value="all">Tous</option><option value="unlocked">Débloqué</option><option value="locked">Non débloqué</option></select></label>`:''}
 </div>
 <p class="character-count">${visible.length} élément(s) affiché(s) sur ${base.length}</p>
-${source==='crops_base_game'?renderCropCards(visible):renderEntityCards(visible,source,emptyMessage)}`;
+${source==='crops_base_game'?renderCropCards(visible):source==='royaumes_chateau_base_game'?renderRealmCatalogCards(visible):renderEntityCards(visible,source,emptyMessage)}`;
 
 const search=host.querySelector('#data-catalog-search');
 search.oninput=()=>{catalogPageFilters.search=search.value;renderDataCatalog();const next=host.querySelector('#data-catalog-search');next.focus();next.setSelectionRange(search.selectionStart,search.selectionStart);};
 host.querySelector('#data-catalog-filter-toggle').onclick=()=>{catalogPageFilters.show=!catalogPageFilters.show;renderDataCatalog();};
 const type=host.querySelector('#data-catalog-type');
-type.value=catalogPageFilters.type;
-type.onchange=()=>{catalogPageFilters.type=type.value;renderDataCatalog();};
+if(type){type.value=catalogPageFilters.type;type.onchange=()=>{catalogPageFilters.type=type.value;renderDataCatalog();};}
+const status=host.querySelector('#data-catalog-status');
+if(status){status.value=catalogPageFilters.status;status.onchange=()=>{catalogPageFilters.status=status.value;renderDataCatalog();};}
 if(source==='crops_base_game')wireCropCards(host,base);
+else if(source==='royaumes_chateau_base_game')wireEntityCards(host,[...(sourceItems('dream_castle').map(item=>({source:'dream_castle',item}))),...base.map(item=>({source,item}))]);
 else wireEntityCards(host,base.map(item=>({source,item})));
 }
 
@@ -850,13 +1084,16 @@ sourceItems(source).filter(item=>isFavorite(source,item)).map(item=>({source,ite
 }
 
 function renderFavoritesCatalog(){
+catalogDetailReturnHandler=null;
 const host=document.getElementById('catalog-items');
 if(!host)return;
 const records=favoriteRecords();
 const categoryKeys=[...new Set(Object.values(SOURCE_LABELS))].sort((a,b)=>a.localeCompare(b,'fr'));
 const query=favoritesFilters.search.trim().toLocaleLowerCase('fr');
 const visible=records.filter(({source,item})=>{
-const text=[item.name,item.category,item.description,item.location,item.method].filter(Boolean).join(' ').toLocaleLowerCase('fr');
+const text=OPENABLE_CATALOG_SOURCES.has(source)
+?catalogSearchText(source,item)
+:[item.name,item.category,item.description,item.location,item.method].filter(Boolean).join(' ').toLocaleLowerCase('fr');
 return (!query||text.includes(query))&&(favoritesFilters.category==='all'||SOURCE_LABELS[source]===favoritesFilters.category);
 });
 host.innerHTML=`<div class="character-toolbar">
